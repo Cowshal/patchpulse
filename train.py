@@ -1,4 +1,4 @@
-"""Train the issue-theme classifier on your hand labels and compare it with the keyword baseline.
+"""Train the issue-theme classifier on the labels from label.py and compare it with the keyword baseline.
 
 Usage: python train.py APPID
 Needs data/APPID_labels.csv from label.py. Writes data/APPID_model.joblib and data/APPID_metrics.json.
@@ -53,7 +53,7 @@ def main():
     pred = cross_val_predict(make_model(), X, y, cv=KFold(5, shuffle=True, random_state=0))
     result = {"n_labeled": len(labels), "model": scores(y, pred), "keyword_baseline": scores(y, keyword_matrix(X))}
 
-    print(f"5-fold cross-validation on {len(labels)} hand-labeled negative reviews")
+    print(f"5-fold cross-validation on {len(labels)} labeled negative reviews")
     print(f"{'theme':<12} {'model P/R/F1':>18} {'keywords P/R/F1':>18} {'positives':>10}")
     for t in THEMES:
         m, k = result["model"][t], result["keyword_baseline"][t]

@@ -119,7 +119,7 @@ def write_html(name, fig, spikes, method, metrics, n, n_neg):
             f"<td>{kb[t]['precision']} / {kb[t]['recall']} / {kb[t]['f1']}</td><td>{m['positives']}"
             f"{' (too few to score)' if m['positives'] < MIN_POSITIVES else ''}</td></tr>"
             for t, m in metrics["model"].items())
-        mtable = (f"<h2>Classifier accuracy</h2><p>5-fold cross-validation on {metrics['n_labeled']} hand-labeled negative reviews. "
+        mtable = (f"<h2>Classifier accuracy</h2><p>5-fold cross-validation on {metrics['n_labeled']} labeled negative reviews. "
                   f"Macro F1: model {metrics['model_macro_f1']}, keyword baseline {metrics['keyword_baseline_macro_f1']}.</p>"
                   f"<table><tr><th>Theme</th><th>Model P / R / F1</th><th>Keywords P / R / F1</th><th>Labeled positives</th></tr>{mrows}</table>")
     out = Path(__file__).parent / "docs" / "index.html"

@@ -1,6 +1,7 @@
-.venv/
+.venv
 __pycache__/
 .DS_Store
 # raw review text and the model are rebuilt by fetch.py / train.py
 data/*_reviews.jsonl
 data/*.joblib
+.venv.nosync/

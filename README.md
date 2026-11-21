@@ -7,10 +7,11 @@ week, and flags unusual jumps near patch dates, with the actual reviews one clic
 ## Results: Helldivers 2, Jul 24 to Nov 21, 2026
 
 - **18,903** English Steam reviews analyzed, 9,507 of them negative.
-- **12 issue spikes** flagged, all starting the week of patch **7.2.0** (Oct 20, 2026).
-- The biggest one: **46%** of all reviews that week complained about the new anti-cheat
-  (Easy Anti-Cheat) or the loss of mods, up from 2-4% in the weeks before. Crash and
-  launch-failure complaints rose from about 2% to a peak of 16% of reviews.
+- **11 weekly spikes** flagged across 4 themes, all starting the week of patch **7.2.0**
+  (Oct 20, 2026), the patch that switched the game to Easy Anti-Cheat.
+- The biggest: **47%** of all reviews that week complained about the new anti-cheat or the
+  loss of mods, up from 2-4% in the weeks before. Crash and launch-failure complaints rose
+  from about 2% to a peak of 15.5%.
 - Review volume jumped about 7x that week (roughly 550 a week before, 3,984 that week), and
   every flagged theme stayed above its old level for the following four weeks.
 - **Anti-cheat was not one of the planned themes.** Labeling showed it was the dominant
@@ -21,15 +22,50 @@ week, and flags unusual jumps near patch dates, with the actual reviews one clic
 
 | Theme | Model P / R / F1 | Keywords P / R / F1 | Labeled positives |
 |---|---|---|---|
-| crash | 0.74 / 0.62 / **0.67** | 0.71 / 0.54 / 0.61 | 50 |
-| performance | 0.64 / 0.95 / 0.77 | 0.64 / 0.95 / 0.77 | 19 |
-| balance | 0.53 / 0.69 / 0.60 | 0.53 / 0.69 / 0.60 | 26 |
-| anticheat | 0.80 / 0.94 / **0.87** | 0.79 / 0.95 / 0.86 | 79 |
+| crash | 0.72 / 0.62 / **0.67** | 0.71 / 0.54 / 0.61 | 50 |
+| performance | 0.72 / 0.95 / 0.82 | 0.72 / 0.95 / 0.82 | 19 |
+| balance | 0.55 / 0.65 / 0.60 | 0.55 / 0.65 / 0.60 | 26 |
+| anticheat | 0.79 / 0.94 / 0.86 | 0.79 / 0.95 / 0.86 | 79 |
 | controls | too few to score | | 1 |
 
-Macro F1: **0.728** model vs 0.710 keyword baseline. Plain TF-IDF + logistic regression scored
+Macro F1: **0.737** model vs 0.722 keyword baseline. Plain TF-IDF + logistic regression scored
 only 0.39, because 200 labels are too few for it to learn from words alone. Feeding the keyword
-hits in as extra features fixed that.
+hits in as extra features fixed that. Most of the gain is on crash; for performance and balance
+the model makes the same calls as the keywords.
+
+The 200 labels were an AI-assisted first pass (made with Claude), following written rules:
+launch failures count as crash; grind and currency complaints are not balance; mod bans and
+Easy Anti-Cheat are anticheat.
+
+## Validation
+
+**Patch dates.** All 9 patches in `data/553850_patches.csv` (7.0.0 to 7.2.3) were checked
+against the official patch notes in the game's Steam announcements. No patch in the window was
+missing. One duplicate (the 7.0.0 launch post) was removed. The 7.2.0 notes confirm it
+introduced Easy Anti-Cheat, and 7.2.1 and 7.2.3 were hotfixes for crashes and cosmetic mods.
+
+**Spike audit.** 8 random tagged reviews were read for each of the 12 spikes flagged before the
+fixes below (96 reviews):
+
+| Theme | Correct tags |
+|---|---|
+| crash | 21 / 24 |
+| performance | 17 / 24 |
+| balance | 21 / 24 |
+| anticheat | 21 / 24 |
+| **total** | **80 / 96 (83%)** |
+
+The audit found two keyword bugs, now fixed and covered by tests:
+- `lag` matched inside "flag", "flagship", "flagrantly" and "plaguing". That caused 5 of the
+  7 performance errors. It now matches whole words only.
+- `grind` was counted as balance, but those reviews were about earning currency. It was
+  removed.
+
+After the fixes, performance precision rose from 0.64 to 0.72 and one weak performance spike
+(Nov 2) dropped out, leaving 11.
+
+Every spike is a real change in what players wrote about. They all follow one event, so they
+are not independent findings. A spike near a patch is a lead, not proof the patch caused it.
 
 ## Run it
 
@@ -43,6 +79,10 @@ uv venv --python 3.12 .venv && uv pip install -p .venv -r requirements.txt
 ```
 
 Find a game's app id in its Steam store URL: `store.steampowered.com/app/<APPID>/...`.
+
+If the folder is synced by iCloud (Desktop or Documents on a Mac), create the venv as
+`.venv.nosync` and link `.venv` to it, so iCloud doesn't try to upload it:
+`uv venv --python 3.12 .venv.nosync && ln -s .venv.nosync .venv`.
 
 After `fetch.py`, open `data/<APPID>_patches.csv` and check the dates against the official
 patch notes. Remove news posts that are not patches; add any that are missing.

@@ -12,9 +12,9 @@ THEMES = ["crash", "performance", "controls", "balance", "anticheat"]
 # Keyword baseline: works with zero labels, and is what the trained model must beat.
 KEYWORDS = {
     "crash": r"crash|ctd|freez|black screen|bsod|won'?t (launch|start|load)|can'?t (launch|start)|not launching",
-    "performance": r"fps|frame ?rate|stutter|lag|optimi[sz]|performance|frame ?drop|low end|runs? (bad|poor|terrible)",
+    "performance": r"fps|frame ?rate|stutter|\blag(s|gy|ging)?\b|optimi[sz]|performance|frame ?drop|low end|runs? (bad|poor|terrible)",
     "controls": r"control|keybind|rebind|mouse|controller|aim assist|sensitivity|input|keyboard|gamepad",
-    "balance": r"nerf|buff|balanc|overpowered|underpowered|\bop\b|meta|too (easy|hard)|difficult|grind",
+    "balance": r"nerf|buff|balanc|overpowered|underpowered|\bop\b|meta|too (easy|hard)|difficult",
     "anticheat": r"anti-? ?cheat|\beac\b|kernel|\bmods?\b|modd(ing|ers?)\b",
 }
 _KW = {t: re.compile(p, re.I) for t, p in KEYWORDS.items()}
