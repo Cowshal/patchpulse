@@ -1,91 +1,355 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>PatchPulse: Helldivers 2</title>
-<style>body{font-family:system-ui,sans-serif;max-width:1000px;margin:auto;padding:16px;color:#222;background:#fff}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left;vertical-align:top}
-blockquote{margin:4px 0;padding:4px 8px;border-left:3px solid #ccc;color:#555;font-size:.9em}.note{color:#666;font-size:.9em}</style>
-</head><body><h1>PatchPulse: Helldivers 2</h1>
-<p class="note">18903 Steam reviews, 9507 negative. Themes tagged by trained classifier (TF-IDF + keyword features, logistic regression); keywords for controls (too few labels). Gray triangles mark patches.</p>
-<div style="height:520px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.1.1.min.js" integrity="sha256-O24V1F27f8pb0glCkelh3cVHLNiHAJ5gCaVtq2aNch8=" crossorigin="anonymous"></script>                <div id="ba9af71c-18b5-42eb-af82-a727dba560a2" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("ba9af71c-18b5-42eb-af82-a727dba560a2")) {                    Plotly.newPlot(                        "ba9af71c-18b5-42eb-af82-a727dba560a2",                        [{"customdata":{"dtype":"i2","bdata":"BAAHAAsAMAAhAA8ACwAKAAkAEQAIAA4ADADXAQoBnQCbAEoA"},"hovertemplate":"crash: %{y:.1f}% of reviews (%{customdata} mentions)\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#e4572e","width":2},"mode":"lines+markers","name":"crash","x":["2026-07-20T00:00:00.000000","2026-07-27T00:00:00.000000","2026-08-03T00:00:00.000000","2026-08-10T00:00:00.000000","2026-08-17T00:00:00.000000","2026-08-24T00:00:00.000000","2026-08-31T00:00:00.000000","2026-09-07T00:00:00.000000","2026-09-14T00:00:00.000000","2026-09-21T00:00:00.000000","2026-09-28T00:00:00.000000","2026-10-05T00:00:00.000000","2026-10-12T00:00:00.000000","2026-10-19T00:00:00.000000","2026-10-26T00:00:00.000000","2026-11-02T00:00:00.000000","2026-11-09T00:00:00.000000","2026-11-16T00:00:00.000000"],"y":[3.2520325203252036,1.71990171990172,2.3255813953488373,4.085106382978723,2.986425339366516,1.6129032258064515,1.4473684210526316,1.440922190201729,1.62748643761302,2.4251069900142657,1.5841584158415842,2.254428341384863,2.2018348623853212,11.822289156626505,15.48311990686845,10.925539318023661,6.813186813186813,8.249721293199554],"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"rgba(0,0,0,0)","line":{"color":"red","width":3},"size":16},"mode":"markers","showlegend":false,"x":["2026-10-19T00:00:00"],"y":[11.822289156626505],"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"rgba(0,0,0,0)","line":{"color":"red","width":3},"size":16},"mode":"markers","showlegend":false,"x":["2026-10-26T00:00:00"],"y":[15.48311990686845],"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"rgba(0,0,0,0)","line":{"color":"red","width":3},"size":16},"mode":"markers","showlegend":false,"x":["2026-11-02T00:00:00"],"y":[10.925539318023661],"type":"scatter"},{"customdata":{"dtype":"i2","bdata":"BAAJAAoAEQAMAAYACQAJAAcABQAEAAQACADDAFYANwBkACIA"},"hovertemplate":"performance: %{y:.1f}% of reviews (%{customdata} mentions)\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#2e86ab","width":2},"mode":"lines+markers","name":"performance","x":["2026-07-20T00:00:00.000000","2026-07-27T00:00:00.000000","2026-08-03T00:00:00.000000","2026-08-10T00:00:00.000000","2026-08-17T00:00:00.000000","2026-08-24T00:00:00.000000","2026-08-31T00:00:00.000000","2026-09-07T00:00:00.000000","2026-09-14T00:00:00.000000","2026-09-21T00:00:00.000000","2026-09-28T00:00:00.000000","2026-10-05T00:00:00.000000","2026-10-12T00:00:00.000000","2026-10-19T00:00:00.000000","2026-10-26T00:00:00.000000","2026-11-02T00:00:00.000000","2026-11-09T00:00:00.000000","2026-11-16T00:00:00.000000"],"y":[3.2520325203252036,2.211302211302211,2.1141649048625792,1.446808510638298,1.085972850678733,0.6451612903225806,1.1842105263157896,1.2968299711815563,1.2658227848101267,0.7132667617689016,0.7920792079207921,0.644122383252818,1.4678899082568808,4.894578313253012,5.005820721769499,3.8274182324286707,4.395604395604396,3.79041248606466],"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"rgba(0,0,0,0)","line":{"color":"red","width":3},"size":16},"mode":"markers","showlegend":false,"x":["2026-10-19T00:00:00"],"y":[4.894578313253012],"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"rgba(0,0,0,0)","line":{"color":"red","width":3},"size":16},"mode":"markers","showlegend":false,"x":["2026-10-26T00:00:00"],"y":[5.005820721769499],"type":"scatter"},{"customdata":{"dtype":"i1","bdata":"AAEEBgcEAQEBAAICAkwSECQS"},"hovertemplate":"controls: %{y:.1f}% of reviews (%{customdata} mentions)\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#a23b72","width":2},"mode":"lines+markers","name":"controls","x":["2026-07-20T00:00:00.000000","2026-07-27T00:00:00.000000","2026-08-03T00:00:00.000000","2026-08-10T00:00:00.000000","2026-08-17T00:00:00.000000","2026-08-24T00:00:00.000000","2026-08-31T00:00:00.000000","2026-09-07T00:00:00.000000","2026-09-14T00:00:00.000000","2026-09-21T00:00:00.000000","2026-09-28T00:00:00.000000","2026-10-05T00:00:00.000000","2026-10-12T00:00:00.000000","2026-10-19T00:00:00.000000","2026-10-26T00:00:00.000000","2026-11-02T00:00:00.000000","2026-11-09T00:00:00.000000","2026-11-16T00:00:00.000000"],"y":[0.0,0.2457002457002457,0.8456659619450317,0.5106382978723404,0.6334841628959276,0.43010752688172044,0.13157894736842105,0.1440922190201729,0.18083182640144665,0.0,0.39603960396039606,0.322061191626409,0.3669724770642202,1.9076305220883536,1.0477299185098952,1.1134307585247043,1.5824175824175823,2.0066889632107023],"type":"scatter"},{"customdata":{"dtype":"i2","bdata":"BgAOACAALgAcABUAEgAZABEAFgAQABEAGQDHAa4AtQAyAYUA"},"hovertemplate":"balance: %{y:.1f}% of reviews (%{customdata} mentions)\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#f1a208","width":2},"mode":"lines+markers","name":"balance","x":["2026-07-20T00:00:00.000000","2026-07-27T00:00:00.000000","2026-08-03T00:00:00.000000","2026-08-10T00:00:00.000000","2026-08-17T00:00:00.000000","2026-08-24T00:00:00.000000","2026-08-31T00:00:00.000000","2026-09-07T00:00:00.000000","2026-09-14T00:00:00.000000","2026-09-21T00:00:00.000000","2026-09-28T00:00:00.000000","2026-10-05T00:00:00.000000","2026-10-12T00:00:00.000000","2026-10-19T00:00:00.000000","2026-10-26T00:00:00.000000","2026-11-02T00:00:00.000000","2026-11-09T00:00:00.000000","2026-11-16T00:00:00.000000"],"y":[4.878048780487805,3.43980343980344,6.765327695560254,3.9148936170212765,2.5339366515837103,2.258064516129032,2.368421052631579,3.602305475504323,3.074141048824593,3.138373751783167,3.1683168316831685,2.737520128824477,4.587155963302752,11.420682730923696,10.128055878928988,12.595685455810719,13.45054945054945,14.827201783723524],"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"rgba(0,0,0,0)","line":{"color":"red","width":3},"size":16},"mode":"markers","showlegend":false,"x":["2026-10-19T00:00:00"],"y":[11.420682730923696],"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"rgba(0,0,0,0)","line":{"color":"red","width":3},"size":16},"mode":"markers","showlegend":false,"x":["2026-10-26T00:00:00"],"y":[10.128055878928988],"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"rgba(0,0,0,0)","line":{"color":"red","width":3},"size":16},"mode":"markers","showlegend":false,"x":["2026-11-02T00:00:00"],"y":[12.595685455810719],"type":"scatter"},{"customdata":{"dtype":"i2","bdata":"AgAGAA4AFwALABAADgAKAA0ADgAQABAAFwBfB3MCjwGhAsMA"},"hovertemplate":"anticheat: %{y:.1f}% of reviews (%{customdata} mentions)\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#3b8f3e","width":2},"mode":"lines+markers","name":"anticheat","x":["2026-07-20T00:00:00.000000","2026-07-27T00:00:00.000000","2026-08-03T00:00:00.000000","2026-08-10T00:00:00.000000","2026-08-17T00:00:00.000000","2026-08-24T00:00:00.000000","2026-08-31T00:00:00.000000","2026-09-07T00:00:00.000000","2026-09-14T00:00:00.000000","2026-09-21T00:00:00.000000","2026-09-28T00:00:00.000000","2026-10-05T00:00:00.000000","2026-10-12T00:00:00.000000","2026-10-19T00:00:00.000000","2026-10-26T00:00:00.000000","2026-11-02T00:00:00.000000","2026-11-09T00:00:00.000000","2026-11-16T00:00:00.000000"],"y":[1.6260162601626018,1.4742014742014742,2.9598308668076108,1.9574468085106382,0.9954751131221719,1.7204301075268817,1.8421052631578945,1.440922190201729,2.3508137432188065,1.9971469329529243,3.1683168316831685,2.576489533011272,4.220183486238533,47.3644578313253,36.49592549476135,27.766179540709814,29.58241758241758,21.73913043478261],"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"rgba(0,0,0,0)","line":{"color":"red","width":3},"size":16},"mode":"markers","showlegend":false,"x":["2026-10-19T00:00:00"],"y":[47.3644578313253],"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"rgba(0,0,0,0)","line":{"color":"red","width":3},"size":16},"mode":"markers","showlegend":false,"x":["2026-10-26T00:00:00"],"y":[36.49592549476135],"type":"scatter"},{"hoverinfo":"skip","marker":{"color":"rgba(0,0,0,0)","line":{"color":"red","width":3},"size":16},"mode":"markers","showlegend":false,"x":["2026-11-02T00:00:00"],"y":[27.766179540709814],"type":"scatter"},{"hovertemplate":"%{x|%b %d}: %{hovertext}\u003cextra\u003e\u003c\u002fextra\u003e","hovertext":["Devoid of Liberty: 7.0.0","Devoid of Liberty: 7.0.1","Devoid of Liberty: 7.0.2","Devoid of Liberty: 7.1.0","Devoid of Liberty: 7.1.1","Devoid of Liberty: 7.2.0","Devoid of Liberty: 7.2.1","Devoid of Liberty: 7.2.2","Devoid of Liberty: 7.2.3"],"marker":{"color":"gray","size":10,"symbol":"triangle-down"},"mode":"markers","name":"patch","x":["2026-08-12T00:00:00.000000","2026-08-17T00:00:00.000000","2026-08-25T00:00:00.000000","2026-09-22T00:00:00.000000","2026-09-24T00:00:00.000000","2026-10-20T00:00:00.000000","2026-10-22T00:00:00.000000","2026-10-29T00:00:00.000000","2026-11-11T00:00:00.000000"],"y":[49.73268072289157,49.73268072289157,49.73268072289157,49.73268072289157,49.73268072289157,49.73268072289157,49.73268072289157,49.73268072289157,49.73268072289157],"type":"scatter"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"shapes":[{"line":{"color":"gray","dash":"dot","width":1},"type":"line","x0":"2026-08-12T00:00:00","x1":"2026-08-12T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"gray","dash":"dot","width":1},"type":"line","x0":"2026-08-17T00:00:00","x1":"2026-08-17T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"gray","dash":"dot","width":1},"type":"line","x0":"2026-08-25T00:00:00","x1":"2026-08-25T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"gray","dash":"dot","width":1},"type":"line","x0":"2026-09-22T00:00:00","x1":"2026-09-22T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"gray","dash":"dot","width":1},"type":"line","x0":"2026-09-24T00:00:00","x1":"2026-09-24T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"gray","dash":"dot","width":1},"type":"line","x0":"2026-10-20T00:00:00","x1":"2026-10-20T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"gray","dash":"dot","width":1},"type":"line","x0":"2026-10-22T00:00:00","x1":"2026-10-22T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"gray","dash":"dot","width":1},"type":"line","x0":"2026-10-29T00:00:00","x1":"2026-10-29T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"},{"line":{"color":"gray","dash":"dot","width":1},"type":"line","x0":"2026-11-11T00:00:00","x1":"2026-11-11T00:00:00","xref":"x","y0":0,"y1":1,"yref":"y domain"}],"legend":{"orientation":"h","y":-0.15},"title":{"text":"Helldivers 2: negative-review issue themes per week"},"yaxis":{"title":{"text":"% of all reviews that week"}},"hovermode":"x unified","height":520},                        {"responsive": true}                    )                };            </script>        </div>
-<h2>Flagged spikes</h2><table><tr><th>Week</th><th>Theme</th><th>Share (mentions)</th><th>Patch nearby</th><th>Top reviews</th></tr><tr><td>Oct 19, 2026</td><td><b style='color:#e4572e'>crash</b></td><td>11.8% (471)</td><td>Devoid of Liberty: 7.2.0; Devoid of Liberty: 7.2.1</td><td><blockquote>Easy Anti-Cheat blocks the game on an unmodded install. 
-No fix works.
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatchPulse: Helldivers 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap">
+<style>
+/* hallmark v2.0.0, theme: console (graphite, picked by hand), shape: app screen, genre: modern-minimal, signature: the spike reading with its struck baseline */
+/* critique: one series argues at a time; one reading, one chart, one table; amber is only a person, cool only the instrument */
+/* answered: sloplint not run (third-party script, not executed); Floor checked by hand */
+:root {
+  --color-paper: oklch(17% 0.008 250); --color-paper-2: oklch(21% 0.009 250); --color-paper-3: oklch(13.5% 0.007 250);
+  --color-ink: oklch(95% 0.005 250); --color-ink-2: oklch(83% 0.008 250); --color-muted: oklch(71% 0.01 250);
+  --color-rule: oklch(31% 0.01 250); --color-rule-2: oklch(42% 0.012 250); --color-series-off: oklch(52% 0.012 250);
+  --color-accent: oklch(82% 0.15 80); --color-accent-ink: oklch(18% 0.04 75); --color-accent-soft: oklch(29% 0.05 80); --color-focus: oklch(82% 0.15 80);
+  --color-cool: oklch(77% 0.12 245); --color-cool-soft: oklch(29% 0.05 245);
+  --color-ok: oklch(76% 0.15 150); --color-ok-soft: oklch(24.5% 0.03 150); --color-bad: oklch(70% 0.17 25); --color-bad-soft: oklch(24.5% 0.035 25);
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: var(--font-display);
+  --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --radius-card: 10px; --radius-pill: 6px; --radius-chip: 4px; --rule-hair: 1px;
+  --tracking-display: -0.03em;
+  --text-xs: 13px; --text-sm: 14px; --text-md: 16px; --text-lg: 19px; --text-xl: 23px; --text-reading: clamp(52px, 9vw, 72px);
+  --dur-short: 160ms; --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; }
+h1, h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: var(--tracking-display); line-height: 1.1; margin: 0; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: var(--text-xl); } h2 { font-size: var(--text-lg); }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+::selection { background: var(--color-accent-soft); }
+.m { font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; }
+.muted { color: var(--color-muted); } .ink2 { color: var(--color-ink-2); } .cool { color: var(--color-cool); }
+.small { font-size: var(--text-sm); } .xs { font-size: var(--text-xs); }
 
-(Edit: After 2 days of trying and trying, gguninstall.exe as admin worked)</blockquote><blockquote>Was a good game...
+.top { border-bottom: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-top: 14px; padding-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: var(--text-lg); font-weight: 500; letter-spacing: var(--tracking-display); }
+.brand svg { color: var(--color-cool); }
+main.wrap { display: flex; flex-direction: column; gap: 24px; padding-top: 24px; padding-bottom: 32px; }
 
-Why does anti-cheat even matter in a co-op non-competitive game...?
+.seams { display: grid; gap: var(--rule-hair); background: var(--color-rule); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
+.seams > * { background: var(--color-paper-2); min-width: 0; }
+.two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
+.split { display: flex; flex-wrap: wrap; }
+.split > :first-child { flex: 999 1 620px; } .split > :last-child { flex: 1 1 300px; }
+.panel { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.lead { padding: 28px; gap: 20px; }
+.head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: baseline; justify-content: space-between; }
+.stack { display: flex; flex-direction: column; gap: 4px; }
 
-The only thing that has changed for me with them changing anti-cheats is that now I CAN&#x27;T LAUNCH THE GAME.  I just get an error.  Never had an issue with cheating before...  cause again... it&#x27;s not a competitive</blockquote><blockquote>Helldivers 2 - &quot;Managed Democracy&quot; Edition: Now With 87% More Lies and Technical Debt
-Do not recommend.
+.reading { font-size: var(--text-reading); line-height: 1; letter-spacing: -0.04em; }
+.quotes { border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-3); }
+.quotes blockquote { margin: 0; padding: 12px 14px; font-size: var(--text-sm); color: var(--color-ink-2); }
+.quotes blockquote + blockquote { border-top: var(--rule-hair) solid var(--color-rule); }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
-Hours played: enough to watch the same bugs get &quot;fixed&quot; for the 40th time.
-Arrowhead found lightning in a bottle at launch and then spent the next 2+ years trying to set the bottle on fire while </blockquote></td></tr><tr><td>Oct 26, 2026</td><td><b style='color:#e4572e'>crash</b></td><td>15.5% (266)</td><td>Devoid of Liberty: 7.2.0; Devoid of Liberty: 7.2.1; Devoid of Liberty: 7.2.2</td><td><blockquote>Helldivers 2 is a fantastic one-of-a-kind game that I always find myself coming back to. However, the reasons I leave are always due to the negative actions of Arrowhead, and there are only so many times I can do the we&#x27;re so done, and we&#x27;re so back cycle before getting permanent burnout.
+.btn { min-height: 40px; padding: 0 16px; border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule-2); background: var(--color-paper-2); color: var(--color-ink); font: 500 var(--text-sm) var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.btn:hover { border-color: var(--color-muted); }
+.btn:active { transform: translateY(1px); }
+.btn.primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn.primary:hover { background: oklch(86% 0.13 80); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.chip { min-height: 36px; padding: 0 12px; border-radius: var(--radius-chip); border: var(--rule-hair) solid var(--color-rule-2); background: transparent; color: var(--color-ink-2); font: 500 var(--text-sm) var(--font-body); cursor: pointer; }
+.chip:hover { border-color: var(--color-muted); }
+.chip[aria-pressed="true"] { border-color: var(--color-cool); background: var(--color-cool-soft); color: var(--color-ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
 
-One of th</blockquote><blockquote>The game was working fine until now. Easy Anti-Cheat no longer allows me to play. I have no mods installed. The file it flags as a problem is part of Gigabyte RGB Fusion. I&#x27;m not going to uninstall my motherboard drivers just to play this game. This is unacceptable.</blockquote><blockquote>New anti-cheat just made the game unplayable. What do you mean I need to run a command prompt to force-stop other anti-cheats to play your game? This isn&#x27;t Valorant or League bro it&#x27;s a co-op PVE. Wish I didn&#x27;t buy the game bro actually bricked.</blockquote></td></tr><tr><td>Nov 02, 2026</td><td><b style='color:#e4572e'>crash</b></td><td>10.9% (157)</td><td>Devoid of Liberty: 7.2.2</td><td><blockquote>I&#x27;ve been putting off writing a review on this game because there&#x27;s so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead reading this, please for the love of all that is Democratic actually listen to the commu</blockquote><blockquote>New eac update wont even let me launch the game Despite having no mods installed. already tried a clean reinstall</blockquote><blockquote>Longstanding Issues Since LAUNCH (Thats almost 3 years!):
+.verdict { justify-self: start; align-self: center; white-space: nowrap; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-chip); padding: 2px 8px; font-size: var(--text-xs); font-weight: 500; color: var(--color-muted); }
+.verdict.confirmed { background: var(--color-ok-soft); color: var(--color-ok); border-color: var(--color-ok); }
+.verdict.rejected { background: var(--color-bad-soft); color: var(--color-bad); border-color: var(--color-bad); }
 
-Frequent disconnections: Persistent connectivity issues disrupting gameplay and causing players to lose mission progress.
+.bars { display: flex; flex-direction: column; gap: 18px; }
+.bar-row { display: flex; flex-direction: column; gap: 6px; }
+.bar-label { display: flex; justify-content: space-between; gap: 12px; font-size: var(--text-sm); }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; background: var(--color-series-off); }
+.swatch.on { background: var(--color-cool); }
+.track { position: relative; height: 16px; background: var(--color-paper-3); border-radius: 2px; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 0 2px 2px 0; background: var(--color-series-off); }
+.fill.on { background: var(--color-cool); }
+.tick { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--color-ink-2); }
 
-Unbalanced gameplay: Inconsistent balancing decisions, with player buffs often outweighed by disproportionately strong</blockquote></td></tr><tr><td>Oct 19, 2026</td><td><b style='color:#2e86ab'>performance</b></td><td>4.9% (195)</td><td>Devoid of Liberty: 7.2.0; Devoid of Liberty: 7.2.1</td><td><blockquote>This coming update is probably the most malicious I have seen yet.
+.chart-box { overflow-x: auto; }
+.chart-box svg { display: block; width: 100%; min-width: 720px; height: auto; font-family: var(--font-body); font-variant-numeric: tabular-nums; }
 
-1. Modders are extremely rare. The only &quot;massive&quot; issue would probably be people cheating in SC which you could mitigate some other way.
+.table { min-width: 600px; display: flex; flex-direction: column; }
+.tr { display: grid; grid-template-columns: 2.4fr 1fr 1fr 1fr 1.2fr; gap: 12px; align-items: center; padding: 2px 12px; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.th { font-size: var(--text-xs); font-weight: 500; color: var(--color-muted); padding-bottom: 8px; }
+.tr.sel { background: var(--color-paper-3); box-shadow: inset 2px 0 0 var(--color-cool); }
+.row-btn { display: flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--color-ink); font: 500 var(--text-sm) var(--font-body); cursor: pointer; text-align: left; }
+.row-btn:hover { text-decoration: underline; text-decoration-color: var(--color-rule-2); }
 
-2. Rather than give actual mod support by separating Modded vs Unmodded games, you are choosin</blockquote><blockquote>changed anti cheats just to mess up performance all because some modders showed how easy it is to fix these issues that have been here for two years, nice going narrowhead</blockquote><blockquote>Helldivers 2 - &quot;Managed Democracy&quot; Edition: Now With 87% More Lies and Technical Debt
-Do not recommend.
+.trail { list-style: none; margin: 0; padding: 0 0 0 14px; border-left: var(--rule-hair) solid var(--color-rule-2); display: flex; flex-direction: column; gap: 14px; }
+.trail li { display: flex; flex-direction: column; gap: 2px; font-size: var(--text-sm); }
+.who { color: var(--color-accent); font-weight: 500; }
 
-Hours played: enough to watch the same bugs get &quot;fixed&quot; for the 40th time.
-Arrowhead found lightning in a bottle at launch and then spent the next 2+ years trying to set the bottle on fire while </blockquote></td></tr><tr><td>Oct 26, 2026</td><td><b style='color:#2e86ab'>performance</b></td><td>5.0% (86)</td><td>Devoid of Liberty: 7.2.0; Devoid of Liberty: 7.2.1; Devoid of Liberty: 7.2.2</td><td><blockquote>I love this game, it holds a special place in my heart. This is one of those co-op shooters I find myself having fun every day I jump in, like Left 4 Dead 2, like Halo Firefight, CoD zombies, Killing Floor 2 and so on. It&#x27;s non-stop fun and chaos that ALWAYS makes a mission feel different, despite t</blockquote><blockquote>Pros:
-- Cool weapons and fun gameplay
-- Bazillion bugs
+.facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.facts > div { padding: 18px; display: flex; flex-direction: column; gap: 4px; }
+.facts .m { font-size: var(--text-xl); }
+.note { max-width: 90ch; }
+@media (prefers-reduced-motion: reduce) { .btn, .chip { transition: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<span class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,14 7,14 9.5,6 13,19 15.5,10 22,10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>PatchPulse</span>
+<span class="small"><span id="game"></span> <span class="muted">(Steam <span class="m" id="appid"></span>)</span></span>
+<span class="small muted">Reviews from <span class="m ink2" id="from"></span> to <span class="m ink2" id="to"></span></span>
+</div>
+</header>
 
-Cons:
-- Devs
-- Devs
-- Devs
-- EAC
-- Bazillion bugs
-- Bad performance
-- Devs slow to fix anything other than very minor bugs
-- Devs release untested/unfinished content often
-- Devs? (again)</blockquote><blockquote>[h1]HELLDIVERS 2 — Exceptional Gameplay Undermined by Persistent Issues[/h1]
+<main class="wrap">
+<noscript>
+<section class="seams"><div class="panel">
+<h1>Flagged spikes</h1>
+<p class="small muted">Turn on JavaScript for the chart and the spike reader. The list works without it.</p>
+<ul class="small"><li>Crash and launch, week of Oct 19: 11.8%, was 1.9%</li><li>Crash and launch, week of Oct 26: 15.5%, was 2.2%</li><li>Crash and launch, week of Nov 2: 10.9%, was 2.3%</li><li>Performance, week of Oct 19: 4.9%, was 1.0%</li><li>Performance, week of Oct 26: 5.0%, was 1.0%</li><li>Balance, week of Oct 19: 11.4%, was 3.2%</li><li>Balance, week of Oct 26: 10.1%, was 3.2%</li><li>Balance, week of Nov 2: 12.6%, was 3.9%</li><li>Anti-cheat and mods, week of Oct 19: 47.4%, was 2.5%</li><li>Anti-cheat and mods, week of Oct 26: 36.5%, was 2.9%</li><li>Anti-cheat and mods, week of Nov 2: 27.8%, was 3.7%</li></ul>
+</div></section>
+</noscript>
 
-[b]TL;DR:[/b] Helldivers 2 excels at gunplay, atmosphere, sound design, and chaotic cooperative fun. Yet persistent bugs, uneven performance, disappointing Warbond value, and developer decisions affecting the community m</blockquote></td></tr><tr><td>Oct 19, 2026</td><td><b style='color:#f1a208'>balance</b></td><td>11.4% (455)</td><td>Devoid of Liberty: 7.2.0; Devoid of Liberty: 7.2.1</td><td><blockquote>Cracking down on mods instead of actually fixing issues in the game we have requested for 2 years is a real kick on the balls. 
+<div class="seams two">
+<section class="panel lead" aria-labelledby="reading-head" id="reader"></section>
+<section class="panel lead" aria-labelledby="week-head">
+<div class="stack">
+<h2 id="week-head">Every theme that week</h2>
+<span class="small muted">Bar is the share of reviews. The tick is where it sat before.</span>
+</div>
+<div class="bars" id="bars"></div>
+</section>
+</div>
 
--Stratagem ball bouncing
--Excessive ragdoll
--Excessive volumetric fog spam that makes the game run worse
--Being unable to mix and match armor and armor passives
--Hellpod s</blockquote><blockquote>This coming update is probably the most malicious I have seen yet.
+<section class="seams" aria-labelledby="chart-head"><div class="panel">
+<div class="head" style="align-items: flex-end">
+<div class="stack">
+<h2 id="chart-head">Weekly share of reviews by theme</h2>
+<span class="small muted">One theme in color at a time. Rings are its flagged spikes; click one to read it.</span>
+</div>
+<div class="chips" role="group" aria-label="Theme in color" id="chips"></div>
+</div>
+<div class="chart-box" id="chart"></div>
+<span class="xs muted">Vertical lines are patches from the game's Steam announcements. The latest week may be partial.</span>
+</div></section>
 
-1. Modders are extremely rare. The only &quot;massive&quot; issue would probably be people cheating in SC which you could mitigate some other way.
+<div class="seams split">
+<section class="panel" aria-labelledby="spikes-head">
+<div class="head">
+<h2 id="spikes-head">Flagged spikes</h2>
+<span class="small muted"><span class="m" style="color: var(--color-ink)" id="reviewed">0</span> of <span class="m" id="spike-count"></span> reviewed</span>
+</div>
+<div style="overflow-x: auto"><div class="table" id="table"></div></div>
+</section>
+<section class="panel" aria-labelledby="trail-head">
+<h2 id="trail-head">Verdict log</h2>
+<p class="small muted" id="trail-empty">No verdicts yet. Confirm a spike or mark it a false alarm, and it's logged here with the time. Verdicts stay in this browser.</p>
+<ol class="trail" id="trail"></ol>
+</section>
+</div>
 
-2. Rather than give actual mod support by separating Modded vs Unmodded games, you are choosin</blockquote><blockquote>Was a good game...
+<section class="stack" style="gap: 12px" aria-labelledby="data-head">
+<h2 id="data-head">About this data</h2>
+<div class="seams facts" id="facts"></div>
+<p class="xs muted note" id="method"></p>
+</section>
+</main>
 
-Why does anti-cheat even matter in a co-op non-competitive game...?
+<script type="application/json" id="data">{"game": "Helldivers 2", "appid": 553850, "method": "a trained classifier (TF-IDF plus keyword features, logistic regression), with keywords for controls (too few labels)", "range": ["Jul 24, 2026", "Nov 21, 2026"], "n_reviews": 18903, "n_negative": 9507, "week_labels": ["Jul 20", "Jul 27", "Aug 3", "Aug 10", "Aug 17", "Aug 24", "Aug 31", "Sep 7", "Sep 14", "Sep 21", "Sep 28", "Oct 5", "Oct 12", "Oct 19", "Oct 26", "Nov 2", "Nov 9", "Nov 16"], "totals": [123, 407, 473, 1175, 1105, 930, 760, 694, 553, 701, 505, 621, 545, 3984, 1718, 1437, 2275, 897], "themes": [{"id": "crash", "label": "Crash and launch", "short": "Crash"}, {"id": "performance", "label": "Performance", "short": "Performance"}, {"id": "controls", "label": "Controls", "short": "Controls"}, {"id": "balance", "label": "Balance", "short": "Balance"}, {"id": "anticheat", "label": "Anti-cheat and mods", "short": "Anti-cheat"}], "series": {"crash": [3.25, 1.72, 2.33, 4.09, 2.99, 1.61, 1.45, 1.44, 1.63, 2.43, 1.58, 2.25, 2.2, 11.82, 15.48, 10.93, 6.81, 8.25], "performance": [3.25, 2.21, 2.11, 1.45, 1.09, 0.65, 1.18, 1.3, 1.27, 0.71, 0.79, 0.64, 1.47, 4.89, 5.01, 3.83, 4.4, 3.79], "controls": [0.0, 0.25, 0.85, 0.51, 0.63, 0.43, 0.13, 0.14, 0.18, 0.0, 0.4, 0.32, 0.37, 1.91, 1.05, 1.11, 1.58, 2.01], "balance": [4.88, 3.44, 6.77, 3.91, 2.53, 2.26, 2.37, 3.6, 3.07, 3.14, 3.17, 2.74, 4.59, 11.42, 10.13, 12.6, 13.45, 14.83], "anticheat": [1.63, 1.47, 2.96, 1.96, 1.0, 1.72, 1.84, 1.44, 2.35, 2.0, 3.17, 2.58, 4.22, 47.36, 36.5, 27.77, 29.58, 21.74]}, "baselines": {"crash": [0.0, 3.25, 2.48, 2.33, 2.79, 2.99, 2.66, 2.02, 1.97, 1.62, 1.62, 1.6, 1.6, 1.92, 2.22, 2.34, 6.59, 8.87], "performance": [0.0, 3.25, 2.73, 2.21, 2.16, 2.11, 1.78, 1.32, 1.24, 1.23, 1.14, 0.98, 0.98, 1.03, 1.03, 1.13, 2.65, 4.12], "controls": [0.0, 0.0, 0.12, 0.25, 0.38, 0.51, 0.47, 0.47, 0.47, 0.3, 0.16, 0.16, 0.16, 0.25, 0.34, 0.38, 0.73, 1.08], "balance": [0.0, 4.88, 4.16, 4.88, 4.39, 3.91, 3.68, 2.98, 3.06, 2.8, 2.8, 3.1, 3.1, 3.16, 3.16, 3.88, 7.36, 10.78], "anticheat": [0.0, 1.63, 1.55, 1.63, 1.8, 1.63, 1.67, 1.78, 1.78, 1.78, 1.78, 1.92, 2.17, 2.46, 2.88, 3.7, 16.0, 28.67]}, "spikes": [{"id": "crash-13", "theme": "crash", "w": 13, "share": 11.82, "base": 1.92, "mentions": 471, "what": "Crash and launch, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["Easy Anti-Cheat blocks the game on an unmodded install. No fix works. (Edit: After 2 days of trying and trying, gguninstall.exe as admin worked)", "Was a good game... Why does anti-cheat even matter in a co-op non-competitive game...? The only thing that has changed for me with them changing anti-cheats is that now I CAN'T LAUNCH THE GAME. I just get an error.…"]}, {"id": "crash-14", "theme": "crash", "w": 14, "share": 15.48, "base": 2.22, "mentions": 266, "what": "Crash and launch, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["Helldivers 2 is a fantastic one-of-a-kind game that I always find myself coming back to. However, the reasons I leave are always due to the negative actions of Arrowhead, and there are only so many times I can do the…", "The game was working fine until now. Easy Anti-Cheat no longer allows me to play. I have no mods installed. The file it flags as a problem is part of Gigabyte RGB Fusion. I'm not going to uninstall my motherboard…"]}, {"id": "crash-15", "theme": "crash", "w": 15, "share": 10.93, "base": 2.34, "mentions": 157, "what": "Crash and launch, week of Nov 2", "patches": "7.2.2", "quotes": ["I've been putting off writing a review on this game because there's so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead reading…", "New eac update wont even let me launch the game Despite having no mods installed. already tried a clean reinstall"]}, {"id": "performance-13", "theme": "performance", "w": 13, "share": 4.89, "base": 1.03, "mentions": 195, "what": "Performance, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["This coming update is probably the most malicious I have seen yet. 1. Modders are extremely rare. The only \"massive\" issue would probably be people cheating in SC which you could mitigate some other way. 2. Rather than…", "changed anti cheats just to mess up performance all because some modders showed how easy it is to fix these issues that have been here for two years, nice going narrowhead"]}, {"id": "performance-14", "theme": "performance", "w": 14, "share": 5.01, "base": 1.03, "mentions": 86, "what": "Performance, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["I love this game, it holds a special place in my heart. This is one of those co-op shooters I find myself having fun every day I jump in, like Left 4 Dead 2, like Halo Firefight, CoD zombies, Killing Floor 2 and so on.…", "Pros: - Cool weapons and fun gameplay - Bazillion bugs Cons: - Devs - Devs - Devs - EAC - Bazillion bugs - Bad performance - Devs slow to fix anything other than very minor bugs - Devs release untested/unfinished…"]}, {"id": "balance-13", "theme": "balance", "w": 13, "share": 11.42, "base": 3.16, "mentions": 455, "what": "Balance, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["Cracking down on mods instead of actually fixing issues in the game we have requested for 2 years is a real kick on the balls. -Stratagem ball bouncing -Excessive ragdoll -Excessive volumetric fog spam that makes the…", "This coming update is probably the most malicious I have seen yet. 1. Modders are extremely rare. The only \"massive\" issue would probably be people cheating in SC which you could mitigate some other way. 2. Rather than…"]}, {"id": "balance-14", "theme": "balance", "w": 14, "share": 10.13, "base": 3.16, "mentions": 174, "what": "Balance, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["For those who just want the TLDR, Helldivers 2 is dying and this is due to Arrowhead's malicious laziness. But for many of you who want me to elaborate more on what I mean, I highly encourage everyone to carefully read…", "Helldivers 2 is a fantastic one-of-a-kind game that I always find myself coming back to. However, the reasons I leave are always due to the negative actions of Arrowhead, and there are only so many times I can do the…"]}, {"id": "balance-15", "theme": "balance", "w": 15, "share": 12.6, "base": 3.88, "mentions": 181, "what": "Balance, week of Nov 2", "patches": "7.2.2", "quotes": ["I've been putting off writing a review on this game because there's so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead reading…", "I'm tired. Just so tired. I wanted to love this game. I really did. It gave me hundreds of hours of special times. But this is the end. Narrowhead has run this poor game into the ground so hard and this was the last…"]}, {"id": "anticheat-13", "theme": "anticheat", "w": 13, "share": 47.36, "base": 2.46, "mentions": 1887, "what": "Anti-cheat and mods, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["Cracking down on mods instead of actually fixing issues in the game we have requested for 2 years is a real kick on the balls. -Stratagem ball bouncing -Excessive ragdoll -Excessive volumetric fog spam that makes the…", "Easy Anti-Cheat blocks the game on an unmodded install. No fix works. (Edit: After 2 days of trying and trying, gguninstall.exe as admin worked)"]}, {"id": "anticheat-14", "theme": "anticheat", "w": 14, "share": 36.5, "base": 2.88, "mentions": 627, "what": "Anti-cheat and mods, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["Not only should we change the Anti-Cheat on and PVE game. But lets implement it so poorly that players cannot even boot the game. You guys are awesome. Keep it up seriously.", "For those who just want the TLDR, Helldivers 2 is dying and this is due to Arrowhead's malicious laziness. But for many of you who want me to elaborate more on what I mean, I highly encourage everyone to carefully read…"]}, {"id": "anticheat-15", "theme": "anticheat", "w": 15, "share": 27.77, "base": 3.7, "mentions": 399, "what": "Anti-cheat and mods, week of Nov 2", "patches": "7.2.2", "quotes": ["I've been putting off writing a review on this game because there's so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead reading…", "New eac update wont even let me launch the game Despite having no mods installed. already tried a clean reinstall"]}], "y_max": 50, "patches": [{"pos": 3.2857142857142856, "label": "7.0.0", "title": "Devoid of Liberty: 7.0.0", "date": "2026-08-12"}, {"pos": 4.0, "label": "7.0.1", "title": "Devoid of Liberty: 7.0.1", "date": "2026-08-17"}, {"pos": 5.142857142857143, "label": "7.0.2", "title": "Devoid of Liberty: 7.0.2", "date": "2026-08-25"}, {"pos": 9.142857142857142, "label": "7.1.0", "title": "Devoid of Liberty: 7.1.0", "date": "2026-09-22"}, {"pos": 9.428571428571429, "label": "7.1.1", "title": "Devoid of Liberty: 7.1.1", "date": "2026-09-24"}, {"pos": 13.142857142857142, "label": "7.2.0", "title": "Devoid of Liberty: 7.2.0", "date": "2026-10-20"}, {"pos": 13.428571428571429, "label": "7.2.1", "title": "Devoid of Liberty: 7.2.1", "date": "2026-10-22"}, {"pos": 14.428571428571429, "label": "7.2.2", "title": "Devoid of Liberty: 7.2.2", "date": "2026-10-29"}, {"pos": 16.285714285714285, "label": "7.2.3", "title": "Devoid of Liberty: 7.2.3", "date": "2026-11-11"}], "metrics": {"model_f1": 0.737, "keyword_f1": 0.722, "n_labeled": 200}, "rule": {"window": 6, "k": 3.0, "min_count": 10, "min_total": 50}}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var KEY = 'patchpulse-verdicts-' + D.appid;
+  var byId = {}; D.themes.forEach(function (t) { byId[t.id] = t; });
+  var spikes = D.spikes.slice().sort(function (a, b) { return b.share - a.share; });
+  var S = { sel: spikes.length ? spikes[0].id : null, focus: spikes.length ? spikes[0].theme : D.themes[0].id, log: [] };
+  try { S.log = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { S.log = []; }
 
-The only thing that has changed for me with them changing anti-cheats is that now I CAN&#x27;T LAUNCH THE GAME.  I just get an error.  Never had an issue with cheating before...  cause again... it&#x27;s not a competitive</blockquote></td></tr><tr><td>Oct 26, 2026</td><td><b style='color:#f1a208'>balance</b></td><td>10.1% (174)</td><td>Devoid of Liberty: 7.2.0; Devoid of Liberty: 7.2.1; Devoid of Liberty: 7.2.2</td><td><blockquote>For those who just want the TLDR, Helldivers 2 is dying and this is due to Arrowhead&#x27;s malicious laziness. 
+  // Every piece of text goes in through textContent, so review text can never become markup.
+  function el(tag, attrs, kids) {
+    var n = tag.indexOf('svg:') === 0 ? document.createElementNS(SVGNS, tag.slice(4)) : document.createElement(tag);
+    for (var k in (attrs || {})) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'on') n.addEventListener('click', attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function fill(id, kids) { var n = document.getElementById(id); n.replaceChildren.apply(n, kids); }
+  function pct(v) { return v.toFixed(1) + '%'; }
+  function num(v) { return v.toLocaleString('en-US'); }
+  function m(text, cls) { return el('span', { class: 'm' + (cls ? ' ' + cls : ''), text: text }); }
+  function verdictOf(id) { var last = null; S.log.forEach(function (e) { if (e.id === id && !last) last = e; }); return last ? last.v : 'open'; }
+  var VLABEL = { open: 'Not reviewed', confirmed: 'Confirmed', rejected: 'False alarm' };
+  function spikeById(id) { return D.spikes.filter(function (s) { return s.id === id; })[0]; }
+  function pick(s) { return function () { S.sel = s.id; S.focus = s.theme; render(); }; }
+  function decide(v) {
+    return function () {
+      var s = spikeById(S.sel), d = new Date();
+      var time = d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+      S.log.unshift({ id: s.id, v: v, what: byId[s.theme].label + ', week of ' + D.week_labels[s.w], time: time });
+      try { localStorage.setItem(KEY, JSON.stringify(S.log)); } catch (e) { /* private mode: verdicts last until reload */ }
+      render();
+    };
+  }
 
-But for many of you who want me to elaborate more on what I mean, I highly encourage everyone to carefully read through my current thoughts on this game as my opinion may change depending on </blockquote><blockquote>Helldivers 2 is a fantastic one-of-a-kind game that I always find myself coming back to. However, the reasons I leave are always due to the negative actions of Arrowhead, and there are only so many times I can do the we&#x27;re so done, and we&#x27;re so back cycle before getting permanent burnout.
+  function renderReader() {
+    var s = spikeById(S.sel);
+    if (!s) {
+      fill('reader', [
+        el('h1', { id: 'reading-head', text: 'No spikes in this window' }),
+        el('p', { class: 'muted', text: 'No theme rose far enough above its ' + D.rule.window + '-week median to flag. Fetch newer reviews with fetch.py, or widen --days to include the last patch.' })
+      ]);
+      return;
+    }
+    var v = verdictOf(s.id);
+    fill('reader', [
+      el('div', { class: 'head' }, [
+        el('h1', { id: 'reading-head', text: byId[s.theme].label + ', week of ' + D.week_labels[s.w] }),
+        el('span', { class: 'verdict ' + v, text: VLABEL[v] })
+      ]),
+      el('div', { class: 'stack' }, [
+        el('span', { class: 'small muted' }, [el('s', { class: 'm', text: pct(s.base) }), ' was the ' + D.rule.window + '-week median']),
+        m(pct(s.share), 'reading'),
+        el('span', { class: 'ink2' }, ['of all ', m(num(D.totals[s.w])), ' reviews that week, from ', m(num(s.mentions)), ' mentions.'])
+      ]),
+      el('span', { class: 'small muted' }, ['Patches within a week: ', m(s.patches || 'none', 'cool')]),
+      s.quotes.length ? el('div', { class: 'quotes' }, s.quotes.map(function (q) { return el('blockquote', { text: q }); })) : null,
+      el('div', { class: 'actions' }, [
+        el('button', { type: 'button', class: 'btn primary', on: decide('confirmed'), text: 'Confirm spike' }),
+        el('button', { type: 'button', class: 'btn', on: decide('rejected'), text: 'Mark false alarm' })
+      ])
+    ]);
+  }
 
-One of th</blockquote><blockquote>I love this game, it holds a special place in my heart. This is one of those co-op shooters I find myself having fun every day I jump in, like Left 4 Dead 2, like Halo Firefight, CoD zombies, Killing Floor 2 and so on. It&#x27;s non-stop fun and chaos that ALWAYS makes a mission feel different, despite t</blockquote></td></tr><tr><td>Nov 02, 2026</td><td><b style='color:#f1a208'>balance</b></td><td>12.6% (181)</td><td>Devoid of Liberty: 7.2.2</td><td><blockquote>I&#x27;ve been putting off writing a review on this game because there&#x27;s so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead reading this, please for the love of all that is Democratic actually listen to the commu</blockquote><blockquote>I&#x27;m tired. Just so tired. I wanted to love this game. I really did. It gave me hundreds of hours of special times. But this is the end. Narrowhead has run this poor game into the ground so hard and this was the last straw. Arrowhead posted a roadmap, organised by date with planned content listed und</blockquote><blockquote>Yes, I have almost 1300 hours in this game. I absolutely loved it. Those hours were almost all on the first year of the game. The amount of dopamine I could get with it was amazing, it was my starship troopers fantasy come true.
-Then the updates started coming, and with them brain dead decisions ab</blockquote></td></tr><tr><td>Oct 19, 2026</td><td><b style='color:#3b8f3e'>anticheat</b></td><td>47.4% (1887)</td><td>Devoid of Liberty: 7.2.0; Devoid of Liberty: 7.2.1</td><td><blockquote>Cracking down on mods instead of actually fixing issues in the game we have requested for 2 years is a real kick on the balls. 
+  function renderBars() {
+    var s = spikeById(S.sel), w = s ? s.w : D.totals.length - 1, theme = s ? s.theme : S.focus;
+    var max = Math.max(10, D.y_max);
+    fill('bars', D.themes.map(function (t) {
+      var v = D.series[t.id][w], b = D.baselines[t.id][w], on = t.id === theme;
+      return el('div', { class: 'bar-row' }, [
+        el('div', { class: 'bar-label' }, [
+          el('span', {}, [el('span', { class: 'swatch' + (on ? ' on' : ''), 'aria-hidden': 'true' }), t.label]),
+          el('span', { class: 'muted' }, [m(pct(v), ''), ', was ', m(pct(b))])
+        ]),
+        el('div', { class: 'track' }, [
+          el('div', { class: 'fill' + (on ? ' on' : ''), style: 'width:' + Math.min(100, v / max * 100).toFixed(1) + '%' }),
+          el('div', { class: 'tick', style: 'left:' + Math.min(100, b / max * 100).toFixed(1) + '%' })
+        ])
+      ]);
+    }));
+  }
 
--Stratagem ball bouncing
--Excessive ragdoll
--Excessive volumetric fog spam that makes the game run worse
--Being unable to mix and match armor and armor passives
--Hellpod s</blockquote><blockquote>Easy Anti-Cheat blocks the game on an unmodded install. 
-No fix works.
+  function renderChips() {
+    fill('chips', D.themes.map(function (t) {
+      return el('button', { type: 'button', class: 'chip', 'aria-pressed': String(t.id === S.focus), text: t.label, on: function () {
+        S.focus = t.id;
+        var first = spikes.filter(function (s) { return s.theme === t.id; })[0];
+        if (first) S.sel = first.id;
+        render();
+      } });
+    }));
+  }
 
-(Edit: After 2 days of trying and trying, gguninstall.exe as admin worked)</blockquote><blockquote>This coming update is probably the most malicious I have seen yet.
+  function renderChart() {
+    var n = D.totals.length, X0 = 56, X1 = 880, Y0 = 28, Y1 = 292, max = D.y_max;
+    var x = function (i) { return X0 + i * (X1 - X0) / Math.max(1, n - 1); };
+    var y = function (v) { return Y1 - v / max * (Y1 - Y0); };
+    var sel = spikeById(S.sel), step = (X1 - X0) / Math.max(1, n - 1);
+    var svg = el('svg:svg', { viewBox: '0 0 960 330', role: 'img', 'aria-label': 'Weekly share of reviews by theme, ' + D.week_labels[0] + ' to ' + D.week_labels[n - 1] + ', with patch lines. ' + byId[S.focus].label + ' is shown in color.' });
+    if (sel) svg.appendChild(el('svg:rect', { x: x(sel.w) - step / 2, y: Y0, width: step, height: Y1 - Y0, style: 'fill: var(--color-cool-soft)' }));
+    [0, max / 2, max].forEach(function (g) {
+      svg.appendChild(el('svg:line', { x1: X0, x2: X1, y1: y(g), y2: y(g), style: 'stroke: var(--color-rule)' }));
+      svg.appendChild(el('svg:text', { x: X0 - 10, y: y(g) + 4, 'text-anchor': 'end', 'font-size': 12, style: 'fill: var(--color-muted)', text: g + '%' }));
+    });
+    var lastLabel = -99;
+    D.patches.forEach(function (p) {
+      var px = x(p.pos);
+      if (px < X0 - 1 || px > X1 + 1) return;
+      svg.appendChild(el('svg:line', { x1: px, x2: px, y1: Y0 - 4, y2: Y1, style: 'stroke: var(--color-rule-2)' }, [el('svg:title', { text: p.date + ': ' + p.title })]));
+      if (px - lastLabel > 40) {
+        svg.appendChild(el('svg:text', { x: px, y: 16, 'text-anchor': 'middle', 'font-size': 12, style: 'fill: var(--color-muted); font-family: var(--font-outlier)', text: p.label }));
+        lastLabel = px;
+      }
+    });
+    var pts = function (id) { return D.series[id].map(function (v, i) { return x(i).toFixed(1) + ',' + y(v).toFixed(1); }).join(' '); };
+    D.themes.forEach(function (t) {
+      if (t.id !== S.focus) svg.appendChild(el('svg:polyline', { points: pts(t.id), fill: 'none', 'stroke-linejoin': 'round', style: 'stroke: var(--color-series-off); stroke-width: 1.5px' }));
+    });
+    svg.appendChild(el('svg:polyline', { points: pts(S.focus), fill: 'none', 'stroke-linejoin': 'round', style: 'stroke: var(--color-cool); stroke-width: 2.5px' }));
+    var last = D.series[S.focus][n - 1];
+    svg.appendChild(el('svg:text', { x: X1 + 8, y: y(last) + 4, 'font-size': 12, 'font-weight': 500, style: 'fill: var(--color-ink)', text: byId[S.focus].short }));
+    spikes.filter(function (s) { return s.theme === S.focus; }).forEach(function (s) {
+      var on = sel && s.id === sel.id;
+      svg.appendChild(el('svg:circle', { cx: x(s.w), cy: y(s.share), r: on ? 9 : 6, 'aria-hidden': 'true', on: pick(s),
+        style: 'cursor: pointer; fill: var(--color-paper-2); stroke: ' + (on ? 'var(--color-ink)' : 'var(--color-cool)') + '; stroke-width: ' + (on ? 3 : 2) + 'px' }));
+    });
+    var every = n > 14 ? 2 : 1;
+    D.week_labels.forEach(function (lab, i) {
+      if ((n - 1 - i) % every) return;
+      svg.appendChild(el('svg:text', { x: x(i), y: 314, 'text-anchor': 'middle', 'font-size': 12, style: 'fill: ' + (sel && i === sel.w ? 'var(--color-ink)' : 'var(--color-muted)'), text: lab }));
+    });
+    fill('chart', [svg]);
+  }
 
-1. Modders are extremely rare. The only &quot;massive&quot; issue would probably be people cheating in SC which you could mitigate some other way.
+  function renderTable() {
+    var head = el('div', { class: 'tr th' }, ['Theme and week', 'Share', 'Was', 'Mentions', 'Verdict'].map(function (h) { return el('span', { text: h }); }));
+    var rows = spikes.map(function (s) {
+      var v = verdictOf(s.id), label = byId[s.theme].label + ', ' + D.week_labels[s.w];
+      return el('div', { class: 'tr' + (s.id === S.sel ? ' sel' : '') }, [
+        el('button', { type: 'button', class: 'row-btn', on: pick(s), 'aria-label': 'Read the ' + label + ' spike', text: label }),
+        m(pct(s.share), 'small'), m(pct(s.base), 'small muted'), m(num(s.mentions), 'small ink2'),
+        el('span', { class: 'verdict ' + v, text: VLABEL[v] })
+      ]);
+    });
+    if (!rows.length) rows = [el('p', { class: 'small muted', style: 'padding: 12px', text: 'No spikes flagged in this window.' })];
+    fill('table', [head].concat(rows));
+    var reviewed = spikes.filter(function (s) { return verdictOf(s.id) !== 'open'; }).length;
+    document.getElementById('reviewed').textContent = reviewed;
+    document.getElementById('spike-count').textContent = spikes.length;
+  }
 
-2. Rather than give actual mod support by separating Modded vs Unmodded games, you are choosin</blockquote></td></tr><tr><td>Oct 26, 2026</td><td><b style='color:#3b8f3e'>anticheat</b></td><td>36.5% (627)</td><td>Devoid of Liberty: 7.2.0; Devoid of Liberty: 7.2.1; Devoid of Liberty: 7.2.2</td><td><blockquote>Not only should we change the Anti-Cheat on and PVE game. But lets implement it so poorly that players cannot even boot the game. You guys are awesome. Keep it up seriously.</blockquote><blockquote>For those who just want the TLDR, Helldivers 2 is dying and this is due to Arrowhead&#x27;s malicious laziness. 
+  function renderTrail() {
+    document.getElementById('trail-empty').hidden = S.log.length > 0;
+    fill('trail', S.log.map(function (e) {
+      return el('li', {}, [
+        el('span', {}, [el('span', { class: 'who', text: 'You' }), ' ', el('span', { class: 'ink2', text: e.v === 'confirmed' ? 'confirmed a spike' : 'marked a false alarm' })]),
+        el('span', { text: e.what }),
+        m(e.time, 'xs cool')
+      ]);
+    }));
+  }
 
-But for many of you who want me to elaborate more on what I mean, I highly encourage everyone to carefully read through my current thoughts on this game as my opinion may change depending on </blockquote><blockquote>Helldivers 2 is a fantastic one-of-a-kind game that I always find myself coming back to. However, the reasons I leave are always due to the negative actions of Arrowhead, and there are only so many times I can do the we&#x27;re so done, and we&#x27;re so back cycle before getting permanent burnout.
+  function renderStatic() {
+    document.getElementById('game').textContent = D.game;
+    document.getElementById('appid').textContent = D.appid;
+    document.getElementById('from').textContent = D.range[0];
+    document.getElementById('to').textContent = D.range[1];
+    var facts = [['Reviews analyzed', num(D.n_reviews), 'English, from Steam'], ['Negative reviews', num(D.n_negative), pct(D.n_negative / D.n_reviews * 100) + ' of the total']];
+    if (D.metrics) facts.push(['Classifier macro F1', D.metrics.model_f1.toFixed(3), 'Keywords alone score ' + D.metrics.keyword_f1.toFixed(3)], ['Labeled reviews', num(D.metrics.n_labeled), 'Used to train and score it']);
+    fill('facts', facts.map(function (f) { return el('div', {}, [el('span', { class: 'xs muted', text: f[0] }), m(f[1]), el('span', { class: 'xs muted', text: f[2] })]); }));
+    document.getElementById('method').textContent = 'Themes tagged by ' + D.method + '. A week is flagged when a theme\'s share beats the median of the ' + D.rule.window + ' weeks before it by ' + D.rule.k + ' robust deviations, with at least ' + D.rule.min_count + ' mentions and ' + D.rule.min_total + ' reviews. A spike near a patch is a lead, not proof the patch caused it.';
+  }
 
-One of th</blockquote></td></tr><tr><td>Nov 02, 2026</td><td><b style='color:#3b8f3e'>anticheat</b></td><td>27.8% (399)</td><td>Devoid of Liberty: 7.2.2</td><td><blockquote>I&#x27;ve been putting off writing a review on this game because there&#x27;s so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead reading this, please for the love of all that is Democratic actually listen to the commu</blockquote><blockquote>New eac update wont even let me launch the game Despite having no mods installed. already tried a clean reinstall</blockquote><blockquote>I&#x27;m tired. Just so tired. I wanted to love this game. I really did. It gave me hundreds of hours of special times. But this is the end. Narrowhead has run this poor game into the ground so hard and this was the last straw. Arrowhead posted a roadmap, organised by date with planned content listed und</blockquote></td></tr></table>
-<h2>Classifier accuracy</h2><p>5-fold cross-validation on 200 labeled negative reviews. Macro F1: model 0.737, keyword baseline 0.722.</p><table><tr><th>Theme</th><th>Model P / R / F1</th><th>Keywords P / R / F1</th><th>Labeled positives</th></tr><tr><td>crash</td><td>0.72 / 0.62 / 0.67</td><td>0.71 / 0.54 / 0.61</td><td>50</td></tr><tr><td>performance</td><td>0.72 / 0.95 / 0.82</td><td>0.72 / 0.95 / 0.82</td><td>19</td></tr><tr><td>controls</td><td>0.0 / 0.0 / 0.0</td><td>0.17 / 1.0 / 0.29</td><td>1 (too few to score)</td></tr><tr><td>balance</td><td>0.55 / 0.65 / 0.6</td><td>0.55 / 0.65 / 0.6</td><td>26</td></tr><tr><td>anticheat</td><td>0.79 / 0.94 / 0.86</td><td>0.79 / 0.95 / 0.86</td><td>79</td></tr></table>
-<h2>Method and limits</h2><p class="note">A week is flagged when a theme's share of all reviews exceeds the median of the
-previous 6 weeks by 3 robust deviations (scaled MAD, floor 1%), with at least 10 mentions and
-50 reviews that week. A spike near a patch is a lead to investigate, not proof the patch caused it. Review bombs,
-sales and news coverage also move these numbers. Only English reviews are included.</p></body></html>
+  function render() { renderReader(); renderBars(); renderChips(); renderChart(); renderTable(); renderTrail(); }
+  renderStatic();
+  render();
+})();
+</script>
+</body>
+</html>

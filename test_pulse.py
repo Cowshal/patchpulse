@@ -19,3 +19,15 @@ assert keyword_tags("the flagship game is plaguing me")[1] == 0
 assert keyword_tags("so laggy since the patch")[1] == 1
 assert keyword_tags("grinding super credits for hours")[3] == 0
 print("audit regression tests passed")
+
+# The dashboard embeds review text as JSON inside <script>; a review must not be able to close that tag.
+from pulse import render_page
+evil = "</script><script>alert(1)</script>"
+page = render_page({"spikes": [{"what": evil, "share": 1.0, "base": 0.5}], "quote": evil}, "<b>t</b>")
+assert "<script>alert(1)" not in page and "alert(1)" in page
+assert page.count("</script>") == page.count("<script")  # only the template's own tags close
+assert "<title>&lt;b&gt;t&lt;/b&gt;</title>" in page
+print("dashboard escaping tests passed")
+from pulse import and_list
+assert and_list([]) == "" and and_list(["7.2.0"]) == "7.2.0"
+assert and_list(["7.2.0", "7.2.1", "7.2.2"]) == "7.2.0, 7.2.1 and 7.2.2"

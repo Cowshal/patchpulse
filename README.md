@@ -98,7 +98,13 @@ patch notes. Remove news posts that are not patches; add any that are missing.
 3. **Spike detector**: a theme's weekly share of all reviews is flagged when it exceeds the
    median of the previous 6 weeks by 3 robust deviations (scaled MAD), with at least 10 mentions
    and 50 reviews that week.
-4. **Dashboard**: one static HTML page in `docs/`, ready for GitHub Pages.
+4. **Dashboard**: `pulse.py` fills the `dashboard.html` template with the week-by-week data as
+   JSON and writes one static page to `docs/`, ready for GitHub Pages. No chart library: the
+   chart is plain SVG drawn by a small script. Pick a spike to see its share against the
+   baseline, the patches near it and what players wrote. Then confirm it or mark it a false
+   alarm. Verdicts are saved in your browser only. The design follows the
+   [Hallmark](https://github.com/Nutlope/hallmark) rules and its Console theme (dark graphite;
+   amber marks your actions, blue marks measurements).
 
 ## Limits
 
