@@ -67,6 +67,28 @@ After the fixes, performance precision rose from 0.64 to 0.72 and one weak perfo
 Every spike is a real change in what players wrote about. They all follow one event, so they
 are not independent findings. A spike near a patch is a lead, not proof the patch caused it.
 
+## Website
+
+Search any Steam game and get its dashboard:
+
+```bash
+.venv/bin/python app.py   # then open http://localhost:5050
+```
+
+The first check of a game reads up to 20,000 English reviews from the last 120 days, which
+takes one to four minutes. A progress page shows how far back it has read. Results are kept for a day in
+`data/web/`. Two games are read at a time, so Steam's rate limit isn't hit.
+
+The website differs from the scripts below in two ways:
+- Games without hand labels are tagged with the keyword rules, not the trained model. Those
+  scored 0.722 macro F1 on Helldivers 2 labels, against 0.737 for the model.
+- Patch dates are guessed from announcement titles and not checked by hand. Each dashboard
+  says so.
+
+It runs on Flask's built-in server, which is fine on your own machine. Hosting it publicly would
+need a production server (for example gunicorn with one worker and several threads, because
+the job list lives in memory).
+
 ## Run it
 
 ```bash

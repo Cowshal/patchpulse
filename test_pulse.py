@@ -31,3 +31,33 @@ print("dashboard escaping tests passed")
 from pulse import and_list
 assert and_list([]) == "" and and_list(["7.2.0"]) == "7.2.0"
 assert and_list(["7.2.0", "7.2.1", "7.2.2"]) == "7.2.0, 7.2.1 and 7.2.2"
+
+# build_report end to end on made-up reviews: a crash spike in the week of a patch, no trained model (app id 0).
+from datetime import datetime, timedelta
+from pulse import build_report
+start = datetime(2026, 1, 5)  # a Monday
+fake = []
+for wk in range(8):
+    for i in range(100):
+        crash = wk == 7 and i < 40
+        ts = (start + timedelta(weeks=wk, hours=i)).timestamp()
+        fake.append({"id": f"{wk}-{i}", "ts": ts, "voted_up": not crash and i % 10 != 0, "votes_up": i,
+                     "text": "game crashes on launch" if crash else "fun game" if i % 10 else "boring"})
+r = build_report(0, "Test game", fake, [("2026-02-23", "Patch 1.2.0")])
+assert [s["theme"] for s in r["spikes"]] == ["crash"] and r["spikes"][0]["patches"] == "1.2.0"
+assert r["metrics"] is None and r["method"].startswith("keyword rules")
+try:
+    build_report(0, "Empty", [], [])
+    raise AssertionError("expected ValueError")
+except ValueError:
+    pass
+print("report tests passed")
+
+# Website routes that need no network.
+from app import app
+c = app.test_client()
+assert c.get("/api/search?q=a").get_json() == []
+assert c.get("/api/status/999999999").get_json() == {"state": "missing"}
+assert c.get("/game/abc").status_code == 404
+assert b"What did players complain" in c.get("/").data
+print("website tests passed")

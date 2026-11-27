@@ -6,3 +6,4 @@ data/*_reviews.jsonl
 data/*.joblib
 .venv.nosync/
 .claude/
+data/web/

@@ -34,7 +34,7 @@ def get_json(url, params):
             time.sleep(5 * (attempt + 1))
 
 
-def fetch_reviews(appid, days, max_reviews):
+def fetch_reviews(appid, days, max_reviews, on_page=lambda n, ts: print(f"  {n} reviews, oldest {datetime.fromtimestamp(ts):%Y-%m-%d}")):
     cutoff = time.time() - days * 86400
     cursor, out, seen = "*", [], set()
     while len(out) < max_reviews:
@@ -58,8 +58,11 @@ def fetch_reviews(appid, days, max_reviews):
                 "playtime_h": round(r["author"].get("playtime_at_review", 0) / 60, 1),
                 "text": r["review"],
             })
+        if resp.get("cursor") in (None, cursor):
+            break  # no next page; without this a stuck cursor loops forever
         cursor = resp["cursor"]
-        print(f"  {len(out)} reviews, oldest {datetime.fromtimestamp(out[-1]['ts']):%Y-%m-%d}")
+        if out:
+            on_page(len(out), out[-1]["ts"])
         time.sleep(1)  # be polite; the API is keyless and rate-limited
     return out
 
@@ -67,10 +70,10 @@ def fetch_reviews(appid, days, max_reviews):
 def fetch_patches(appid, days):
     cutoff = time.time() - days * 86400
     items = get_json(NEWS, {"appid": appid, "count": 100, "feeds": "steam_community_announcements"})["appnews"]["newsitems"]
-    return [
+    return sorted(
         (datetime.fromtimestamp(n["date"], timezone.utc).strftime("%Y-%m-%d"), n["title"])
         for n in items if n["date"] >= cutoff and PATCH_TITLE.search(n["title"])
-    ]
+    )
 
 
 def main():

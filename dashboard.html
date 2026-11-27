@@ -41,6 +41,7 @@ p { margin: 0; }
 .top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-top: 14px; padding-bottom: 14px; }
 .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; font-size: var(--text-lg); font-weight: 500; letter-spacing: var(--tracking-display); }
 .brand svg { color: var(--color-cool); }
+.home { color: var(--color-ink); font-size: var(--text-sm); text-underline-offset: 3px; }
 main.wrap { display: flex; flex-direction: column; gap: 24px; padding-top: 24px; padding-bottom: 32px; }
 
 .seams { display: grid; gap: var(--rule-hair); background: var(--color-rule); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
@@ -111,6 +112,7 @@ main.wrap { display: flex; flex-direction: column; gap: 24px; padding-top: 24px;
 <span class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,14 7,14 9.5,6 13,19 15.5,10 22,10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>PatchPulse</span>
 <span class="small"><span id="game"></span> <span class="muted">(Steam <span class="m" id="appid"></span>)</span></span>
 <span class="small muted">Reviews from <span class="m ink2" id="from"></span> to <span class="m ink2" id="to"></span></span>
+{{HOME}}
 </div>
 </header>
 
@@ -213,7 +215,7 @@ main.wrap { display: flex; flex-direction: column; gap: 24px; padding-top: 24px;
     if (!s) {
       fill('reader', [
         el('h1', { id: 'reading-head', text: 'No spikes in this window' }),
-        el('p', { class: 'muted', text: 'No theme rose far enough above its ' + D.rule.window + '-week median to flag. Fetch newer reviews with fetch.py, or widen --days to include the last patch.' })
+        el('p', { class: 'muted', text: 'No theme rose far enough above its ' + D.rule.window + '-week median to flag, so complaints held steady across these weeks. The chart below still shows each theme week by week.' })
       ]);
       return;
     }

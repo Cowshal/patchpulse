@@ -56,33 +56,31 @@ def and_list(items):
     return " and ".join(filter(None, [", ".join(items[:-1]), items[-1]])) if items else ""
 
 
-def render_page(data, title):
+def render_page(data, title, home=None):
     """Fill the template. JSON is made safe to sit inside <script>: no '<' survives, so review text can't close the tag."""
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
     rows = "".join(
         f"<li>{html.escape(s['what'])}: {s['share']:.1f}%, was {s['base']:.1f}%</li>" for s in data["spikes"]
     ) or "<li>No spikes flagged in this window.</li>"
     page = TEMPLATE.read_text()
-    return page.replace("{{TITLE}}", html.escape(title)).replace("{{NOSCRIPT_ROWS}}", rows).replace("{{DATA_JSON}}", payload)
+    link = f'<a class="home" href="{html.escape(home)}">Check another game</a>' if home else ""
+    return page.replace("{{HOME}}", link).replace("{{TITLE}}", html.escape(title)).replace("{{NOSCRIPT_ROWS}}", rows).replace("{{DATA_JSON}}", payload)
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("appid", type=int)
-    ap.add_argument("--name", default=None)
-    a = ap.parse_args()
-    name = a.name or f"App {a.appid}"
-
-    df = pd.DataFrame(load_reviews(a.appid))
+def build_report(appid, name, reviews, patches, method_note=""):
+    """Turn reviews (dicts from fetch_reviews) and patches ([(YYYY-MM-DD, title)]) into the dashboard's data."""
+    if not reviews:
+        raise ValueError("no reviews")
+    df = pd.DataFrame(reviews)
     df["date"] = pd.to_datetime(df["ts"], unit="s")
     df["week"] = df["date"].dt.to_period("W-SUN").dt.start_time
     neg = df[~df["voted_up"]].copy()
 
-    mp = model_path(a.appid)
-    metrics_file = DATA / f"{a.appid}_metrics.json"
+    mp = model_path(appid)
+    metrics_file = DATA / f"{appid}_metrics.json"
     metrics = json.loads(metrics_file.read_text()) if metrics_file.exists() and mp.exists() else None
     kw = pd.DataFrame([keyword_tags(t) for t in neg["text"]], index=neg.index, columns=THEMES)
-    if mp.exists():
+    if mp.exists() and len(neg):
         neg[THEMES] = pd.DataFrame(joblib.load(mp).predict(neg["text"]), index=neg.index, columns=THEMES)
         method = "a trained classifier (TF-IDF plus keyword features, logistic regression)"
         weak = [t for t in THEMES if metrics and metrics["model"][t]["positives"] < MIN_POSITIVES]
@@ -90,13 +88,15 @@ def main():
             neg[weak] = kw[weak]  # too few labels to learn these; keywords are better than all-zero
             method += f", with keywords for {', '.join(weak)} (too few labels)"
     else:
-        neg[THEMES], method = kw, "keyword rules (no trained model yet)"
+        neg[THEMES], method = kw, "keyword rules (no trained model for this game)"
+        metrics = None
 
     weeks = sorted(df["week"].unique())
     weekly = neg.groupby("week")[THEMES].sum().reindex(weeks, fill_value=0)
     totals = df.groupby("week").size().reindex(weeks, fill_value=0)
 
-    patches = pd.read_csv(patches_path(a.appid), parse_dates=["date"]) if patches_path(a.appid).exists() else pd.DataFrame(columns=["date", "title"])
+    patches = pd.DataFrame(patches, columns=["date", "title"])
+    patches["date"] = pd.to_datetime(patches["date"])
     version = lambda title: (re.search(r"\d+\.\d+(?:\.\d+)?", title) or [title[:12]])[0]
 
     series, baselines, spikes = {}, {}, []
@@ -117,8 +117,8 @@ def main():
                 "quotes": [textwrap.shorten(x, 220, placeholder="…") for x in hits["text"]],
             })
 
-    data = {
-        "game": name, "appid": a.appid, "method": method,
+    return {
+        "game": name, "appid": appid, "method": method + method_note,
         "range": [f"{day(df['date'].min())}, {df['date'].min().year}", f"{day(df['date'].max())}, {df['date'].max().year}"],
         "n_reviews": len(df), "n_negative": len(neg),
         "week_labels": [day(w) for w in weeks], "totals": totals.tolist(),
@@ -130,12 +130,22 @@ def main():
         "metrics": metrics and {"model_f1": metrics["model_macro_f1"], "keyword_f1": metrics["keyword_baseline_macro_f1"], "n_labeled": metrics["n_labeled"]},
         "rule": {"window": WINDOW, "k": K, "min_count": MIN_COUNT, "min_total": MIN_TOTAL},
     }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("appid", type=int)
+    ap.add_argument("--name", default=None)
+    a = ap.parse_args()
+    pp = patches_path(a.appid)
+    patches = pd.read_csv(pp, dtype=str)[["date", "title"]].values.tolist() if pp.exists() else []
+    data = build_report(a.appid, a.name or f"App {a.appid}", load_reviews(a.appid), patches)
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(render_page(data, f"PatchPulse: {name}"))
+    OUT.write_text(render_page(data, f"PatchPulse: {data['game']}"))
     print(f"Wrote {OUT}")
-    print(f"{len(df)} reviews, {len(neg)} negative, {len(spikes)} spikes flagged using {method}.")
-    for s in spikes:
-        print(f"  {weeks[s['w']]:%Y-%m-%d}  {s['theme']:<12} {s['share']:.1f}% ({s['mentions']} mentions)  patch: {s['patches'] or 'none within a week'}")
+    print(f"{data['n_reviews']} reviews, {data['n_negative']} negative, {len(data['spikes'])} spikes flagged using {data['method']}.")
+    for s in data["spikes"]:
+        print(f"  {data['week_labels'][s['w']]:<7} {s['theme']:<12} {s['share']:.1f}% ({s['mentions']} mentions)  patch: {s['patches'] or 'none within a week'}")
 
 
 if __name__ == "__main__":

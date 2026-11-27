@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatchPulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap">
+<style>
+/* Same Console tokens as dashboard.html, so search, progress and results read as one product. */
+:root {
+  --color-paper: oklch(17% 0.008 250); --color-paper-2: oklch(21% 0.009 250); --color-paper-3: oklch(13.5% 0.007 250);
+  --color-ink: oklch(95% 0.005 250); --color-ink-2: oklch(83% 0.008 250); --color-muted: oklch(71% 0.01 250);
+  --color-rule: oklch(31% 0.01 250); --color-rule-2: oklch(42% 0.012 250);
+  --color-accent: oklch(82% 0.15 80); --color-focus: oklch(82% 0.15 80); --color-accent-soft: oklch(29% 0.05 80);
+  --color-cool: oklch(77% 0.12 245); --color-cool-soft: oklch(29% 0.05 245); --color-bad: oklch(70% 0.17 25);
+  --font-display: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-outlier: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --radius-card: 10px; --radius-pill: 6px; --rule-hair: 1px; --tracking-display: -0.03em;
+  --text-xs: 13px; --text-sm: 14px; --text-md: 16px; --text-lg: 19px; --text-xl: 23px; --text-hero: clamp(30px, 6vw, 44px); --text-reading: clamp(52px, 9vw, 72px);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-md); line-height: 1.55; }
+h1, h2 { font-weight: 500; letter-spacing: var(--tracking-display); line-height: 1.1; margin: 0; overflow-wrap: break-word; }
+h1 { font-size: var(--text-hero); max-width: 20ch; } h2 { font-size: var(--text-lg); }
+p { margin: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+::selection { background: var(--color-accent-soft); }
+.m { font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; }
+.muted { color: var(--color-muted); } .small { font-size: var(--text-sm); } .xs { font-size: var(--text-xs); }
+
+.top { border-bottom: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+.top .wrap { max-width: 1280px; display: flex; align-items: center; padding-top: 14px; padding-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; font-size: var(--text-lg); font-weight: 500; letter-spacing: var(--tracking-display); text-decoration: none; }
+.brand svg { color: var(--color-cool); }
+main.wrap { display: flex; flex-direction: column; gap: 32px; padding-top: clamp(32px, 8vw, 72px); padding-bottom: 48px; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+
+label { font-size: var(--text-sm); color: var(--color-ink-2); }
+input[type=search] {
+  width: 100%; font: inherit; font-size: var(--text-lg); color: var(--color-ink); background: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-pill); padding: 14px 16px;
+}
+input[type=search]::placeholder { color: var(--color-muted); }
+input[type=search]:focus-visible { outline-offset: 0; }
+
+.list { list-style: none; margin: 0; padding: 0; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
+.list:empty { display: none; }
+.list li + li { border-top: var(--rule-hair) solid var(--color-rule); }
+.list a { display: flex; align-items: center; gap: 14px; padding: 10px 14px; background: var(--color-paper-2); text-decoration: none; }
+.list a:hover { background: var(--color-cool-soft); }
+.list img { width: 92px; height: 35px; object-fit: cover; border-radius: 3px; flex: none; background: var(--color-paper-3); }
+.list .name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+.reading { font-size: var(--text-reading); line-height: 1; letter-spacing: -0.04em; }
+.track { height: 6px; background: var(--color-paper-3); border-radius: 3px; overflow: hidden; }
+.track > div { height: 100%; width: 0; background: var(--color-cool); transition: width 400ms ease-out; }
+.error { color: var(--color-bad); }
+.btn { display: inline-block; font: inherit; font-size: var(--text-sm); font-weight: 500; padding: 10px 16px; border-radius: var(--radius-pill);
+  background: var(--color-accent); color: oklch(18% 0.04 75); text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .track > div { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,14 7,14 9.5,6 13,19 15.5,10 22,10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>PatchPulse</a>
+</div></header>
+
+<main class="wrap" id="search-view" hidden>
+<div class="stack">
+<h1>What did players complain about after each update?</h1>
+<p class="muted">Pick a Steam game. PatchPulse reads its reviews from the last 120 days and flags the weeks where a complaint jumped, next to the patches released then.</p>
+</div>
+<div class="stack">
+<label for="q">Steam game</label>
+<input type="search" id="q" placeholder="Helldivers 2" autocomplete="off" spellcheck="false">
+<p class="small muted" id="search-note" aria-live="polite"></p>
+<ul class="list" id="results"></ul>
+</div>
+<section class="stack" id="recent-box" hidden aria-labelledby="recent-head">
+<h2 id="recent-head">Checked recently</h2>
+<ul class="list" id="recent"></ul>
+</section>
+</main>
+
+<main class="wrap" id="progress-view" hidden>
+<div class="stack" aria-live="polite">
+<h1 id="p-head">Reading reviews</h1>
+<p class="muted" id="p-sub">Waiting for a free slot.</p>
+</div>
+<div class="stack">
+<span class="m reading" id="p-count">0</span>
+<span class="small muted">reviews read so far</span>
+<div class="track" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" id="p-track"><div id="p-bar"></div></div>
+<span class="xs muted">The first check of a game takes a couple of minutes. Results are kept for a day after that.</span>
+</div>
+<div class="stack" id="p-error" hidden>
+<p class="error" id="p-error-text"></p>
+<p class="small"><a class="btn" id="p-retry" href="#">Try again</a> <a href="/" style="margin-left: 12px">Search for another game</a></p>
+</div>
+</main>
+
+<script>
+(function () {
+  // Text goes in through textContent only: game names come from Steam.
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in (attrs || {})) { if (k === 'text') n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function num(v) { return v.toLocaleString('en-US'); }
+  function ago(t) {
+    var h = Math.round((Date.now() / 1000 - t) / 3600);
+    return h < 1 ? 'less than an hour ago' : h === 1 ? 'an hour ago' : h < 48 ? h + ' hours ago' : Math.round(h / 24) + ' days ago';
+  }
+  function gameRow(g, meta) {
+    var img = g.img && g.img.indexOf('https://') === 0 ? el('img', { src: g.img, alt: '', loading: 'lazy' }) : null;
+    return el('li', {}, [el('a', { href: '/game/' + g.id }, [img, el('span', { class: 'name', text: g.name }), el('span', { class: 'm xs muted', text: meta })])]);
+  }
+
+  var match = location.pathname.match(/^\/game\/(\d+)$/);
+  if (match) return progress(match[1]);
+
+  document.getElementById('search-view').hidden = false;
+  var q = document.getElementById('q'), note = document.getElementById('search-note'), results = document.getElementById('results');
+  var timer, seq = 0;
+  q.focus();
+  q.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(search, 250);
+  });
+  function search() {
+    var term = q.value.trim(), mine = ++seq;
+    if (term.length < 2) { results.replaceChildren(); note.textContent = ''; return; }
+    note.textContent = 'Searching Steam…';
+    fetch('/api/search?q=' + encodeURIComponent(term)).then(function (r) { return r.json(); }).then(function (items) {
+      if (mine !== seq) return;  // a newer search already answered
+      if (items.error) { note.textContent = items.error; results.replaceChildren(); return; }
+      note.textContent = items.length ? '' : 'No Steam games match "' + term + '".';
+      results.replaceChildren.apply(results, items.map(function (g) { return gameRow(g, 'Steam ' + g.id); }));
+    }).catch(function () { if (mine === seq) note.textContent = 'Search failed. Check your connection and type again.'; });
+  }
+  fetch('/api/recent').then(function (r) { return r.json(); }).then(function (items) {
+    if (!items.length) return;
+    document.getElementById('recent-box').hidden = false;
+    document.getElementById('recent').replaceChildren.apply(document.getElementById('recent'), items.map(function (g) {
+      return gameRow(g, (g.spikes === 1 ? '1 spike' : g.spikes + ' spikes') + ', ' + ago(g.at));
+    }));
+  }).catch(function () {});
+
+  function progress(appid) {
+    document.getElementById('progress-view').hidden = false;
+    document.getElementById('p-retry').href = '/game/' + appid + '?retry=1';
+    function tick() {
+      fetch('/api/status/' + appid).then(function (r) { return r.json(); }).then(function (s) {
+        if (s.state === 'done' || s.state === 'missing') { location.replace('/game/' + appid); return; }
+        var name = s.name || 'this game';
+        document.title = 'Checking ' + name + ' | PatchPulse';
+        document.getElementById('p-head').textContent = 'Reading reviews for ' + name;
+        document.getElementById('p-count').textContent = num(s.n || 0);
+        if (s.state === 'error') {
+          document.getElementById('p-head').textContent = 'Couldn’t check ' + name;
+          document.getElementById('p-sub').textContent = 'The check stopped.';
+          document.getElementById('p-error').hidden = false;
+          document.getElementById('p-error-text').textContent = s.error;
+          return;
+        }
+        var done = 0;
+        if (s.oldest) {
+          var reached = new Date(s.oldest * 1000);
+          done = Math.max((Date.now() / 1000 - s.oldest) / (s.days * 86400), s.n / s.max);
+          document.getElementById('p-sub').textContent = 'Back to ' + reached.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', going back ' + s.days + ' days.';
+        } else if (s.state === 'reading') {
+          document.getElementById('p-sub').textContent = 'Asking Steam for reviews.';
+        }
+        var p = Math.min(100, Math.round(done * 100));
+        document.getElementById('p-bar').style.width = p + '%';
+        document.getElementById('p-track').setAttribute('aria-valuenow', p);
+        setTimeout(tick, 1500);
+      }).catch(function () { setTimeout(tick, 4000); });
+    }
+    tick();
+  }
+})();
+</script>
+</body>
+</html>
