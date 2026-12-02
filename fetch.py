@@ -21,14 +21,22 @@ NEWS = API + "/ISteamNews/GetNewsForApp/v2/"
 PATCH_TITLE = re.compile(r"patch|update|hotfix|\b\d+\.\d+", re.I)
 
 
-def get_json(url, params):
+def get_json(url, params, deadline=45, tries=4):
     req = urllib.request.Request(url + "?" + urllib.parse.urlencode(params), headers={"User-Agent": "patchpulse"})
-    for attempt in range(4):
+    for attempt in range(tries):
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
-                return json.load(r)
+            start = time.monotonic()
+            with urllib.request.urlopen(req, timeout=20) as r:
+                # timeout= only fires after 20 s of silence; Steam sometimes trickles bytes for 15+ minutes,
+                # so also cap the whole answer at `deadline` seconds.
+                body = bytearray()
+                while chunk := r.read1(65536):
+                    body += chunk
+                    if time.monotonic() - start > deadline:
+                        raise TimeoutError(f"no full answer within {deadline} s")
+            return json.loads(body)
         except Exception as e:
-            if attempt == 3:
+            if attempt == tries - 1:
                 raise
             print(f"  retry after error: {e}")
             time.sleep(5 * (attempt + 1))
@@ -38,11 +46,14 @@ def fetch_reviews(appid, days, max_reviews, on_page=lambda n, ts: print(f"  {n} 
     cutoff = time.time() - days * 86400
     cursor, out, seen = "*", [], set()
     while len(out) < max_reviews:
-        q = {"appid": appid, "num_per_page": 100, "filter": 1, "cursor": cursor}  # filter 1 = newest first
+        # filter 1 = newest first. purchase_type 1 = every review; the default counts Steam purchases only,
+        # which is zero for free-to-play games like Marvel Rivals (2 = non-Steam purchases only).
+        q = {"appid": appid, "num_per_page": 100, "filter": 1, "purchase_type": 1, "cursor": cursor}
         resp = get_json(REVIEWS, {"input_json": json.dumps(q)})["response"]
         batch = resp.get("reviews", [])
         if not batch:
             break
+        before = len(out)
         for r in batch:
             if r["timestamp_created"] < cutoff:
                 return out
@@ -58,8 +69,8 @@ def fetch_reviews(appid, days, max_reviews, on_page=lambda n, ts: print(f"  {n} 
                 "playtime_h": round(r["author"].get("playtime_at_review", 0) / 60, 1),
                 "text": r["review"],
             })
-        if resp.get("cursor") in (None, cursor):
-            break  # no next page; without this a stuck cursor loops forever
+        if len(out) == before or resp.get("cursor") in (None, cursor):
+            break  # Steam can repeat old pages under new cursors; without this the loop never ends
         cursor = resp["cursor"]
         if out:
             on_page(len(out), out[-1]["ts"])

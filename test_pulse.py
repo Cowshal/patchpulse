@@ -61,3 +61,56 @@ assert c.get("/api/status/999999999").get_json() == {"state": "missing"}
 assert c.get("/game/abc").status_code == 404
 assert b"What did players complain" in c.get("/").data
 print("website tests passed")
+
+# Review paging must end when Steam keeps sending the same reviews under fresh cursors.
+import itertools
+import fetch
+page = [{"recommendationid": str(i), "timestamp_created": 2e9, "voted_up": True, "review": "ok", "author": {}} for i in range(100)]
+cursors = itertools.count()
+real_get_json, real_sleep = fetch.get_json, fetch.time.sleep
+fetch.get_json = lambda url, params: {"response": {"reviews": page, "cursor": str(next(cursors))}}
+fetch.time.sleep = lambda s: None
+assert len(fetch.fetch_reviews(1, 120, 20000, lambda n, ts: None)) == 100 and next(cursors) == 2
+fetch.get_json, fetch.time.sleep = real_get_json, real_sleep
+print("paging tests passed")
+
+# A server that trickles bytes forever must not hang get_json: the whole answer has a deadline.
+import http.server
+import threading
+import time
+
+
+class Trickle(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        try:
+            for _ in range(50):
+                self.wfile.write(b" ")
+                self.wfile.flush()
+                time.sleep(0.2)
+        except OSError:
+            pass
+
+    def log_message(self, *args):
+        pass
+
+
+srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Trickle)
+threading.Thread(target=srv.serve_forever, daemon=True).start()
+t = time.monotonic()
+try:
+    real_get_json(f"http://127.0.0.1:{srv.server_port}/", {}, deadline=1, tries=1)
+    raise AssertionError("expected TimeoutError")
+except TimeoutError:
+    assert time.monotonic() - t < 3
+srv.shutdown()
+print("request deadline tests passed")
+
+from pulse import patch_label
+import pandas as pd
+d = pd.Timestamp("2026-10-08")
+assert patch_label("Marvel Rivals Version 20261015 Patch Notes", d) == "20261015"
+assert patch_label("Patch 7.2.0 is live", d) == "7.2.0"
+assert patch_label("Dev Vision Vol. 22 | Marvel Rivals", d) == "Oct 8"
+print("patch label tests passed")

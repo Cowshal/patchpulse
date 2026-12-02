@@ -56,6 +56,12 @@ def and_list(items):
     return " and ".join(filter(None, [", ".join(items[:-1]), items[-1]])) if items else ""
 
 
+def patch_label(title, date):
+    """"Version 20261015 Patch Notes" -> "20261015", "Patch 7.2.0" -> "7.2.0", anything else -> its date."""
+    m = re.search(r"\bversion\s+([\w.]+)|\b(\d+\.\d+(?:\.\d+)?)\b", title, re.I)
+    return (m.group(1) or m.group(2)) if m else day(date)
+
+
 def render_page(data, title, home=None):
     """Fill the template. JSON is made safe to sit inside <script>: no '<' survives, so review text can't close the tag."""
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
@@ -97,7 +103,6 @@ def build_report(appid, name, reviews, patches, method_note=""):
 
     patches = pd.DataFrame(patches, columns=["date", "title"])
     patches["date"] = pd.to_datetime(patches["date"])
-    version = lambda title: (re.search(r"\d+\.\d+(?:\.\d+)?", title) or [title[:12]])[0]
 
     series, baselines, spikes = {}, {}, []
     for t in THEMES:
@@ -113,7 +118,7 @@ def build_report(appid, name, reviews, patches, method_note=""):
             spikes.append({
                 "id": f"{t}-{i}", "theme": t, "w": i, "share": series[t][i], "base": baselines[t][i],
                 "mentions": int(weekly.loc[wk, t]), "what": f"{LABELS[t][0]}, week of {day(wk)}",
-                "patches": and_list([version(x) for x in near["title"]]),
+                "patches": and_list([patch_label(x, d) for x, d in zip(near["title"], near["date"])]),
                 "quotes": [textwrap.shorten(x, 220, placeholder="…") for x in hits["text"]],
             })
 
@@ -125,7 +130,7 @@ def build_report(appid, name, reviews, patches, method_note=""):
         "themes": [{"id": t, "label": LABELS[t][0], "short": LABELS[t][1]} for t in THEMES],
         "series": series, "baselines": baselines, "spikes": spikes,
         "y_max": max(10, math.ceil(max(max(v) for v in series.values()) / 10) * 10),
-        "patches": [{"pos": (p["date"] - weeks[0]).days / 7, "label": version(p["title"]), "title": p["title"], "date": f"{p['date']:%Y-%m-%d}"}
+        "patches": [{"pos": (p["date"] - weeks[0]).days / 7, "label": patch_label(p["title"], p["date"]), "title": p["title"], "date": f"{p['date']:%Y-%m-%d}"}
                     for _, p in patches.iterrows()],
         "metrics": metrics and {"model_f1": metrics["model_macro_f1"], "keyword_f1": metrics["keyword_baseline_macro_f1"], "n_labeled": metrics["n_labeled"]},
         "rule": {"window": WINDOW, "k": K, "min_count": MIN_COUNT, "min_total": MIN_TOTAL},

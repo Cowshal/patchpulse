@@ -6,7 +6,9 @@ week, and flags unusual jumps near patch dates, with the actual reviews one clic
 
 ## Results: Helldivers 2, Jul 24 to Nov 21, 2026
 
-- **18,903** English Steam reviews analyzed, 9,507 of them negative.
+- **18,903** English Steam reviews analyzed, 9,507 of them negative. These were reviews from
+  Steam purchases only; `fetch.py` now counts every purchase type (free-to-play games have
+  no Steam-purchase reviews at all), so a fresh fetch finds more.
 - **11 weekly spikes** flagged across 4 themes, all starting the week of patch **7.2.0**
   (Oct 20, 2026), the patch that switched the game to Easy Anti-Cheat.
 - The biggest: **47%** of all reviews that week complained about the new anti-cheat or the
