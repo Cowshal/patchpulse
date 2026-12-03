@@ -15,7 +15,7 @@
   --navy: #0E1A3A; --panel: #142350; --panel-2: #1B2C63; --line: #26335C; --line-2: #3A4A80;
   --bone: #F4F6FB; --mist: #A9B6DA; --ink: #0E1A3A; --ink-2: #4A5683;
   --gold: #FFC233;
-  --crash: #FF5A4E; --performance: #2EC4B6; --controls: #9BE15D; --balance: #7A8CFF; --anticheat: #FF7AB6;
+  --crash: #EE6B61; --performance: #3BB8AC; --controls: #94CF68; --balance: #8592F2; --anticheat: #EC84B5;
   --display: "Saira Condensed", "Arial Narrow", sans-serif; --text: "Figtree", system-ui, sans-serif;
   --out: cubic-bezier(.23, 1, .32, 1);
   --pad: clamp(16px, 3vw, 32px); --gap: 1px;
@@ -27,8 +27,8 @@ body { font: 400 15px/1.5 var(--text); background: var(--navy); color: var(--bon
 :focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; border-radius: 2px; }
 a { color: inherit; text-underline-offset: .2em; }
 button { font: inherit; color: inherit; cursor: pointer; }
-h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: .01em; line-height: 1.05; text-wrap: balance; }
-h2 { font-size: 22px; text-transform: uppercase; }
+h1, h2 { font-family: var(--text); font-weight: 600; letter-spacing: -.01em; line-height: 1.25; text-wrap: balance; }
+h2 { font-size: 17px; }
 p { text-wrap: pretty; }
 .num { font-family: var(--display); font-variant-numeric: tabular-nums; }
 .mist { color: var(--mist); }
@@ -38,7 +38,7 @@ p { text-wrap: pretty; }
 /* Top bar */
 .top { border-bottom: 1px solid var(--line); }
 .top .wrap { min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; font: 800 24px/1 var(--display); letter-spacing: .03em; text-transform: uppercase; text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font: 700 22px/1 var(--display); letter-spacing: .02em; text-decoration: none; }
 .brand svg { color: var(--gold); }
 .top .meta { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
 .top .meta b { font-weight: 600; }
@@ -47,37 +47,36 @@ p { text-wrap: pretty; }
 
 main.wrap { display: grid; gap: 28px; padding-block: 28px 64px; }
 
-/* The lower-third slab: the one place the broadcast world speaks loudly */
-.slab { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; filter: drop-shadow(0 10px 24px rgb(4 9 26 / .45)); }
-.slab.in { animation: wipe 460ms var(--out); }
-@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.slab .flag { background: var(--gold); color: var(--ink); padding: 18px 40px 18px 22px; clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); display: grid; align-content: center; gap: 2px; z-index: 1; }
-.slab .flag b { font: 800 30px/1 var(--display); letter-spacing: .04em; }
-.slab .flag span { font: 700 14px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; }
-.slab .card { background: var(--bone); color: var(--ink); margin-left: -22px; padding: 18px 28px 18px 48px; clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);
-  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 28px; align-items: center; }
-.slab .share { font: 800 clamp(52px, 6vw, 84px)/.9 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
-.slab h1 { font-size: clamp(24px, 2.4vw, 32px); text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
-.slab .lines { display: grid; gap: 4px; min-width: 0; }
-.slab .lines p { color: var(--ink-2); font-size: 14px; }
-.slab .lines p b { color: var(--ink); font-weight: 600; }
-.slab .lines s { text-decoration-thickness: 2px; }
-.slab .acts { display: grid; gap: 8px; justify-items: stretch; }
-.slab.empty .card { grid-template-columns: minmax(0, 1fr); }
-.chip { width: 12px; height: 28px; border-radius: 2px; flex: none; background: var(--c); }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 4px; border: 2px solid var(--ink); background: var(--ink); color: var(--bone); font-weight: 700; white-space: nowrap;
-  transition: transform 140ms var(--out), background-color 160ms var(--out); }
-.btn.ghost { background: transparent; color: var(--ink); }
-.btn:hover { background: var(--panel-2); color: var(--bone); }
+/* The flag reader: a panel of the product, led by its number */
+.reader { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 24px 28px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 32px; align-items: center; }
+.reader.in > * { animation: settle 220ms var(--out); }
+@keyframes settle { from { opacity: 0; } }
+.reader .share { font: 700 clamp(48px, 5vw, 68px)/.9 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; padding-right: 32px; border-right: 1px solid var(--line-2); }
+.reader h1 { font: 600 clamp(19px, 1.7vw, 22px)/1.25 var(--text); letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+.reader .lines { display: grid; gap: 4px; min-width: 0; }
+.reader .lines p { color: var(--mist); font-size: 14px; }
+.reader .lines p b { color: var(--bone); font-weight: 600; }
+.reader .rank { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 4px; }
+.reader .rank > span:first-child { color: var(--gold); font-weight: 600; font-size: 13px; }
+.reader .acts { display: grid; gap: 8px; justify-items: stretch; }
+.reader.empty { grid-template-columns: minmax(0, 1fr); }
+.chip { width: 10px; height: 22px; border-radius: 2px; flex: none; background: var(--c); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border-radius: 6px; border: 1px solid var(--bone); background: var(--bone); color: var(--ink); font-weight: 600; font-size: 14px; white-space: nowrap;
+  transition: transform 140ms var(--out), background-color 160ms var(--out), border-color 160ms var(--out); }
+.btn.ghost { background: transparent; color: var(--bone); border-color: var(--line-2); }
+.btn:hover { background: #fff; }
+.btn.ghost:hover { background: var(--panel-2); border-color: var(--mist); }
 .btn:active { transform: scale(.97); }
-.status { display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--mist); white-space: nowrap; }
 .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; }
+.status.confirmed { color: var(--bone); }
 .status.confirmed::before { background: currentColor; }
 .status.rejected { text-decoration: line-through; }
 .status.rejected::before { border-style: dashed; }
 
 /* Grid of panels, registered on one hairline grid */
-.board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .panel { background: var(--navy); padding: 22px 24px 24px; min-width: 0; }
 .span-4 { grid-column: span 4; } .span-8 { grid-column: span 8; } .span-12 { grid-column: span 12; }
 .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; }
@@ -88,18 +87,18 @@ main.wrap { display: grid; gap: 28px; padding-block: 28px 64px; }
 .score li.on { background: var(--panel); }
 .score .chip { grid-row: span 2; height: 100%; min-height: 40px; }
 .score .name { font-weight: 600; display: flex; align-items: center; gap: 8px; min-width: 0; }
-.score .v { font: 800 32px/1 var(--display); text-align: right; font-variant-numeric: tabular-nums; }
+.score .v { font: 700 28px/1 var(--display); text-align: right; font-variant-numeric: tabular-nums; }
 .score .sub { font-size: 13px; color: var(--mist); }
-.score .d { font: 700 16px/1 var(--display); text-align: right; color: var(--mist); font-variant-numeric: tabular-nums; }
+.score .d { font: 600 15px/1 var(--display); text-align: right; color: var(--mist); font-variant-numeric: tabular-nums; }
 .score .flagged .d { color: var(--gold); }
-.tag { font: 700 12px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); background: var(--gold); padding: 3px 6px 2px; border-radius: 2px; }
+.tag { font-size: 11px; font-weight: 600; line-height: 1; color: var(--gold); border: 1px solid rgb(255 194 51 / .45); padding: 3px 6px; border-radius: 4px; }
 .track { grid-column: 2 / 4; position: relative; height: 6px; background: var(--panel-2); border-radius: 3px; margin-top: 8px; }
 .track i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--c); }
 .track u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--bone); }
 
 /* Chart */
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--line-2); background: transparent; font-size: 13px; font-weight: 600; color: var(--mist);
+.tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line-2); background: transparent; font-size: 13px; font-weight: 600; color: var(--mist);
   transition: background-color 160ms var(--out), color 160ms var(--out); }
 .tabs button::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--c); opacity: .55; }
 .tabs button:hover { color: var(--bone); }
@@ -111,15 +110,15 @@ main.wrap { display: grid; gap: 28px; padding-block: 28px 64px; }
 
 /* Reviews behind the flag: whole cards that reflow */
 .quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
-.quotes blockquote { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 18px 20px; font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
-.quotes blockquote::before { content: "“"; display: block; font: 800 40px/.6 var(--display); color: var(--c, var(--mist)); margin-bottom: 8px; }
+.quotes blockquote { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.quotes blockquote::before { content: "“"; display: block; font: 700 30px/.6 var(--display); color: var(--c, var(--mist)); margin-bottom: 6px; }
 
 /* Flagged weeks table */
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th { text-align: left; font: 700 13px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--mist); padding: 0 12px 10px 0; }
+th { text-align: left; font-size: 12px; font-weight: 600; line-height: 1; color: var(--mist); padding: 0 12px 10px 0; }
 td { padding: 6px 12px 6px 0; border-top: 1px solid var(--line); white-space: nowrap; }
 td.n, th.n { text-align: right; }
-td.n { font: 700 18px/1 var(--display); }
+td.n { font: 600 17px/1 var(--display); }
 tr.sel td { background: var(--panel); }
 .row-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; background: none; border: 0; padding: 0 4px 0 0; text-align: left; font-weight: 600; }
 .row-btn .chip { height: 22px; width: 8px; }
@@ -131,24 +130,23 @@ tr.sel td { background: var(--panel); }
 /* About this data */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--gap); background: var(--line); }
 .facts div { background: var(--navy); padding: 18px 20px; display: grid; gap: 4px; }
-.facts .num { font-size: 40px; font-weight: 800; line-height: 1; }
+.facts .num { font-size: 34px; font-weight: 700; line-height: 1; }
 .method { color: var(--mist); font-size: 14px; max-width: 75ch; margin-top: 14px; }
 noscript ul { margin-top: 10px; }
 
 @media (max-width: 1040px) {
   .span-4, .span-8 { grid-column: span 12; }
-  .slab .card { grid-template-columns: auto minmax(0, 1fr); }
-  .slab .acts { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; }
+  .reader { grid-template-columns: auto minmax(0, 1fr); }
+  .reader .acts { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; }
 }
 @media (max-width: 640px) {
-  .slab { grid-template-columns: minmax(0, 1fr); }
-  .slab .flag { clip-path: none; padding: 10px 16px; display: flex; gap: 10px; align-items: baseline; }
-  .slab .card { margin-left: 0; clip-path: none; padding: 16px; grid-template-columns: minmax(0, 1fr); }
-  .slab .acts { grid-auto-flow: row; }
+  .reader { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; gap: 12px; }
+  .reader .share { border-right: 0; padding-right: 0; }
+  .reader .acts { grid-auto-flow: row; }
   .panel { padding: 18px 16px 20px; }
   .top .home { margin-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .slab.in { animation: none; } .btn, .tabs button { transition: none; } .btn:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .reader.in > * { animation: none; } .btn, .tabs button { transition: none; } .btn:active { transform: none; } }
 </style>
 </head>
 <body>
@@ -169,7 +167,7 @@ noscript ul { margin-top: 10px; }
 </section>
 </noscript>
 
-<section class="slab" id="reader" aria-live="polite"></section>
+<section class="reader" id="reader" aria-live="polite"></section>
 
 <div class="board">
 <section class="panel span-4" aria-labelledby="week-head">
@@ -260,30 +258,24 @@ noscript ul { margin-top: 10px; }
     var box = document.getElementById('reader'), s = spikeById(S.sel);
     box.classList.toggle('empty', !s);
     if (!s) {
-      fill('reader', [
-        el('div', { class: 'flag' }, [el('b', { text: 'CLEAR' })]),
-        el('div', { class: 'card' }, [el('div', { class: 'lines' }, [
-          el('h1', { text: 'No spikes in this window' }),
-          el('p', { text: 'No theme rose far enough above its ' + D.rule.window + '-week median to flag, so complaints held steady. The chart still shows each theme week by week.' })
-        ])])
-      ]);
+      fill('reader', [el('div', { class: 'lines' }, [
+        el('h1', { text: 'No spikes in this window' }),
+        el('p', { text: 'No theme rose far enough above its ' + D.rule.window + '-week median to flag, so complaints held steady. The chart still shows each theme week by week.' })
+      ])]);
       return;
     }
     var v = verdictOf(s.id), rank = spikes.indexOf(s) + 1;
     fill('reader', [
-      el('div', { class: 'flag' }, [el('b', { text: 'FLAG' }), el('span', { text: rank + ' of ' + spikes.length })]),
-      el('div', { class: 'card' }, [
-        el('span', { class: 'share', text: pct(s.share) }),
-        el('div', { class: 'lines' }, [
-          el('h1', { id: 'reading-head' }, [chip(s.theme), byId[s.theme].label + ', week of ' + D.week_labels[s.w]]),
-          el('p', {}, ['of all ', el('b', { text: num(D.totals[s.w]) }), ' reviews that week (', el('b', { text: num(s.mentions) }), ' mentions). Was ', el('s', { text: pct(s.base) }), ', the ' + D.rule.window + '-week median.']),
-          el('p', {}, ['Patches within a week: ', el('b', { text: s.patches || 'none' })]),
-          el('p', {}, [status(v)])
-        ]),
-        el('div', { class: 'acts' }, [
-          el('button', { type: 'button', class: 'btn', on: decide('confirmed'), text: 'Confirm spike' }),
-          el('button', { type: 'button', class: 'btn ghost', on: decide('rejected'), text: 'Mark false alarm' })
-        ])
+      el('span', { class: 'share', text: pct(s.share) }),
+      el('div', { class: 'lines' }, [
+        el('h1', { id: 'reading-head' }, [chip(s.theme), byId[s.theme].label + ', week of ' + D.week_labels[s.w]]),
+        el('p', {}, ['Share of all ', el('b', { text: num(D.totals[s.w]) }), ' reviews that week (', el('b', { text: num(s.mentions) }), ' mentions), up from ', el('b', { text: pct(s.base) }), ', the ' + D.rule.window + '-week median.']),
+        el('p', {}, ['Patches within a week: ', el('b', { text: s.patches || 'none' })]),
+        el('div', { class: 'rank' }, [el('span', { text: 'Flag ' + rank + ' of ' + spikes.length }), status(v)])
+      ]),
+      el('div', { class: 'acts' }, [
+        el('button', { type: 'button', class: 'btn', on: decide('confirmed'), text: 'Confirm spike' }),
+        el('button', { type: 'button', class: 'btn ghost', on: decide('rejected'), text: 'Mark false alarm' })
       ])
     ]);
     if (animate) { box.classList.remove('in'); void box.offsetWidth; box.classList.add('in'); }

@@ -1,6 +1,6 @@
 # PatchPulse design
 
-Direction: **Broadcast Stat Overlay**. The dashboard reads like a sports broadcast's stat graphics: a navy studio ground, condensed numerals, and a lower-third slab that wipes in when a flagged week is picked.
+Direction: **Broadcast Stat Overlay**. The dashboard borrows a sports broadcast's stat graphics, kept quiet enough for a working tool: a navy ground, condensed numerals for every number, and sentence-case text for everything else.
 
 Applies to `dashboard.html` (rendered into `docs/index.html` by `pulse.py`) and `site.html` (the local Flask search and progress page).
 
@@ -20,12 +20,12 @@ Applies to `dashboard.html` (rendered into `docs/index.html` by `pulse.py`) and 
 
 Theme colours (one per complaint theme): crash `#FF5A4E`, performance `#2EC4B6`, controls `#9BE15D`, balance `#7A8CFF`, anticheat `#FF7AB6`.
 
-Gold is never decoration. If something is gold, it is a flag or the patch being read.
+Gold is never decoration and never a filled block. It marks flags in small doses: the flag rank, outlined Flag tags, deltas, the flagged week and its patch in the chart, and the search field's focus ring.
 
 ## Type
 
-- **Saira Condensed** 600/700/800: display, headings, all numerals, labels in caps.
-- **Figtree** 400 to 700: body text, quotes, table cells.
+- **Saira Condensed** 600/700: the wordmark and every number (shares, counts, deltas). Numbers are the broadcast voice.
+- **Figtree** 400 to 600: headings (sentence case, 600), body text, labels, buttons, table cells.
 
 Both load from Google Fonts.
 
@@ -33,14 +33,14 @@ Both load from Google Fonts.
 
 - One 12-column board with hairline gaps (`line`). Sections span 4, 8 or 12.
 - `main.wrap` is a grid with a 28px gap.
-- Below 1040px every cell spans the full width; below 640px the slab stacks and drops its cut corners.
+- Below 1040px every cell spans the full width; below 640px the reader stacks into one column.
 
 ## Signature parts
 
-- **Slab** (`#reader`): a gold FLAG block beside a bone card, both cut with `clip-path` polygons. It wipes in with `clip-path: inset()` over 460ms when a flag is picked. Reduced motion turns the wipe off.
+- **Reader** (`#reader`): a panel like the rest of the board, led by the big share number, then the theme and week, the facts, and a gold "Flag n of N" line with the verdict status. Confirm (bone fill) and Mark false alarm (outline) sit on the right. Content fades in over 220ms when a flag is picked; reduced motion turns it off. No filled gold blocks, slanted cuts or drop shadows: those read as an ad banner (user feedback, 2026-12-03).
 - **Flags by form**: a flagged week is drawn as a doubled, taller mark, so it reads without colour.
 - **Quotes**: whole cards that reflow, never cut mid-quote.
-- **Search slab** (`site.html`): the same gold label plus bone field, used for the game input.
+- **Search field** (`site.html`): a plain label above a dark panel input; gold border and ring on focus.
 
 ## Rules
 
