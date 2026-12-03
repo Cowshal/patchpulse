@@ -230,6 +230,7 @@ noscript ul { margin-top: 10px; }
   var S = { sel: spikes.length ? spikes[0].id : null, focus: spikes.length ? spikes[0].theme : D.themes[0].id, log: [],
             group: spikes.length && P ? spikes[0].kind : 'loved' };
   // The themes on show: all of them in PatchPulse, the chosen group's in PatchPraise.
+  function yMax() { var g = P && D.groups.filter(function (g) { return g.id === S.group; })[0]; return g && g.y_max || D.y_max; }
   function visible() { return P ? D.themes.filter(function (t) { return t.group === S.group; }) : D.themes; }
   try { S.log = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { S.log = []; }
   // #flag-<id> in the URL opens that flag, so a single flag can be linked.
@@ -274,8 +275,8 @@ noscript ul { margin-top: 10px; }
     box.classList.toggle('empty', !s);
     if (!s) {
       fill('reader', [el('div', { class: 'lines' }, [
-        el('h1', { text: C.empty || 'No spikes in this window' }),
-        el('p', { text: C.emptyText || 'No theme rose far enough above its ' + D.rule.window + '-week median to flag, so complaints held steady. The chart still shows each theme week by week.' })
+        el('h1', { text: P && spikes.length ? 'No ' + KIND[S.group] + ' weeks in this window' : C.empty || 'No spikes in this window' }),
+        el('p', { text: P && spikes.length ? 'Switch to ' + KIND[S.group === 'loved' ? 'fixed' : 'loved'] + ' to read the flags. The chart still shows these themes week by week.' : C.emptyText || 'No theme rose far enough above its ' + D.rule.window + '-week median to flag, so complaints held steady. The chart still shows each theme week by week.' })
       ])]);
       return;
     }
@@ -300,7 +301,7 @@ noscript ul { margin-top: 10px; }
 
   function renderBars() {
     var s = spikeById(S.sel), w = s ? s.w : D.totals.length - 1, theme = s ? s.theme : S.focus;
-    var max = Math.max(10, D.y_max);
+    var max = Math.max(10, yMax());
     document.getElementById('week-head').textContent = 'Every theme, week of ' + D.week_labels[w];
     var rows = visible().slice().sort(function (a, b) { return D.series[b.id][w] - D.series[a.id][w]; });
     fill('bars', rows.map(function (t) {
@@ -330,7 +331,7 @@ noscript ul { margin-top: 10px; }
         if (S.group === g.id) return;
         S.group = g.id;
         var first = spikes.filter(function (s) { return s.kind === g.id; })[0];
-        if (first) { S.sel = first.id; S.focus = first.theme; } else S.focus = g.themes[0];
+        if (first) { S.sel = first.id; S.focus = first.theme; } else { S.sel = null; S.focus = g.themes[0]; }
         render(!!first);
       } });
     }));
@@ -348,7 +349,7 @@ noscript ul { margin-top: 10px; }
   }
 
   function renderChart() {
-    var n = D.totals.length, X0 = 48, X1 = 880, Y0 = 30, Y1 = 380, max = D.y_max;
+    var n = D.totals.length, X0 = 48, X1 = 880, Y0 = 30, Y1 = 380, max = yMax();
     var x = function (i) { return X0 + i * (X1 - X0) / Math.max(1, n - 1); };
     var y = function (v) { return Y1 - v / max * (Y1 - Y0); };
     var sel = spikeById(S.sel), step = (X1 - X0) / Math.max(1, n - 1);
@@ -458,7 +459,7 @@ noscript ul { margin-top: 10px; }
   }
 
   function render(animate) {
-    if (S.sel != null) history.replaceState(null, '', '#flag-' + encodeURIComponent(S.sel));
+    history.replaceState(null, '', S.sel != null ? '#flag-' + encodeURIComponent(S.sel) : location.pathname + location.search);
     renderReader(animate); renderBars(); renderGroups(); renderChips(); renderChart(); renderQuotes(); renderTable(); renderTrail(); }
   renderStatic();
   render(true);

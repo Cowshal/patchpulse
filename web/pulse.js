@@ -30,7 +30,7 @@
     runs: kw('runs? (so |really |very )?(great|smooth|well|fine|better)|performance (is |has )?(better|great|improved|good)|no more (crash|lag|stutter)|(crash(es)?|bugs?|lag|stutter(ing)?) (are |is |got |were |was |have been |has been )?(fixed|gone|patched)|fixed the (crash|bug|lag|stutter|performance)|smooth(er)? (now|since)|optimi[sz]ation (is )?(better|great|improved)'),
     devs: kw('(devs?|developers?|arrowhead|studio) (actually |finally |really )?(listen(s|ed|ing)?|care[sd]?|fixed|delivered|cook(ed|ing))|(?<!(will|and|to|should|please|must|gotta|could|would|not|never) )listen(s|ed|ing)? to (the )?(community|players|feedback|us)|(great|amazing|awesome|best|good|love the|love these) (devs|developers)|great communication'),
     feel: kw('feels? (so |really |very )?(great|good|amazing|awesome|satisfying|better)|(great|amazing|satisfying|fun|tight) (gameplay|combat|gunplay)|well balanced|(love|loving) the (buffs?|balance|changes)|buffs? (are|were) (great|good|amazing)'),
-    together: kw('\\bfriends?\\b|\\bbuddies\\b|\\bsquad\\b|co-? ?op\\b|teammates?|\\brandoms\\b')
+    together: kw('(fun|great|best|blast|better|awesome|amazing|enjoy(able|ing)?|love it|play(ing)?) (it |this |this game )?with (my |your |some |the )?(friends?|buddies|squad|mates|randoms|randos)|(great|best|fun|amazing|awesome) co-? ?op|co-? ?op (is |was )?(great|fun|amazing|awesome)')
   };
   var WINDOW = 6, K = 3.0, MIN_COUNT = 10, MIN_TOTAL = 50, FLOOR = 0.01, DAY = 86400000;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -211,7 +211,11 @@
       range: [day(lo) + ', ' + new Date(lo).getUTCFullYear(), day(hi) + ', ' + new Date(hi).getUTCFullYear()],
       n_reviews: rows.length, n_negative: rows.length - positive, n_positive: positive,
       week_labels: weeks.map(day), totals: totals, themes: themes,
-      groups: [{ id: 'loved', label: 'What players loved', themes: PRAISE.slice() }, { id: 'fixed', label: 'What got fixed', themes: THEMES.slice() }],
+      // Each group gets its own chart scale: praise sits near 2%, complaints can reach 50%.
+      groups: [['loved', 'What players loved', PRAISE], ['fixed', 'What got fixed', THEMES]].map(function (g) {
+        var peak = Math.max.apply(null, g[2].map(function (t) { return Math.max.apply(null, series[t]); }));
+        return { id: g[0], label: g[1], themes: g[2].slice(), y_max: Math.max(10, Math.ceil(peak / 10) * 10) };
+      }),
       series: series, baselines: baselines, spikes: spikes,
       y_max: Math.max(10, Math.ceil(top / 10) * 10),
       patches: pats.map(function (p) { return { pos: Math.round((p.ms - weeks[0]) / DAY) / 7, label: patchLabel(p.title, p.ms), title: p.title, date: ymd(p.ms) }; }),

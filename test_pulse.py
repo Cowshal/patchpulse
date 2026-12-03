@@ -238,3 +238,11 @@ if shutil.which("node"):
     assert js("p.praiseTags('love the new exosuits')")[0] == 1
     assert js("p.praiseTags('so much content, awesome weapons')")[0] == 1
     print("PatchPraise audit regression tests passed")
+
+# Final review fixes: "playing together" needs praise wording; each group gets its own chart scale.
+if shutil.which("node"):
+    assert js("p.praiseTags('my friends quit because of the patch')")[4] == 0
+    assert js("p.praiseTags('so fun with friends')")[4] == 1 and js("p.praiseTags('best with friends')")[4] == 1
+    r = js("p.buildPraise(0,'T',d,[['2026-02-23','Patch 1.2.0']],'')", fixed)
+    assert [g["y_max"] for g in r["groups"]] == [10, 30], [g.get("y_max") for g in r["groups"]]
+    print("final review fix tests passed")

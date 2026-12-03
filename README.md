@@ -124,8 +124,8 @@ It flags two things:
 
 **Helldivers 2, Jul 24 to Nov 21, 2026:** anti-cheat and mod complaints fell from 48% of all reviews to
 22% the week of hotfix **7.2.3**, which restored cosmetic mods. They were still far above the 2-4% of
-before 7.2.0. Mentions of playing with friends also rose that week (18% of positive reviews, from 12%).
-It was a hard window for the game, and the page says so: two flags, not a list of wins.
+before 7.2.0. No praise theme jumped in this window. It was a hard window for the game, and the page
+says so: one flag, not a list of wins.
 
 **Keyword audit**: 8 random tagged positive reviews per theme, read by hand.
 
@@ -135,16 +135,19 @@ It was a hard window for the game, and the page says so: two flags, not a list o
 | Runs better | 7 / 8 |
 | Developers listening | 5 / 8 before the fix below |
 | Balance and feel | 7 / 8 |
-| Playing together | 8 / 8 |
+| Playing together | 8 / 8 (on bare words like "friends"; now needs praise wording, see below) |
 
 The audit found that wishes were read as praise ("hope Arrowhead will fix it and listen to the
 community"). "Listen to" now does not count after will, and, should, please and similar words. This is covered by
 tests. Bare topic words ("devs", "new content") were dropped early, because positive reviews in a bad
 week often say things like "the devs ruined it, still fun".
 
-Limits: praise keywords are short and English only, so quiet games may flag nothing. "Playing
-together" is praise players give every week, so it moves with review volume more than with patches. A
-flag near a patch is a lead, not proof the patch caused it.
+A final review found "playing together" still matched bare words ("friends", "squad"), which caught
+"my friends quit because of the patch". It now needs praise wording ("fun with friends", "great co-op").
+That removed a weak Loved flag on Helldivers 2.
+
+Limits: praise keywords are short and English only, so quiet games may flag nothing. Each group has
+its own chart scale. A flag near a patch is a lead, not proof the patch caused it.
 
 ## Run it
 
