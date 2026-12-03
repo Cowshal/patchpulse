@@ -169,3 +169,49 @@ if shutil.which("node"):
                 raise AssertionError((key, {t: d for t, d in diff.items() if d}))
             assert got[key] == want[key], (key, str(got[key])[:300], str(want[key])[:300])
     print(f"web/pulse.js parity tests passed ({len(cases)} cases)")
+
+# PatchPraise (web/pulse.js): praise tags, the Fixed rule, and buildPraise on made-up reviews.
+def js(expr, data=None):
+    """Evaluate expr in node with p = web/pulse.js and d = data; returns the JSON result."""
+    code = "const p=require(process.argv[1]),d=JSON.parse(require('fs').readFileSync(0));" \
+           f"process.stdout.write(JSON.stringify({expr}))"
+    out = subprocess.run(["node", "-e", code, str(Path("web/pulse.js").resolve())], input=json.dumps(data),
+                         capture_output=True, text=True, check=True).stdout
+    return json.loads(out)
+
+
+if shutil.which("node"):
+    assert js("p.praiseTags('The new warbond is amazing')")[0] == 1
+    assert js("p.praiseTags('runs so smooth since the patch, crashes fixed')")[1] == 1
+    assert js("p.praiseTags('Arrowhead actually listened to the community')")[2] == 1
+    assert js("p.praiseTags('the buffs make every gun feel great')")[3] == 1
+    assert js("p.praiseTags('best with friends')")[4] == 1
+    assert js("p.praiseTags('boring')") == [0, 0, 0, 0, 0]
+    assert js("p.detectDrops([.01,.01,.01,.01,.15,.14,.05],Array(7).fill(30),Array(7).fill(200))")[-2:] == [None, 4]
+    assert js("p.detectDrops([.15,.14,.16,.15,.15,.15,.05],Array(7).fill(30),Array(7).fill(200))")[-1] is None  # no spike first
+    assert js("p.detectDrops([.01,.01,.01,.01,.01,.01,0],Array(7).fill(5),Array(7).fill(500))") == [None] * 7
+
+    def week_reviews(wk, text_for):
+        out = []
+        for i in range(100):
+            up, text = text_for(i)
+            out.append({"id": f"{wk}-{i}", "ts": (start + timedelta(weeks=wk, hours=i)).timestamp(),
+                        "voted_up": up, "votes_up": i, "text": text})
+        return out
+
+    plain = lambda i: (i % 10 != 0, "fun game" if i % 10 else "boring")
+    loved = [r for wk in range(8) for r in week_reviews(
+        wk, lambda i, wk=wk: (True, "the new warbond is great") if wk == 7 and i < 40 else plain(i))]
+    r = js("p.buildPraise(0,'T',d,[['2026-02-23','Patch 1.2.0']],'')", loved)
+    assert [(s["kind"], s["theme"], s["patches"]) for s in r["spikes"]] == [("loved", "content", "1.2.0")], r["spikes"]
+    assert r["kind"] == "praise" and r["n_positive"] > 0 and len(r["themes"]) == 10
+    assert [g["id"] for g in r["groups"]] == ["loved", "fixed"]
+
+    # Crash complaints spike to 30% in weeks 4-6, then fall back in week 7.
+    crash = lambda wk: (lambda i: (False, "game crashes on launch") if i < 30 else plain(i)) if wk in (4, 5, 6) else plain
+    fixed = [r for wk in range(8) for r in week_reviews(wk, crash(wk))]
+    r = js("p.buildPraise(0,'T',d,[['2026-02-23','Patch 1.2.0']],'')", fixed)
+    got = [(s["kind"], s["theme"], s["w"], s["quotes"]) for s in r["spikes"] if s["kind"] == "fixed"]
+    assert got == [("fixed", "crash", 7, [])], got
+    assert [s["base"] for s in r["spikes"] if s["kind"] == "fixed"] == [30.0]  # down from the spike  # no positive review that week names crashes
+    print("PatchPraise analysis tests passed")

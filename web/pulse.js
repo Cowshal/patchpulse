@@ -18,10 +18,25 @@
     balance: kw('nerf|buff|balanc|overpowered|underpowered|\\bop\\b|meta|too (easy|hard)|difficult'),
     anticheat: kw('anti-? ?cheat|\\beac\\b|kernel|\\bmods?\\b|modd(ing|ers?)\\b')
   };
+  // PatchPraise: what positive reviews praise. Checked against Helldivers 2 reviews (README).
+  var PRAISE = ['content', 'runs', 'devs', 'feel', 'together'];
+  var PRAISE_LABELS = {
+    content: ['New content', 'Content'], runs: ['Runs better', 'Runs better'], devs: ['Developers listening', 'Devs'],
+    feel: ['Balance and feel', 'Feel'], together: ['Playing together', 'Together']
+  };
+  // Praise wording, not bare topics: positive reviews in a bad week often say "the devs ruined it, still fun".
+  var PRAISE_KEYWORDS = {
+    content: kw('(new|latest) (warbond|weapon|mission|enem(y|ie)|faction|content|map|mode|update|stratagem)s? (is |are |was |were )?(so |really |very )?(great|amazing|awesome|fun|good|cool|sick|fire|peak)|(great|amazing|awesome|best|love the|loving the) (new )?(update|warbond|content|dlc)s?'),
+    runs: kw('runs? (so |really |very )?(great|smooth|well|fine|better)|performance (is |has )?(better|great|improved|good)|no more (crash|lag|stutter)|(crash(es)?|bugs?|lag|stutter(ing)?) (are |is |got |were |was |have been |has been )?(fixed|gone|patched)|fixed the (crash|bug|lag|stutter|performance)|smooth(er)? (now|since)|optimi[sz]ation (is )?(better|great|improved)'),
+    devs: kw('(devs?|developers?|arrowhead|studio) (actually |finally |really )?(listen(s|ed|ing)?|care[sd]?|fixed|delivered|cook(ed|ing))|listen(s|ed|ing)? to (the )?(community|players|feedback|us)|(great|amazing|awesome|best|good|love the|love these) (devs|developers)|great communication'),
+    feel: kw('feels? (so |really |very )?(great|good|amazing|awesome|satisfying|better)|(great|amazing|satisfying|fun|tight) (gameplay|combat|gunplay)|well balanced|(love|loving) the (buffs?|balance|changes)|buffs? (are|were) (great|good|amazing)'),
+    together: kw('\\bfriends?\\b|\\bbuddies\\b|\\bsquad\\b|co-? ?op\\b|teammates?|\\brandoms\\b')
+  };
   var WINDOW = 6, K = 3.0, MIN_COUNT = 10, MIN_TOTAL = 50, FLOOR = 0.01, DAY = 86400000;
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var PATCH_TITLE = /patch|update|hotfix|\b\d+\.\d+/i;
 
+  function praiseTags(text) { return PRAISE.map(function (t) { return PRAISE_KEYWORDS[t].test(text) ? 1 : 0; }); }
   function keywordTags(text) { return THEMES.map(function (t) { return KEYWORDS[t].test(text) ? 1 : 0; }); }
 
   function median(xs) {
@@ -43,6 +58,20 @@
       var med = median(past);
       var mad = 1.4826 * median(past.map(function (p) { return Math.abs(p - med); }));
       return s > med + K * Math.max(mad, FLOOR);
+    });
+  }
+
+  // PatchPraise's Fixed rule: the first week a complaint falls to half or less of a spike flagged in
+  // the 6 weeks before, and at least 3 points below it. Returns the peak week per week, or null.
+  function detectDrops(share, count, total) {
+    var spiked = detectSpikes(share, count, total), done = {};
+    return share.map(function (s, i) {
+      if (total[i] < MIN_TOTAL) return null;
+      var peak = null;
+      for (var j = Math.max(0, i - WINDOW); j < i; j++) if (spiked[j] && (peak === null || share[j] > share[peak])) peak = j;
+      if (peak === null || done[peak] || s > share[peak] / 2 || share[peak] - s < K * FLOOR) return null;
+      done[peak] = true;
+      return peak;
     });
   }
 
@@ -123,6 +152,69 @@
     };
   }
 
+  // PatchPraise report: Loved flags (praise jumps as a share of positive reviews) and Fixed flags (a
+  // complaint falls to half of a recent spike; base is that spike). Same shape as buildReport, plus kind, groups and n_positive.
+  function buildPraise(appid, name, reviews, patches, methodNote) {
+    if (!reviews.length) throw new Error('no reviews');
+    var rows = reviews.map(function (r) { return { r: r, week: weekStart(r.ts) }; });
+    rows.forEach(function (x) { x.praise = x.r.voted_up ? praiseTags(x.r.text) : null; x.gripe = keywordTags(x.r.text); });
+    var weeks = Array.from(new Set(rows.map(function (x) { return x.week; }))).sort(function (a, b) { return a - b; });
+    var idx = {}; weeks.forEach(function (w, i) { idx[w] = i; });
+    var totals = weeks.map(function () { return 0; });
+    rows.forEach(function (x) { totals[idx[x.week]]++; });
+    var pats = patches.map(function (p) { return { ms: parseDate(p[0]), title: p[1] }; });
+    var series = {}, baselines = {}, spikes = [], themes = [];
+
+    // kind: 'loved' counts positive reviews tagged with a praise theme; 'fixed' counts negative
+    // reviews tagged with a complaint theme. Quotes are always positive reviews naming the theme.
+    function track(kind, ids, labels, tagOf, counts, detect) {
+      ids.forEach(function (t, ti) {
+        themes.push({ id: t, label: labels[t][0], short: labels[t][1], group: kind });
+        var weekly = weeks.map(function () { return 0; }), base = weeks.map(function () { return 0; });
+        rows.forEach(function (x) { if (counts(x)) { base[idx[x.week]]++; if (tagOf(x)[ti]) weekly[idx[x.week]]++; } });
+        var denom = kind === 'loved' ? base : totals;  // praise: share of that week's positive reviews
+        var share = weekly.map(function (c, i) { return denom[i] ? c / denom[i] : 0; });
+        series[t] = share.map(function (s) { return round2(s * 100); });
+        baselines[t] = weeks.map(function (_, i) { return i ? round2(median(series[t].slice(Math.max(0, i - WINDOW), i))) : 0; });
+        detect(share, weekly, denom).forEach(function (flag, i) {
+          if (flag === false || flag === null) return;
+          var wk = weeks[i];
+          var near = pats.filter(function (p) { return p.ms >= wk - 7 * DAY && p.ms < wk + 7 * DAY; });
+          var hits = rows.filter(function (x) { return x.week === wk && x.r.voted_up && (kind === 'loved' ? x.praise : x.gripe)[ti]; })
+            .map(function (x, n) { return { x: x, n: n }; })
+            .sort(function (a, b) { return (b.x.r.votes_up - a.x.r.votes_up) || (a.n - b.n); })
+            .slice(0, 2);
+          spikes.push({
+            id: kind + '-' + t + '-' + i, kind: kind, theme: t, w: i, share: series[t][i], base: kind === 'fixed' ? series[t][flag] : baselines[t][i],
+            mentions: weekly[i], what: labels[t][0] + ', week of ' + day(wk),
+            patches: andList(near.map(function (p) { return patchLabel(p.title, p.ms); })),
+            quotes: hits.map(function (h) { return shorten(h.x.r.text); })
+          });
+        });
+      });
+    }
+    track('loved', PRAISE, PRAISE_LABELS, function (x) { return x.praise; }, function (x) { return x.r.voted_up; }, detectSpikes);
+    track('fixed', THEMES, LABELS, function (x) { return x.gripe; }, function (x) { return !x.r.voted_up; }, detectDrops);
+    spikes.sort(function (a, b) { return Math.abs(b.share - b.base) - Math.abs(a.share - a.base); });
+
+    var times = rows.map(function (x) { return x.r.ts * 1000; });
+    var lo = Math.min.apply(null, times), hi = Math.max.apply(null, times);
+    var top = Math.max.apply(null, themes.map(function (t) { return Math.max.apply(null, series[t.id]); }));
+    var positive = rows.filter(function (x) { return x.r.voted_up; }).length;
+    return {
+      kind: 'praise', game: name, appid: appid, method: 'keyword rules' + (methodNote || ''),
+      range: [day(lo) + ', ' + new Date(lo).getUTCFullYear(), day(hi) + ', ' + new Date(hi).getUTCFullYear()],
+      n_reviews: rows.length, n_negative: rows.length - positive, n_positive: positive,
+      week_labels: weeks.map(day), totals: totals, themes: themes,
+      groups: [{ id: 'loved', label: 'What players loved', themes: PRAISE.slice() }, { id: 'fixed', label: 'What got fixed', themes: THEMES.slice() }],
+      series: series, baselines: baselines, spikes: spikes,
+      y_max: Math.max(10, Math.ceil(top / 10) * 10),
+      patches: pats.map(function (p) { return { pos: Math.round((p.ms - weeks[0]) / DAY) / 7, label: patchLabel(p.title, p.ms), title: p.title, date: ymd(p.ms) }; }),
+      metrics: null,
+      rule: { window: WINDOW, k: K, min_count: MIN_COUNT, min_total: MIN_TOTAL }
+    };
+  }
+
   // Patch candidates from Steam announcements: [[YYYY-MM-DD, title]], sorted, as fetch.fetch_patches.
   function patchesFrom(news, days, nowMs) {
     var cutoff = nowMs / 1000 - days * 86400;
@@ -131,6 +223,6 @@
       .sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0; });
   }
 
-  var api = { buildReport: buildReport, patchesFrom: patchesFrom, shorten: shorten, keywordTags: keywordTags };
+  var api = { buildReport: buildReport, buildPraise: buildPraise, praiseTags: praiseTags, detectDrops: detectDrops, patchesFrom: patchesFrom, shorten: shorten, keywordTags: keywordTags };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PatchPulse = api;
 })(this);
