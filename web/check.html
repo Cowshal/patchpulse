@@ -79,14 +79,14 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="/patchpulse/"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,14 7,14 9.5,6 13,19 15.5,10 22,10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>PatchPulse</a>
+<a class="brand" id="brand" href="/patchpulse/"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polyline id="mark" points="2,14 7,14 9.5,6 13,19 15.5,10 22,10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline></svg><span id="product">PatchPulse</span></a>
 <a class="back" href="/">Kaushal Namuduri</a>
 </div></header>
 
 <main class="wrap" id="search-view" hidden>
 <div class="stack">
-<h1>What did players complain about after each update?</h1>
-<p class="lede">Pick any Steam game. PatchPulse reads its reviews from the last 120 days, sorts the complaints into five themes, and flags the weeks where one jumped, next to the patches released then.</p>
+<h1 id="s-head">What did players complain about after each update?</h1>
+<p class="lede" id="s-lede">Pick any Steam game. PatchPulse reads its reviews from the last 120 days, sorts the complaints into five themes, and flags the weeks where one jumped, next to the patches released then.</p>
 </div>
 <div class="stack">
 <div class="field"><label for="q">Game</label><input type="search" id="q" name="q" placeholder="Game name, Steam ID or store link…" autocomplete="off" spellcheck="false"></div>
@@ -96,7 +96,7 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
 <section class="stack" aria-labelledby="example-head">
 <h2 id="example-head">See a finished example</h2>
 <ul class="list">
-<li><a href="/patchpulse/"><span class="name">Helldivers 2</span><span class="m xs muted">11 spikes after patch 7.2.0, hand-checked</span></a></li>
+<li><a href="/patchpulse/" id="ex-link"><span class="name">Helldivers 2</span><span class="m xs muted" id="ex-meta">11 spikes after patch 7.2.0, hand-checked</span></a></li>
 </ul>
 </section>
 <section class="stack" id="recent-box" hidden aria-labelledby="recent-head">
@@ -118,7 +118,7 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
 </div>
 <div class="stack" id="p-error" hidden>
 <p class="error" id="p-error-text"></p>
-<p class="actions"><a class="btn" id="p-retry" href="">Try again</a> <a href="/patchpulse/check/">Search for another game</a></p>
+<p class="actions"><a class="btn" id="p-retry" href="">Try again</a> <a href="/patchpulse/check/" id="p-search">Search for another game</a></p>
 </div>
 </main>
 
@@ -126,8 +126,24 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
 <script>
 (function () {
   var DAYS = 120, MAX_REVIEWS = 20000, MIN_REVIEWS = 50, FRESH_FOR = 24 * 3600e3, API = '/patchpulse/api/';
-  var KEY = 'patchpulse-report-', INDEX = 'patchpulse-checked';
-  var HOME = '/patchpulse/check/';
+  // One page, two products: /patchpraise/check/ is PatchPraise, anything else PatchPulse.
+  var PRAISE = location.pathname.indexOf('/patchpraise/') === 0, ME = PRAISE ? 'patchpraise' : 'patchpulse';
+  var PRODUCT = PRAISE ? 'PatchPraise' : 'PatchPulse', HOME = '/' + ME + '/check/';
+  var KEY = ME + '-report-', INDEX = ME + '-checked';
+  if (PRAISE) {
+    document.documentElement.style.setProperty('--gold', '#5FD38D');
+    document.title = 'PatchPraise: check any Steam game';
+    document.querySelector('meta[name=description]').setAttribute('content', 'Pick a Steam game and see which updates players loved and which fixes worked.');
+    document.querySelector('link[rel=icon]').setAttribute('href', "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1A3A'/%3E%3Cpolyline points='7,17 13,23 25,9' fill='none' stroke='%235FD38D' stroke-width='3.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E");
+    document.getElementById('brand').setAttribute('href', '/patchpraise/');
+    document.getElementById('product').textContent = 'PatchPraise';
+    document.getElementById('mark').setAttribute('points', '4,13 10,19 20,6');
+    document.getElementById('s-head').textContent = 'What went right after each update?';
+    document.getElementById('s-lede').textContent = 'Pick any Steam game. PatchPraise reads its reviews from the last 120 days and flags the weeks players praised something more, and the weeks a complaint fell back after a fix, next to the patches released then. Its big brother, PatchPulse, finds what went wrong.';
+    document.getElementById('ex-link').setAttribute('href', '/patchpraise/');
+    document.getElementById('p-search').setAttribute('href', HOME);
+    document.getElementById('ex-meta').textContent = 'Anti-cheat complaints halved after hotfix 7.2.3';
+  }
 
   // Text goes in through textContent only: game names and reviews come from Steam.
   function el(tag, attrs, kids) {
@@ -144,7 +160,7 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
   }
   function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* full or private mode */ } }
   function load(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
-  function gameHref(id) { return '/patchpulse/check/?id=' + id; }
+  function gameHref(id) { return HOME + '?id=' + id; }
   function gameRow(g, meta) {
     var img = g.img && g.img.indexOf('https://') === 0 ? el('img', { src: g.img, alt: '', loading: 'lazy', width: 120, height: 45 }) : null;
     return el('li', {}, [el('a', { href: gameHref(g.id) }, [img, el('span', { class: 'name', text: g.name }), el('span', { class: 'm xs muted', text: meta })])]);
@@ -211,7 +227,8 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
   if (checked.length) {
     $('recent-box').hidden = false;
     $('recent').replaceChildren.apply($('recent'), checked.map(function (g) {
-      return gameRow(g, (g.spikes === 1 ? '1 spike' : g.spikes + ' spikes') + ', ' + ago(g.at));
+      var word = PRAISE ? ['flag', 'flags'] : ['spike', 'spikes'];
+      return gameRow(g, g.spikes + ' ' + word[g.spikes === 1 ? 0 : 1] + ', ' + ago(g.at));
     }));
   }
 
@@ -226,26 +243,33 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
     var name;
     get('app?appid=' + appid).then(function (g) {
       name = g.name;
-      document.title = 'Checking ' + name + ' | PatchPulse';
+      document.title = 'Checking ' + name + ' | ' + PRODUCT;
       $('p-head').textContent = 'Reading reviews for ' + name + '…';
       $('p-sub').textContent = 'Asking Steam for reviews…';
       return readReviews(appid);
     }).then(function (reviews) {
       if (reviews.length < MIN_REVIEWS) {
-        throw Object.assign(new Error(name + ' has ' + reviews.length + ' Steam reviews in the last ' + DAYS + ' days. PatchPulse needs at least ' + MIN_REVIEWS + ' to find a spike.'), { mine: true });
+        throw Object.assign(new Error(name + ' has ' + reviews.length + ' Steam reviews in the last ' + DAYS + ' days. ' + PRODUCT + ' needs at least ' + MIN_REVIEWS + ' to find a pattern.'), { mine: true });
       }
-      $('p-sub').textContent = 'Matching complaints to patches…';
+      $('p-sub').textContent = PRAISE ? 'Matching praise and fixes to patches…' : 'Matching complaints to patches…';
       return get('news?appid=' + appid).then(function (news) {
         var note = '. Patch dates are guessed from announcement titles and were not checked by hand';
         if (reviews.length >= MAX_REVIEWS) note += '. Only the newest ' + num(MAX_REVIEWS) + ' reviews were read';
-        return PatchPulse.buildReport(appid, name, reviews, PatchPulse.patchesFrom(news, DAYS, Date.now()), note);
+        var patches = PatchPulse.patchesFrom(news, DAYS, Date.now());
+        // One download, both products: the sibling opens this game instantly from the cache.
+        var pulse = PatchPulse.buildReport(appid, name, reviews, patches, note);
+        pulse.copy = { sibling: ['See what went right', '/patchpraise/check/?id=' + appid] };
+        return { patchpulse: pulse, patchpraise: PatchPulse.buildPraise(appid, name, reviews, patches, note) };
       });
-    }).then(function (data) {
-      store(KEY + appid, { at: Date.now(), data: data });
-      var index = (load(INDEX) || []).filter(function (g) { return g.id !== appid; });
-      index.unshift({ id: appid, name: data.game, spikes: data.spikes.length, at: Date.now() });
-      store(INDEX, index.slice(0, 8));
-      show(data);
+    }).then(function (both) {
+      Object.keys(both).forEach(function (me) {
+        var data = both[me];
+        store(me + '-report-' + appid, { at: Date.now(), data: data });
+        var index = (load(me + '-checked') || []).filter(function (g) { return g.id !== appid; });
+        index.unshift({ id: appid, name: data.game, spikes: data.spikes.length, at: Date.now() });
+        store(me + '-checked', index.slice(0, 8));
+      });
+      show(both[ME]);
     }).catch(function (e) {
       // Errors from the relay or from this page explain themselves; anything else is the network.
       fail(e.status || e.mine ? e.message : 'Steam didn’t answer. Check your connection and try again in a minute.',
