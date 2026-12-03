@@ -16,6 +16,7 @@
   --bone: #F4F6FB; --mist: #A9B6DA; --ink: #0E1A3A; --ink-2: #4A5683;
   --gold: #FFC233;
   --crash: #EE6B61; --performance: #3BB8AC; --controls: #94CF68; --balance: #8592F2; --anticheat: #EC84B5;
+  --content: #F2C14E; --runs: #3BB8AC; --devs: #8592F2; --feel: #EC84B5; --together: #94CF68;
   --display: "Saira Condensed", "Arial Narrow", sans-serif; --text: "Figtree", system-ui, sans-serif;
   --out: cubic-bezier(.23, 1, .32, 1);
   --pad: clamp(16px, 3vw, 32px); --gap: 1px;
@@ -45,6 +46,7 @@ p { text-wrap: pretty; }
 .top .meta b { font-weight: 600; }
 .top .home { margin-left: auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 4px; font-weight: 600; text-decoration: none; transition: background-color 160ms var(--out); }
 .top .home:hover { background: var(--panel); }
+.top .home + .home { margin-left: 0; }
 
 main.wrap { display: grid; gap: 28px; padding-block: 28px 64px; }
 
@@ -92,7 +94,7 @@ main.wrap { display: grid; gap: 28px; padding-block: 28px 64px; }
 .score .sub { font-size: 13px; color: var(--mist); }
 .score .d { font: 600 15px/1 var(--display); text-align: right; color: var(--mist); font-variant-numeric: tabular-nums; }
 .score .flagged .d { color: var(--gold); }
-.tag { font-size: 11px; font-weight: 600; line-height: 1; color: var(--gold); border: 1px solid rgb(255 194 51 / .45); padding: 3px 6px; border-radius: 4px; }
+.tag { font-size: 11px; font-weight: 600; line-height: 1; color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); padding: 3px 6px; border-radius: 4px; }
 .track { grid-column: 2 / 4; position: relative; height: 6px; background: var(--panel-2); border-radius: 3px; margin-top: 8px; }
 .track i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--c); }
 .track u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--bone); }
@@ -153,7 +155,7 @@ noscript ul { margin-top: 10px; }
 <body>
 <header class="top">
 <div class="wrap">
-<span class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,14 7,14 9.5,6 13,19 15.5,10 22,10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>PatchPulse</span>
+<span class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polyline id="mark" points="2,14 7,14 9.5,6 13,19 15.5,10 22,10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline></svg><span id="product">PatchPulse</span></span>
 <span class="meta"><span><b id="game"></b> <span class="mist">Steam <span id="appid"></span></span></span><span class="mist">Reviews <span id="from"></span> to <span id="to"></span></span></span>
 <a class="home" href="https://namuduri.com/patchpulse/check/">Check another game</a>
 </div>
@@ -174,15 +176,16 @@ noscript ul { margin-top: 10px; }
 <section class="panel span-4" aria-labelledby="week-head">
 <div class="head"><h2 id="week-head">Every theme that week</h2></div>
 <ol class="score" id="bars"></ol>
-<p class="note">Big number: share of that week's reviews. White tick: where it sat before.</p>
+<p class="note" id="bars-note">Big number: share of that week's reviews. White tick: where it sat before.</p>
 </section>
 <section class="panel span-8 chart" aria-labelledby="chart-head">
 <div class="head">
 <h2 id="chart-head">Weekly share of reviews</h2>
+<div class="tabs" role="group" aria-label="Flags to chart" id="groups" hidden></div>
 <div class="tabs" role="group" aria-label="Theme to highlight" id="chips"></div>
 </div>
 <div id="chart"></div>
-<p class="note">Dashed lines are patches from the game's Steam announcements; gold marks the flagged week and its patch. Double marks are flagged weeks; select one to read it. The latest week may be partial.</p>
+<p class="note" id="chart-note">Dashed lines are patches from the game's Steam announcements; gold marks the flagged week and its patch. Double marks are flagged weeks; select one to read it. The latest week may be partial.</p>
 </section>
 
 <section class="panel span-12" aria-labelledby="quotes-head">
@@ -211,19 +214,27 @@ noscript ul { margin-top: 10px; }
 </div>
 </main>
 
-<script type="application/json" id="data">{"game": "Helldivers 2", "appid": 553850, "method": "a trained classifier (TF-IDF plus keyword features, logistic regression), with keywords for controls (too few labels)", "range": ["Jul 24, 2026", "Nov 21, 2026"], "n_reviews": 18903, "n_negative": 9507, "week_labels": ["Jul 20", "Jul 27", "Aug 3", "Aug 10", "Aug 17", "Aug 24", "Aug 31", "Sep 7", "Sep 14", "Sep 21", "Sep 28", "Oct 5", "Oct 12", "Oct 19", "Oct 26", "Nov 2", "Nov 9", "Nov 16"], "totals": [123, 407, 473, 1175, 1105, 930, 760, 694, 553, 701, 505, 621, 545, 3984, 1718, 1437, 2275, 897], "themes": [{"id": "crash", "label": "Crash and launch", "short": "Crash"}, {"id": "performance", "label": "Performance", "short": "Performance"}, {"id": "controls", "label": "Controls", "short": "Controls"}, {"id": "balance", "label": "Balance", "short": "Balance"}, {"id": "anticheat", "label": "Anti-cheat and mods", "short": "Anti-cheat"}], "series": {"crash": [3.25, 1.72, 2.33, 4.09, 2.99, 1.61, 1.45, 1.44, 1.63, 2.43, 1.58, 2.25, 2.2, 11.82, 15.48, 10.93, 6.81, 8.25], "performance": [3.25, 2.21, 2.11, 1.45, 1.09, 0.65, 1.18, 1.3, 1.27, 0.71, 0.79, 0.64, 1.47, 4.89, 5.01, 3.83, 4.4, 3.79], "controls": [0.0, 0.25, 0.85, 0.51, 0.63, 0.43, 0.13, 0.14, 0.18, 0.0, 0.4, 0.32, 0.37, 1.91, 1.05, 1.11, 1.58, 2.01], "balance": [4.88, 3.44, 6.77, 3.91, 2.53, 2.26, 2.37, 3.6, 3.07, 3.14, 3.17, 2.74, 4.59, 11.42, 10.13, 12.6, 13.45, 14.83], "anticheat": [1.63, 1.47, 2.96, 1.96, 1.0, 1.72, 1.84, 1.44, 2.35, 2.0, 3.17, 2.58, 4.22, 47.36, 36.5, 27.77, 29.58, 21.74]}, "baselines": {"crash": [0.0, 3.25, 2.48, 2.33, 2.79, 2.99, 2.66, 2.02, 1.97, 1.62, 1.62, 1.6, 1.6, 1.92, 2.22, 2.34, 6.59, 8.87], "performance": [0.0, 3.25, 2.73, 2.21, 2.16, 2.11, 1.78, 1.32, 1.24, 1.23, 1.14, 0.98, 0.98, 1.03, 1.03, 1.13, 2.65, 4.12], "controls": [0.0, 0.0, 0.12, 0.25, 0.38, 0.51, 0.47, 0.47, 0.47, 0.3, 0.16, 0.16, 0.16, 0.25, 0.34, 0.38, 0.73, 1.08], "balance": [0.0, 4.88, 4.16, 4.88, 4.39, 3.91, 3.68, 2.98, 3.06, 2.8, 2.8, 3.1, 3.1, 3.16, 3.16, 3.88, 7.36, 10.78], "anticheat": [0.0, 1.63, 1.55, 1.63, 1.8, 1.63, 1.67, 1.78, 1.78, 1.78, 1.78, 1.92, 2.17, 2.46, 2.88, 3.7, 16.0, 28.67]}, "spikes": [{"id": "crash-13", "theme": "crash", "w": 13, "share": 11.82, "base": 1.92, "mentions": 471, "what": "Crash and launch, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["Easy Anti-Cheat blocks the game on an unmodded install. No fix works. (Edit: After 2 days of trying and trying, gguninstall.exe as admin worked)", "Was a good game... Why does anti-cheat even matter in a co-op non-competitive game...? The only thing that has changed for me with them changing anti-cheats is that now I CAN'T LAUNCH THE GAME. I just get an error.…"]}, {"id": "crash-14", "theme": "crash", "w": 14, "share": 15.48, "base": 2.22, "mentions": 266, "what": "Crash and launch, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["Helldivers 2 is a fantastic one-of-a-kind game that I always find myself coming back to. However, the reasons I leave are always due to the negative actions of Arrowhead, and there are only so many times I can do the…", "The game was working fine until now. Easy Anti-Cheat no longer allows me to play. I have no mods installed. The file it flags as a problem is part of Gigabyte RGB Fusion. I'm not going to uninstall my motherboard…"]}, {"id": "crash-15", "theme": "crash", "w": 15, "share": 10.93, "base": 2.34, "mentions": 157, "what": "Crash and launch, week of Nov 2", "patches": "7.2.2", "quotes": ["I've been putting off writing a review on this game because there's so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead reading…", "New eac update wont even let me launch the game Despite having no mods installed. already tried a clean reinstall"]}, {"id": "performance-13", "theme": "performance", "w": 13, "share": 4.89, "base": 1.03, "mentions": 195, "what": "Performance, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["This coming update is probably the most malicious I have seen yet. 1. Modders are extremely rare. The only \"massive\" issue would probably be people cheating in SC which you could mitigate some other way. 2. Rather than…", "changed anti cheats just to mess up performance all because some modders showed how easy it is to fix these issues that have been here for two years, nice going narrowhead"]}, {"id": "performance-14", "theme": "performance", "w": 14, "share": 5.01, "base": 1.03, "mentions": 86, "what": "Performance, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["I love this game, it holds a special place in my heart. This is one of those co-op shooters I find myself having fun every day I jump in, like Left 4 Dead 2, like Halo Firefight, CoD zombies, Killing Floor 2 and so on.…", "Pros: - Cool weapons and fun gameplay - Bazillion bugs Cons: - Devs - Devs - Devs - EAC - Bazillion bugs - Bad performance - Devs slow to fix anything other than very minor bugs - Devs release untested/unfinished…"]}, {"id": "balance-13", "theme": "balance", "w": 13, "share": 11.42, "base": 3.16, "mentions": 455, "what": "Balance, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["Cracking down on mods instead of actually fixing issues in the game we have requested for 2 years is a real kick on the balls. -Stratagem ball bouncing -Excessive ragdoll -Excessive volumetric fog spam that makes the…", "This coming update is probably the most malicious I have seen yet. 1. Modders are extremely rare. The only \"massive\" issue would probably be people cheating in SC which you could mitigate some other way. 2. Rather than…"]}, {"id": "balance-14", "theme": "balance", "w": 14, "share": 10.13, "base": 3.16, "mentions": 174, "what": "Balance, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["For those who just want the TLDR, Helldivers 2 is dying and this is due to Arrowhead's malicious laziness. But for many of you who want me to elaborate more on what I mean, I highly encourage everyone to carefully read…", "Helldivers 2 is a fantastic one-of-a-kind game that I always find myself coming back to. However, the reasons I leave are always due to the negative actions of Arrowhead, and there are only so many times I can do the…"]}, {"id": "balance-15", "theme": "balance", "w": 15, "share": 12.6, "base": 3.88, "mentions": 181, "what": "Balance, week of Nov 2", "patches": "7.2.2", "quotes": ["I've been putting off writing a review on this game because there's so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead reading…", "I'm tired. Just so tired. I wanted to love this game. I really did. It gave me hundreds of hours of special times. But this is the end. Narrowhead has run this poor game into the ground so hard and this was the last…"]}, {"id": "anticheat-13", "theme": "anticheat", "w": 13, "share": 47.36, "base": 2.46, "mentions": 1887, "what": "Anti-cheat and mods, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["Cracking down on mods instead of actually fixing issues in the game we have requested for 2 years is a real kick on the balls. -Stratagem ball bouncing -Excessive ragdoll -Excessive volumetric fog spam that makes the…", "Easy Anti-Cheat blocks the game on an unmodded install. No fix works. (Edit: After 2 days of trying and trying, gguninstall.exe as admin worked)"]}, {"id": "anticheat-14", "theme": "anticheat", "w": 14, "share": 36.5, "base": 2.88, "mentions": 627, "what": "Anti-cheat and mods, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["Not only should we change the Anti-Cheat on and PVE game. But lets implement it so poorly that players cannot even boot the game. You guys are awesome. Keep it up seriously.", "For those who just want the TLDR, Helldivers 2 is dying and this is due to Arrowhead's malicious laziness. But for many of you who want me to elaborate more on what I mean, I highly encourage everyone to carefully read…"]}, {"id": "anticheat-15", "theme": "anticheat", "w": 15, "share": 27.77, "base": 3.7, "mentions": 399, "what": "Anti-cheat and mods, week of Nov 2", "patches": "7.2.2", "quotes": ["I've been putting off writing a review on this game because there's so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead reading…", "New eac update wont even let me launch the game Despite having no mods installed. already tried a clean reinstall"]}], "y_max": 50, "patches": [{"pos": 3.2857142857142856, "label": "7.0.0", "title": "Devoid of Liberty: 7.0.0", "date": "2026-08-12"}, {"pos": 4.0, "label": "7.0.1", "title": "Devoid of Liberty: 7.0.1", "date": "2026-08-17"}, {"pos": 5.142857142857143, "label": "7.0.2", "title": "Devoid of Liberty: 7.0.2", "date": "2026-08-25"}, {"pos": 9.142857142857142, "label": "7.1.0", "title": "Devoid of Liberty: 7.1.0", "date": "2026-09-22"}, {"pos": 9.428571428571429, "label": "7.1.1", "title": "Devoid of Liberty: 7.1.1", "date": "2026-09-24"}, {"pos": 13.142857142857142, "label": "7.2.0", "title": "Devoid of Liberty: 7.2.0", "date": "2026-10-20"}, {"pos": 13.428571428571429, "label": "7.2.1", "title": "Devoid of Liberty: 7.2.1", "date": "2026-10-22"}, {"pos": 14.428571428571429, "label": "7.2.2", "title": "Devoid of Liberty: 7.2.2", "date": "2026-10-29"}, {"pos": 16.285714285714285, "label": "7.2.3", "title": "Devoid of Liberty: 7.2.3", "date": "2026-11-11"}], "metrics": {"model_f1": 0.737, "keyword_f1": 0.722, "n_labeled": 200}, "rule": {"window": 6, "k": 3.0, "min_count": 10, "min_total": 50}}</script>
+<script type="application/json" id="data">{"game": "Helldivers 2", "appid": 553850, "method": "a trained classifier (TF-IDF plus keyword features, logistic regression), with keywords for controls (too few labels)", "range": ["Jul 24, 2026", "Nov 21, 2026"], "n_reviews": 18903, "n_negative": 9507, "week_labels": ["Jul 20", "Jul 27", "Aug 3", "Aug 10", "Aug 17", "Aug 24", "Aug 31", "Sep 7", "Sep 14", "Sep 21", "Sep 28", "Oct 5", "Oct 12", "Oct 19", "Oct 26", "Nov 2", "Nov 9", "Nov 16"], "totals": [123, 407, 473, 1175, 1105, 930, 760, 694, 553, 701, 505, 621, 545, 3984, 1718, 1437, 2275, 897], "themes": [{"id": "crash", "label": "Crash and launch", "short": "Crash"}, {"id": "performance", "label": "Performance", "short": "Performance"}, {"id": "controls", "label": "Controls", "short": "Controls"}, {"id": "balance", "label": "Balance", "short": "Balance"}, {"id": "anticheat", "label": "Anti-cheat and mods", "short": "Anti-cheat"}], "series": {"crash": [3.25, 1.72, 2.33, 4.09, 2.99, 1.61, 1.45, 1.44, 1.63, 2.43, 1.58, 2.25, 2.2, 11.82, 15.48, 10.93, 6.81, 8.25], "performance": [3.25, 2.21, 2.11, 1.45, 1.09, 0.65, 1.18, 1.3, 1.27, 0.71, 0.79, 0.64, 1.47, 4.89, 5.01, 3.83, 4.4, 3.79], "controls": [0.0, 0.25, 0.85, 0.51, 0.63, 0.43, 0.13, 0.14, 0.18, 0.0, 0.4, 0.32, 0.37, 1.91, 1.05, 1.11, 1.58, 2.01], "balance": [4.88, 3.44, 6.77, 3.91, 2.53, 2.26, 2.37, 3.6, 3.07, 3.14, 3.17, 2.74, 4.59, 11.42, 10.13, 12.6, 13.45, 14.83], "anticheat": [1.63, 1.47, 2.96, 1.96, 1.0, 1.72, 1.84, 1.44, 2.35, 2.0, 3.17, 2.58, 4.22, 47.36, 36.5, 27.77, 29.58, 21.74]}, "baselines": {"crash": [0.0, 3.25, 2.48, 2.33, 2.79, 2.99, 2.66, 2.02, 1.97, 1.62, 1.62, 1.6, 1.6, 1.92, 2.22, 2.34, 6.59, 8.87], "performance": [0.0, 3.25, 2.73, 2.21, 2.16, 2.11, 1.78, 1.32, 1.24, 1.23, 1.14, 0.98, 0.98, 1.03, 1.03, 1.13, 2.65, 4.12], "controls": [0.0, 0.0, 0.12, 0.25, 0.38, 0.51, 0.47, 0.47, 0.47, 0.3, 0.16, 0.16, 0.16, 0.25, 0.34, 0.38, 0.73, 1.08], "balance": [0.0, 4.88, 4.16, 4.88, 4.39, 3.91, 3.68, 2.98, 3.06, 2.8, 2.8, 3.1, 3.1, 3.16, 3.16, 3.88, 7.36, 10.78], "anticheat": [0.0, 1.63, 1.55, 1.63, 1.8, 1.63, 1.67, 1.78, 1.78, 1.78, 1.78, 1.92, 2.17, 2.46, 2.88, 3.7, 16.0, 28.67]}, "spikes": [{"id": "crash-13", "theme": "crash", "w": 13, "share": 11.82, "base": 1.92, "mentions": 471, "what": "Crash and launch, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["Easy Anti-Cheat blocks the game on an unmodded install. No fix works. (Edit: After 2 days of trying and trying, gguninstall.exe as admin worked)", "Was a good game... Why does anti-cheat even matter in a co-op non-competitive game...? The only thing that has changed for me with them changing anti-cheats is that now I CAN'T LAUNCH THE GAME. I just get an error.…"]}, {"id": "crash-14", "theme": "crash", "w": 14, "share": 15.48, "base": 2.22, "mentions": 266, "what": "Crash and launch, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["Helldivers 2 is a fantastic one-of-a-kind game that I always find myself coming back to. However, the reasons I leave are always due to the negative actions of Arrowhead, and there are only so many times I can do the…", "The game was working fine until now. Easy Anti-Cheat no longer allows me to play. I have no mods installed. The file it flags as a problem is part of Gigabyte RGB Fusion. I'm not going to uninstall my motherboard…"]}, {"id": "crash-15", "theme": "crash", "w": 15, "share": 10.93, "base": 2.34, "mentions": 157, "what": "Crash and launch, week of Nov 2", "patches": "7.2.2", "quotes": ["I've been putting off writing a review on this game because there's so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead…", "New eac update wont even let me launch the game Despite having no mods installed. already tried a clean reinstall"]}, {"id": "performance-13", "theme": "performance", "w": 13, "share": 4.89, "base": 1.03, "mentions": 195, "what": "Performance, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["This coming update is probably the most malicious I have seen yet. 1. Modders are extremely rare. The only \"massive\" issue would probably be people cheating in SC which you could mitigate some other way. 2. Rather than…", "changed anti cheats just to mess up performance all because some modders showed how easy it is to fix these issues that have been here for two years, nice going narrowhead"]}, {"id": "performance-14", "theme": "performance", "w": 14, "share": 5.01, "base": 1.03, "mentions": 86, "what": "Performance, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["I love this game, it holds a special place in my heart. This is one of those co-op shooters I find myself having fun every day I jump in, like Left 4 Dead 2, like Halo Firefight, CoD zombies, Killing Floor 2 and so on.…", "Pros: - Cool weapons and fun gameplay - Bazillion bugs Cons: - Devs - Devs - Devs - EAC - Bazillion bugs - Bad performance - Devs slow to fix anything other than very minor bugs - Devs release untested/unfinished…"]}, {"id": "balance-13", "theme": "balance", "w": 13, "share": 11.42, "base": 3.16, "mentions": 455, "what": "Balance, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["Cracking down on mods instead of actually fixing issues in the game we have requested for 2 years is a real kick on the balls. -Stratagem ball bouncing -Excessive ragdoll -Excessive volumetric fog spam that makes the…", "This coming update is probably the most malicious I have seen yet. 1. Modders are extremely rare. The only \"massive\" issue would probably be people cheating in SC which you could mitigate some other way. 2. Rather than…"]}, {"id": "balance-14", "theme": "balance", "w": 14, "share": 10.13, "base": 3.16, "mentions": 174, "what": "Balance, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["For those who just want the TLDR, Helldivers 2 is dying and this is due to Arrowhead's malicious laziness. But for many of you who want me to elaborate more on what I mean, I highly encourage everyone to carefully read…", "Helldivers 2 is a fantastic one-of-a-kind game that I always find myself coming back to. However, the reasons I leave are always due to the negative actions of Arrowhead, and there are only so many times I can do the…"]}, {"id": "balance-15", "theme": "balance", "w": 15, "share": 12.6, "base": 3.88, "mentions": 181, "what": "Balance, week of Nov 2", "patches": "7.2.2", "quotes": ["I've been putting off writing a review on this game because there's so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead…", "I'm tired. Just so tired. I wanted to love this game. I really did. It gave me hundreds of hours of special times. But this is the end. Narrowhead has run this poor game into the ground so hard and this was the last…"]}, {"id": "anticheat-13", "theme": "anticheat", "w": 13, "share": 47.36, "base": 2.46, "mentions": 1887, "what": "Anti-cheat and mods, week of Oct 19", "patches": "7.2.0 and 7.2.1", "quotes": ["Cracking down on mods instead of actually fixing issues in the game we have requested for 2 years is a real kick on the balls. -Stratagem ball bouncing -Excessive ragdoll -Excessive volumetric fog spam that makes the…", "Easy Anti-Cheat blocks the game on an unmodded install. No fix works. (Edit: After 2 days of trying and trying, gguninstall.exe as admin worked)"]}, {"id": "anticheat-14", "theme": "anticheat", "w": 14, "share": 36.5, "base": 2.88, "mentions": 627, "what": "Anti-cheat and mods, week of Oct 26", "patches": "7.2.0, 7.2.1 and 7.2.2", "quotes": ["Not only should we change the Anti-Cheat on and PVE game. But lets implement it so poorly that players cannot even boot the game. You guys are awesome. Keep it up seriously.", "For those who just want the TLDR, Helldivers 2 is dying and this is due to Arrowhead's malicious laziness. But for many of you who want me to elaborate more on what I mean, I highly encourage everyone to carefully read…"]}, {"id": "anticheat-15", "theme": "anticheat", "w": 15, "share": 27.77, "base": 3.7, "mentions": 399, "what": "Anti-cheat and mods, week of Nov 2", "patches": "7.2.2", "quotes": ["I've been putting off writing a review on this game because there's so much I like about it, but ArrowHead time and time again always seems to find a way to take shots at the player base. For anyone at ArrowHead…", "New eac update wont even let me launch the game Despite having no mods installed. already tried a clean reinstall"]}], "y_max": 50, "patches": [{"pos": 3.2857142857142856, "label": "7.0.0", "title": "Devoid of Liberty: 7.0.0", "date": "2026-08-12"}, {"pos": 4.0, "label": "7.0.1", "title": "Devoid of Liberty: 7.0.1", "date": "2026-08-17"}, {"pos": 5.142857142857143, "label": "7.0.2", "title": "Devoid of Liberty: 7.0.2", "date": "2026-08-25"}, {"pos": 9.142857142857142, "label": "7.1.0", "title": "Devoid of Liberty: 7.1.0", "date": "2026-09-22"}, {"pos": 9.428571428571429, "label": "7.1.1", "title": "Devoid of Liberty: 7.1.1", "date": "2026-09-24"}, {"pos": 13.142857142857142, "label": "7.2.0", "title": "Devoid of Liberty: 7.2.0", "date": "2026-10-20"}, {"pos": 13.428571428571429, "label": "7.2.1", "title": "Devoid of Liberty: 7.2.1", "date": "2026-10-22"}, {"pos": 14.428571428571429, "label": "7.2.2", "title": "Devoid of Liberty: 7.2.2", "date": "2026-10-29"}, {"pos": 16.285714285714285, "label": "7.2.3", "title": "Devoid of Liberty: 7.2.3", "date": "2026-11-11"}], "metrics": {"model_f1": 0.737, "keyword_f1": 0.722, "n_labeled": 200}, "rule": {"window": 6, "k": 3.0, "min_count": 10, "min_total": 50}, "copy": {"sibling": ["See what went right", "https://namuduri.com/patchpraise/"]}}</script>
 <script>
 (function () {
   var D = JSON.parse(document.getElementById('data').textContent);
   var SVGNS = 'http://www.w3.org/2000/svg';
-  var KEY = 'patchpulse-verdicts-' + D.appid;
+  // A PatchPraise report brings its own wording, accent and theme groups; without them this is PatchPulse.
+  var C = D.copy || {}, P = !!D.groups, GOLD = C.accent || '#FFC233';
+  var KIND = { loved: 'Loved', fixed: 'Fixed' };
+  if (C.accent) document.documentElement.style.setProperty('--gold', C.accent);
+  var KEY = (P ? 'patchpraise' : 'patchpulse') + '-verdicts-' + D.appid;
   var byId = {}; D.themes.forEach(function (t) { byId[t.id] = t; });
-  var spikes = D.spikes.slice().sort(function (a, b) { return b.share - a.share; });
-  var S = { sel: spikes.length ? spikes[0].id : null, focus: spikes.length ? spikes[0].theme : D.themes[0].id, log: [] };
+  var spikes = D.spikes.slice().sort(P ? function (a, b) { return Math.abs(b.share - b.base) - Math.abs(a.share - a.base); }
+                                       : function (a, b) { return b.share - a.share; });
+  var S = { sel: spikes.length ? spikes[0].id : null, focus: spikes.length ? spikes[0].theme : D.themes[0].id, log: [],
+            group: spikes.length && P ? spikes[0].kind : 'loved' };
+  // The themes on show: all of them in PatchPulse, the chosen group's in PatchPraise.
+  function visible() { return P ? D.themes.filter(function (t) { return t.group === S.group; }) : D.themes; }
   try { S.log = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { S.log = []; }
   // #flag-<id> in the URL opens that flag, so a single flag can be linked.
   var linked = D.spikes.filter(function (s) { return '#flag-' + encodeURIComponent(s.id) === location.hash; })[0];
-  if (linked) { S.sel = linked.id; S.focus = linked.theme; }
+  if (linked) { S.sel = linked.id; S.focus = linked.theme; if (P) S.group = linked.kind; }
 
   // Every piece of text goes in through textContent, so review text can never become markup.
   function el(tag, attrs, kids) {
@@ -246,8 +257,8 @@ noscript ul { margin-top: 10px; }
   var VLABEL = { open: 'Not reviewed', confirmed: 'Confirmed', rejected: 'False alarm' };
   function status(v) { return el('span', { class: 'status ' + v, text: VLABEL[v] }); }
   function spikeById(id) { return D.spikes.filter(function (s) { return s.id === id; })[0]; }
-  function flaggedAt(theme, w) { return D.spikes.some(function (s) { return s.theme === theme && s.w === w; }); }
-  function pick(s) { return function () { S.sel = s.id; S.focus = s.theme; render(true); }; }
+  function flaggedAt(theme, w) { return D.spikes.filter(function (s) { return s.theme === theme && s.w === w; })[0]; }
+  function pick(s) { return function () { S.sel = s.id; S.focus = s.theme; if (P) S.group = s.kind; render(true); }; }
   function decide(v) {
     return function () {
       var s = spikeById(S.sel), d = new Date();
@@ -263,8 +274,8 @@ noscript ul { margin-top: 10px; }
     box.classList.toggle('empty', !s);
     if (!s) {
       fill('reader', [el('div', { class: 'lines' }, [
-        el('h1', { text: 'No spikes in this window' }),
-        el('p', { text: 'No theme rose far enough above its ' + D.rule.window + '-week median to flag, so complaints held steady. The chart still shows each theme week by week.' })
+        el('h1', { text: C.empty || 'No spikes in this window' }),
+        el('p', { text: C.emptyText || 'No theme rose far enough above its ' + D.rule.window + '-week median to flag, so complaints held steady. The chart still shows each theme week by week.' })
       ])]);
       return;
     }
@@ -273,12 +284,14 @@ noscript ul { margin-top: 10px; }
       el('span', { class: 'share', text: pct(s.share) }),
       el('div', { class: 'lines' }, [
         el('h1', { id: 'reading-head' }, [chip(s.theme), byId[s.theme].label + ', week of ' + D.week_labels[s.w]]),
-        el('p', {}, ['Share of all ', el('b', { text: num(D.totals[s.w]) }), ' reviews that week (', el('b', { text: num(s.mentions) }), ' mentions), up from ', el('b', { text: pct(s.base) }), ', the ' + D.rule.window + '-week median.']),
+        s.kind === 'loved'
+          ? el('p', {}, ['Share of that week\'s positive reviews (', el('b', { text: num(s.mentions) }), ' mentions), up from ', el('b', { text: pct(s.base) }), ', the ' + D.rule.window + '-week median.'])
+          : el('p', {}, ['Share of all ', el('b', { text: num(D.totals[s.w]) }), ' reviews that week (', el('b', { text: num(s.mentions) }), ' mentions), ' + (s.kind === 'fixed' ? 'down' : 'up') + ' from ', el('b', { text: pct(s.base) }), s.kind === 'fixed' ? ' at its recent spike.' : ', the ' + D.rule.window + '-week median.']),
         el('p', {}, ['Patches within a week: ', el('b', { text: s.patches || 'none' })]),
-        el('div', { class: 'rank' }, [el('span', { text: 'Flag ' + rank + ' of ' + spikes.length }), status(v)])
+        el('div', { class: 'rank' }, [el('span', { text: (P ? KIND[s.kind] + ', flag ' : 'Flag ') + rank + ' of ' + spikes.length }), status(v)])
       ]),
       el('div', { class: 'acts' }, [
-        el('button', { type: 'button', class: 'btn', on: decide('confirmed'), text: 'Confirm spike' }),
+        el('button', { type: 'button', class: 'btn', on: decide('confirmed'), text: P ? 'Confirm it' : 'Confirm spike' }),
         el('button', { type: 'button', class: 'btn ghost', on: decide('rejected'), text: 'Mark false alarm' })
       ])
     ]);
@@ -289,13 +302,13 @@ noscript ul { margin-top: 10px; }
     var s = spikeById(S.sel), w = s ? s.w : D.totals.length - 1, theme = s ? s.theme : S.focus;
     var max = Math.max(10, D.y_max);
     document.getElementById('week-head').textContent = 'Every theme, week of ' + D.week_labels[w];
-    var rows = D.themes.slice().sort(function (a, b) { return D.series[b.id][w] - D.series[a.id][w]; });
+    var rows = visible().slice().sort(function (a, b) { return D.series[b.id][w] - D.series[a.id][w]; });
     fill('bars', rows.map(function (t) {
       var v = D.series[t.id][w], b = D.baselines[t.id][w], flagged = flaggedAt(t.id, w);
       return el('li', { class: (t.id === theme ? 'on ' : '') + (flagged ? 'flagged' : ''), style: '--c:' + color(t.id) }, [
         el('span', { class: 'chip', 'aria-hidden': 'true' }),
         el('div', {}, [
-          el('span', { class: 'name' }, [t.label, flagged ? el('span', { class: 'tag', text: 'Flag' }) : null]),
+          el('span', { class: 'name' }, [t.label, flagged ? el('span', { class: 'tag', text: P ? KIND[flagged.kind] : 'Flag' }) : null]),
           el('span', { class: 'sub', text: 'was ' + pct(b) })
         ]),
         el('div', {}, [el('div', { class: 'v', text: pct(v) }), el('div', { class: 'd', text: pts(v - b) + ' pts' })]),
@@ -307,8 +320,24 @@ noscript ul { margin-top: 10px; }
     }));
   }
 
+  function renderGroups() {
+    var box = document.getElementById('groups');
+    box.hidden = !P;
+    if (!P) return;
+    fill('groups', D.groups.map(function (g) {
+      var n = spikes.filter(function (s) { return s.kind === g.id; }).length;
+      return el('button', { type: 'button', style: '--c:var(--gold)', 'aria-pressed': String(g.id === S.group), text: KIND[g.id] + ' (' + n + ')', title: g.label, on: function () {
+        if (S.group === g.id) return;
+        S.group = g.id;
+        var first = spikes.filter(function (s) { return s.kind === g.id; })[0];
+        if (first) { S.sel = first.id; S.focus = first.theme; } else S.focus = g.themes[0];
+        render(!!first);
+      } });
+    }));
+  }
+
   function renderChips() {
-    fill('chips', D.themes.map(function (t) {
+    fill('chips', visible().map(function (t) {
       return el('button', { type: 'button', style: '--c:' + color(t.id), 'aria-pressed': String(t.id === S.focus), text: t.short || t.label, on: function () {
         S.focus = t.id;
         var first = spikes.filter(function (s) { return s.theme === t.id; })[0];
@@ -324,7 +353,7 @@ noscript ul { margin-top: 10px; }
     var y = function (v) { return Y1 - v / max * (Y1 - Y0); };
     var sel = spikeById(S.sel), step = (X1 - X0) / Math.max(1, n - 1);
     var svg = el('svg:svg', { viewBox: '0 0 960 420', role: 'img', 'aria-label': 'Weekly share of reviews by theme, ' + D.week_labels[0] + ' to ' + D.week_labels[n - 1] + ', with patch lines. ' + byId[S.focus].label + ' is highlighted.' });
-    if (sel) svg.appendChild(el('svg:rect', { x: x(sel.w) - step / 2, y: Y0, width: step, height: Y1 - Y0, fill: '#FFC233', 'fill-opacity': '.10' }));
+    if (sel) svg.appendChild(el('svg:rect', { x: x(sel.w) - step / 2, y: Y0, width: step, height: Y1 - Y0, fill: GOLD, 'fill-opacity': '.10' }));
     [0, max / 2, max].forEach(function (g) {
       svg.appendChild(el('svg:line', { x1: X0, x2: X1, y1: y(g), y2: y(g), stroke: '#26335C' }));
       svg.appendChild(el('svg:text', { x: X0 - 10, y: y(g) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#A9B6DA', text: g + '%' }));
@@ -335,23 +364,23 @@ noscript ul { margin-top: 10px; }
     D.patches.forEach(function (p) {
       var px = x(p.pos), hot = selPatches.indexOf(p.label) >= 0;
       if (px < X0 - 1 || px > X1 + 1) return;
-      svg.appendChild(el('svg:line', { x1: px, x2: px, y1: Y0 - 6, y2: Y1, stroke: hot ? '#FFC233' : '#3A4A80', 'stroke-dasharray': '3 4', 'stroke-width': hot ? 1.5 : 1 }, [el('svg:title', { text: p.date + ': ' + p.title })]));
+      svg.appendChild(el('svg:line', { x1: px, x2: px, y1: Y0 - 6, y2: Y1, stroke: hot ? GOLD : '#3A4A80', 'stroke-dasharray': '3 4', 'stroke-width': hot ? 1.5 : 1 }, [el('svg:title', { text: p.date + ': ' + p.title })]));
       var clash = px - lastLabel.x <= 40;
       if (clash && !(hot && !lastLabel.hot)) return;
       if (clash) lastLabel.node.remove();
-      var t = el('svg:text', { x: px, y: 16, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': hot ? 700 : 500, fill: hot ? '#FFC233' : '#A9B6DA', text: p.label });
+      var t = el('svg:text', { x: px, y: 16, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': hot ? 700 : 500, fill: hot ? GOLD : '#A9B6DA', text: p.label });
       svg.appendChild(t);
       lastLabel = { x: px, hot: hot, node: t };
     });
     var line = function (id) { return D.series[id].map(function (v, i) { return x(i).toFixed(1) + ',' + y(v).toFixed(1); }).join(' '); };
-    D.themes.forEach(function (t) {
+    visible().forEach(function (t) {
       if (t.id !== S.focus) svg.appendChild(el('svg:polyline', { points: line(t.id), fill: 'none', 'stroke-linejoin': 'round', style: 'stroke:' + color(t.id) + ';stroke-opacity:.3;stroke-width:1.5px' }));
     });
     svg.appendChild(el('svg:polyline', { points: line(S.focus), fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round', style: 'stroke:' + color(S.focus) + ';stroke-width:3px' }));
     var last = D.series[S.focus][n - 1];
     svg.appendChild(el('svg:text', { x: X1 + 10, y: y(last) + 4, 'font-size': 13, 'font-weight': 700, fill: '#F4F6FB', text: byId[S.focus].short }));
     spikes.filter(function (s) { return s.theme === S.focus; }).forEach(function (s) {
-      var on = sel && s.id === sel.id, cx = x(s.w), cy = y(s.share), h = on ? 18 : 13, ink = on ? '#FFC233' : '#F4F6FB';
+      var on = sel && s.id === sel.id, cx = x(s.w), cy = y(s.share), h = on ? 18 : 13, ink = on ? GOLD : '#F4F6FB';
       svg.appendChild(el('svg:g', { 'aria-hidden': 'true', on: pick(s), style: 'cursor:pointer' }, [
         el('svg:circle', { cx: cx, cy: cy, r: 14, fill: 'transparent' }),
         el('svg:line', { x1: cx - 3, x2: cx - 3, y1: cy - h, y2: cy + h, stroke: ink, 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
@@ -362,7 +391,7 @@ noscript ul { margin-top: 10px; }
     D.week_labels.forEach(function (lab, i) {
       var on = sel && i === sel.w;
       if ((n - 1 - i) % every && !on) return;
-      svg.appendChild(el('svg:text', { x: x(i), y: 404, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': on ? 700 : 400, fill: on ? '#FFC233' : '#A9B6DA', text: lab }));
+      svg.appendChild(el('svg:text', { x: x(i), y: 404, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': on ? 700 : 400, fill: on ? GOLD : '#A9B6DA', text: lab }));
     });
     fill('chart', [svg]);
   }
@@ -371,7 +400,7 @@ noscript ul { margin-top: 10px; }
     var s = spikeById(S.sel), q = s ? s.quotes || [] : [];
     document.getElementById('quotes').style.setProperty('--c', s ? color(s.theme) : 'var(--mist)');
     fill('quotes', q.length ? q.map(function (t) { return el('blockquote', { text: t }); })
-      : [el('p', { class: 'mist', text: s ? 'No quoted reviews were kept for this week.' : 'Select a flagged week to read the reviews behind it.' })]);
+      : [el('p', { class: 'mist', text: s ? (P ? 'No positive review that week named it.' : 'No quoted reviews were kept for this week.') : 'Select a flagged week to read the reviews behind it.' })]);
   }
 
   function renderTable() {
@@ -384,7 +413,7 @@ noscript ul { margin-top: 10px; }
         el('td', {}, [status(verdictOf(s.id))])
       ]);
     });
-    if (!rows.length) rows = [el('tr', {}, [el('td', { colspan: 5, class: 'mist', text: 'No spikes flagged in this window.' })])];
+    if (!rows.length) rows = [el('tr', {}, [el('td', { colspan: 5, class: 'mist', text: P ? 'Nothing flagged in this window.' : 'No spikes flagged in this window.' })])];
     fill('table', [el('thead', {}, [head]), el('tbody', {}, rows)]);
     document.getElementById('reviewed').textContent = spikes.filter(function (s) { return verdictOf(s.id) !== 'open'; }).length;
     document.getElementById('spike-count').textContent = spikes.length;
@@ -394,7 +423,7 @@ noscript ul { margin-top: 10px; }
     document.getElementById('trail-empty').hidden = S.log.length > 0;
     fill('trail', S.log.map(function (e) {
       return el('li', {}, [
-        el('span', {}, [el('b', { text: 'You ' }), e.v === 'confirmed' ? 'confirmed a spike' : 'marked a false alarm']),
+        el('span', {}, [el('b', { text: 'You ' }), e.v === 'confirmed' ? (P ? 'confirmed a flag' : 'confirmed a spike') : 'marked a false alarm']),
         el('span', { class: 'mist', text: e.what }),
         el('span', { class: 'small mist', text: e.time })
       ]);
@@ -406,15 +435,31 @@ noscript ul { margin-top: 10px; }
     document.getElementById('appid').textContent = D.appid;
     document.getElementById('from').textContent = D.range[0];
     document.getElementById('to').textContent = D.range[1];
-    var facts = [['Reviews analyzed', num(D.n_reviews), 'English, from Steam'], ['Negative reviews', num(D.n_negative), pct(D.n_negative / D.n_reviews * 100) + ' of the total']];
+    var second = C.fact || ['Negative reviews', D.n_negative];
+    var facts = [['Reviews analyzed', num(D.n_reviews), 'English, from Steam'], [second[0], num(second[1]), pct(second[1] / D.n_reviews * 100) + ' of the total']];
     if (D.metrics) facts.push(['Classifier macro F1', D.metrics.model_f1.toFixed(3), 'Keywords alone score ' + D.metrics.keyword_f1.toFixed(3)], ['Labeled reviews', num(D.metrics.n_labeled), 'Used to train and score it']);
     fill('facts', facts.map(function (f) { return el('div', {}, [el('span', { class: 'small mist', text: f[0] }), el('span', { class: 'num', text: f[1] }), el('span', { class: 'small mist', text: f[2] })]); }));
+    if (C.product) {
+      document.title = C.product + ': ' + D.game;
+      document.getElementById('product').textContent = C.product;
+      document.getElementById('mark').setAttribute('points', '4,13 10,19 20,6');
+      document.getElementById('bars-note').textContent = 'Big number: share of that week\'s reviews; for praise, of its positive reviews. White tick: where it sat before.';
+      document.getElementById('chart-note').textContent = document.getElementById('chart-note').textContent.replace('gold', 'green');
+    }
+    if (C.sibling) {
+      var home = document.querySelector('.top .home'), link = el('a', { class: 'home', href: C.sibling[1], text: C.sibling[0] });
+      document.querySelector('.top .wrap').insertBefore(link, home);
+    }
+    if (P) {
+      document.getElementById('method').textContent = 'Themes tagged by ' + D.method + '. Loved: a praise theme\'s share of that week\'s positive reviews beats the median of the ' + D.rule.window + ' weeks before it by ' + D.rule.k + ' robust deviations, with at least ' + D.rule.min_count + ' mentions and ' + D.rule.min_total + ' positive reviews. Fixed: the first week a complaint theme falls to half or less of a spike flagged in the ' + D.rule.window + ' weeks before. A change near a patch is a lead, not proof the patch caused it.';
+      return;
+    }
     document.getElementById('method').textContent = 'Themes tagged by ' + D.method + '. A week is flagged when a theme\'s share beats the median of the ' + D.rule.window + ' weeks before it by ' + D.rule.k + ' robust deviations, with at least ' + D.rule.min_count + ' mentions and ' + D.rule.min_total + ' reviews. A spike near a patch is a lead, not proof the patch caused it.';
   }
 
   function render(animate) {
     if (S.sel != null) history.replaceState(null, '', '#flag-' + encodeURIComponent(S.sel));
-    renderReader(animate); renderBars(); renderChips(); renderChart(); renderQuotes(); renderTable(); renderTrail(); }
+    renderReader(animate); renderBars(); renderGroups(); renderChips(); renderChart(); renderQuotes(); renderTable(); renderTrail(); }
   renderStatic();
   render(true);
 })();

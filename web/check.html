@@ -127,6 +127,7 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
 (function () {
   var DAYS = 120, MAX_REVIEWS = 20000, MIN_REVIEWS = 50, FRESH_FOR = 24 * 3600e3, API = '/patchpulse/api/';
   var KEY = 'patchpulse-report-', INDEX = 'patchpulse-checked';
+  var HOME = '/patchpulse/check/';
 
   // Text goes in through textContent only: game names and reviews come from Steam.
   function el(tag, attrs, kids) {
@@ -291,13 +292,7 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
   // Fill the dashboard template the same way pulse.render_page does, then replace this page with it.
   function show(data) {
     fetch('/patchpulse/template').then(function (r) { if (!r.ok) throw new Error(); return r.text(); }).then(function (page) {
-      function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-      var rows = data.spikes.map(function (s) { return '<li>' + esc(s.what) + ': ' + s.share.toFixed(1) + '%, was ' + s.base.toFixed(1) + '%</li>'; }).join('')
-        || '<li>No spikes flagged in this window.</li>';
-      var html = page.split('{{HOME}}').join('<a class="home" href="/patchpulse/check/">Check another game</a>')
-        .split('{{TITLE}}').join(esc('PatchPulse: ' + data.game))
-        .split('{{NOSCRIPT_ROWS}}').join(rows)
-        .split('{{DATA_JSON}}').join(JSON.stringify(data).replace(/</g, '\\u003c'));
+      var html = PatchPulse.fillTemplate(page, data, '<a class="home" href="' + HOME + '">Check another game</a>');
       document.open(); document.write(html); document.close();
     }).catch(function () { fail('The dashboard didn’t load. Check your connection and try again.', 'Couldn’t show ' + data.game); });
   }

@@ -155,7 +155,9 @@ def main():
     patches = pd.read_csv(pp, dtype=str)[["date", "title"]].values.tolist() if pp.exists() else []
     data = build_report(a.appid, a.name or f"App {a.appid}", load_reviews(a.appid), patches)
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(render_page(data, f"PatchPulse: {data['game']}"))
+    # The published example links to the live checker and to its PatchPraise sibling on namuduri.com.
+    data["copy"] = {"sibling": ["See what went right", "https://namuduri.com/patchpraise/"]}
+    OUT.write_text(render_page(data, f"PatchPulse: {data['game']}", home="https://namuduri.com/patchpulse/check/"))
     print(f"Wrote {OUT}")
     print(f"{data['n_reviews']} reviews, {data['n_negative']} negative, {len(data['spikes'])} spikes flagged using {data['method']}.")
     for s in data["spikes"]:

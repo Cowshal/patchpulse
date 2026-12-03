@@ -215,3 +215,18 @@ if shutil.which("node"):
     assert got == [("fixed", "crash", 7, [])], got
     assert [s["base"] for s in r["spikes"] if s["kind"] == "fixed"] == [30.0]  # down from the spike  # no positive review that week names crashes
     print("PatchPraise analysis tests passed")
+
+# fillTemplate: the one way both products turn a report into a page.
+if shutil.which("node"):
+    tpl = "<title>{{TITLE}}</title>{{HOME}}<ul>{{NOSCRIPT_ROWS}}</ul><script>{{DATA_JSON}}</script>"
+    r = js("p.buildPraise(0,'T',d,[['2026-02-23','Patch 1.2.0']],'')", loved)
+    assert r["copy"]["product"] == "PatchPraise" and r["copy"]["sibling"][1] == "/patchpulse/check/?id=0"
+    r["spikes"][0]["quotes"] = ["</script><script>alert(1)</script>"]
+    page = js("p.fillTemplate(d.t,d.r,'<a>h</a>')", {"t": tpl, "r": r})
+    assert "<title>PatchPraise: T</title>" in page and "<a>h</a>" in page
+    assert "<script>alert(1)" not in page
+    r["spikes"] = []
+    assert "Nothing jumped this window" in js("p.fillTemplate(d.t,d.r,'')", {"t": tpl, "r": r})
+    r = js("p.buildReport(0,'T',d,[['2026-02-23','Patch 1.2.0']],'')", fake)
+    assert "<title>PatchPulse: T</title>" in js("p.fillTemplate(d.t,d.r,'')", {"t": tpl, "r": r})
+    print("template fill tests passed")

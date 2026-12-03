@@ -202,7 +202,12 @@
     var top = Math.max.apply(null, themes.map(function (t) { return Math.max.apply(null, series[t.id]); }));
     var positive = rows.filter(function (x) { return x.r.voted_up; }).length;
     return {
-      kind: 'praise', game: name, appid: appid, method: 'keyword rules' + (methodNote || ''),
+      kind: 'praise', game: name, appid: appid,
+      copy: {
+        product: 'PatchPraise', accent: '#5FD38D', empty: 'Nothing jumped this window',
+        emptyText: 'No praise rose far enough above its ' + WINDOW + '-week median, and no complaint fell to half of a recent spike, so nothing was flagged. The chart still shows each theme week by week.',
+        fact: ['Positive reviews', positive], sibling: ['See what players complained about', '/patchpulse/check/?id=' + appid]
+      }, method: 'keyword rules' + (methodNote || ''),
       range: [day(lo) + ', ' + new Date(lo).getUTCFullYear(), day(hi) + ', ' + new Date(hi).getUTCFullYear()],
       n_reviews: rows.length, n_negative: rows.length - positive, n_positive: positive,
       week_labels: weeks.map(day), totals: totals, themes: themes,
@@ -223,6 +228,19 @@
       .sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0; });
   }
 
-  var api = { buildReport: buildReport, buildPraise: buildPraise, praiseTags: praiseTags, detectDrops: detectDrops, patchesFrom: patchesFrom, shorten: shorten, keywordTags: keywordTags };
+  // Fill dashboard.html with a report, as pulse.render_page does. Review text only enters the page
+  // escaped (noscript rows) or as JSON with "<" written as \u003c, so it can't close the script tag.
+  function fillTemplate(page, data, homeHtml) {
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+    var copy = data.copy || {}, product = copy.product || 'PatchPulse';
+    var rows = data.spikes.map(function (s) { return '<li>' + esc(s.what) + ': ' + s.share.toFixed(1) + '%, was ' + s.base.toFixed(1) + '%</li>'; }).join('')
+      || '<li>' + esc(copy.empty || 'No spikes flagged in this window.') + '</li>';
+    return page.split('{{HOME}}').join(homeHtml)
+      .split('{{TITLE}}').join(esc(product + ': ' + data.game))
+      .split('{{NOSCRIPT_ROWS}}').join(rows)
+      .split('{{DATA_JSON}}').join(JSON.stringify(data).replace(/</g, '\\u003c'));
+  }
+
+  var api = { fillTemplate: fillTemplate, buildReport: buildReport, buildPraise: buildPraise, praiseTags: praiseTags, detectDrops: detectDrops, patchesFrom: patchesFrom, shorten: shorten, keywordTags: keywordTags };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.PatchPulse = api;
 })(this);

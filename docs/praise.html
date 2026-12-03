@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatchPraise: Helldivers 2</title>
+<meta name="description" content="Which player complaints jumped after each game update, from Steam reviews.">
+<meta name="theme-color" content="#0E1A3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1A3A'/%3E%3Cpolyline points='4,19 10,19 13,8 18,25 21,14 28,14' fill='none' stroke='%23FFC233' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --navy: #0E1A3A; --panel: #142350; --panel-2: #1B2C63; --line: #26335C; --line-2: #3A4A80;
+  --bone: #F4F6FB; --mist: #A9B6DA; --ink: #0E1A3A; --ink-2: #4A5683;
+  --gold: #FFC233;
+  --crash: #EE6B61; --performance: #3BB8AC; --controls: #94CF68; --balance: #8592F2; --anticheat: #EC84B5;
+  --content: #F2C14E; --runs: #3BB8AC; --devs: #8592F2; --feel: #EC84B5; --together: #94CF68;
+  --display: "Saira Condensed", "Arial Narrow", sans-serif; --text: "Figtree", system-ui, sans-serif;
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --pad: clamp(16px, 3vw, 32px); --gap: 1px;
+}
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; scrollbar-color: var(--line-2) var(--navy); }
+body { font: 400 15px/1.5 var(--text); background: var(--navy); color: var(--bone); -webkit-font-smoothing: antialiased; caret-color: var(--gold); }
+::selection { background: var(--gold); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; border-radius: 2px; }
+a { color: inherit; text-underline-offset: .2em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+h1, h2 { font-family: var(--text); font-weight: 600; letter-spacing: -.01em; line-height: 1.25; text-wrap: balance; }
+h2 { font-size: 17px; }
+p { text-wrap: pretty; }
+.num { font-family: var(--display); font-variant-numeric: tabular-nums; }
+.mist { color: var(--mist); }
+.small { font-size: 13px; }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 var(--pad); }
+
+/* Top bar */
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { min-height: 64px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font: 700 22px/1 var(--display); letter-spacing: .02em; text-decoration: none; }
+.brand svg { color: var(--gold); }
+.top .meta { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
+.top .meta b { font-weight: 600; }
+.top .home { margin-left: auto; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 4px; font-weight: 600; text-decoration: none; transition: background-color 160ms var(--out); }
+.top .home:hover { background: var(--panel); }
+.top .home + .home { margin-left: 0; }
+
+main.wrap { display: grid; gap: 28px; padding-block: 28px 64px; }
+
+/* The flag reader: a panel of the product, led by its number */
+.reader { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 24px 28px;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 32px; align-items: center; }
+.reader.in > * { animation: settle 220ms var(--out); }
+@keyframes settle { from { opacity: 0; } }
+.reader .share { font: 700 clamp(48px, 5vw, 68px)/.9 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; padding-right: 32px; border-right: 1px solid var(--line-2); }
+.reader h1 { font: 600 clamp(19px, 1.7vw, 22px)/1.25 var(--text); letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+.reader .lines { display: grid; gap: 4px; min-width: 0; }
+.reader .lines p { color: var(--mist); font-size: 14px; }
+.reader .lines p b { color: var(--bone); font-weight: 600; }
+.reader .rank { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 4px; }
+.reader .rank > span:first-child { color: var(--gold); font-weight: 600; font-size: 13px; }
+.reader .acts { display: grid; gap: 8px; justify-items: stretch; }
+.reader.empty { grid-template-columns: minmax(0, 1fr); }
+.chip { width: 10px; height: 22px; border-radius: 2px; flex: none; background: var(--c); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border-radius: 6px; border: 1px solid var(--bone); background: var(--bone); color: var(--ink); font-weight: 600; font-size: 14px; white-space: nowrap;
+  transition: transform 140ms var(--out), background-color 160ms var(--out), border-color 160ms var(--out); }
+.btn.ghost { background: transparent; color: var(--bone); border-color: var(--line-2); }
+.btn:hover { background: #fff; }
+.btn.ghost:hover { background: var(--panel-2); border-color: var(--mist); }
+.btn:active { transform: scale(.96); }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--mist); white-space: nowrap; }
+.status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; }
+.status.confirmed { color: var(--bone); }
+.status.confirmed::before { background: currentColor; }
+.status.rejected { text-decoration: line-through; }
+.status.rejected::before { border-style: dashed; }
+
+/* Grid of panels, registered on one hairline grid */
+.board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.panel { background: var(--navy); padding: 22px 24px 24px; min-width: 0; }
+.span-4 { grid-column: span 4; } .span-8 { grid-column: span 8; } .span-12 { grid-column: span 12; }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 16px; }
+
+/* Scoreboard */
+.score { list-style: none; padding: 0; display: grid; }
+.score li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 14px; align-items: center; padding: 12px 10px; border-top: 1px solid var(--line); }
+.score li.on { background: var(--panel); }
+.score .chip { grid-row: span 2; height: 100%; min-height: 40px; }
+.score .name { font-weight: 600; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.score .v { font: 700 28px/1 var(--display); text-align: right; font-variant-numeric: tabular-nums; }
+.score .sub { font-size: 13px; color: var(--mist); }
+.score .d { font: 600 15px/1 var(--display); text-align: right; color: var(--mist); font-variant-numeric: tabular-nums; }
+.score .flagged .d { color: var(--gold); }
+.tag { font-size: 11px; font-weight: 600; line-height: 1; color: var(--gold); border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); padding: 3px 6px; border-radius: 4px; }
+.track { grid-column: 2 / 4; position: relative; height: 6px; background: var(--panel-2); border-radius: 3px; margin-top: 8px; }
+.track i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--c); }
+.track u { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--bone); }
+
+/* Chart */
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line-2); background: transparent; font-size: 13px; font-weight: 600; color: var(--mist);
+  transition: background-color 160ms var(--out), color 160ms var(--out); }
+.tabs button::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--c); opacity: .55; }
+.tabs button:hover { color: var(--bone); }
+.tabs button[aria-pressed="true"] { background: var(--panel-2); border-color: var(--c); color: var(--bone); }
+.tabs button[aria-pressed="true"]::before { opacity: 1; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: var(--text); }
+.note { color: var(--mist); font-size: 13px; margin-top: 12px; }
+
+/* Reviews behind the flag: whole cards that reflow */
+.quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 12px; }
+.quotes blockquote { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
+.quotes blockquote::before { content: "“"; display: block; font: 700 30px/.6 var(--display); color: var(--c, var(--mist)); margin-bottom: 6px; }
+
+/* Flagged weeks table */
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 12px; font-weight: 600; line-height: 1; color: var(--mist); padding: 0 12px 10px 0; }
+td { padding: 6px 12px 6px 0; border-top: 1px solid var(--line); white-space: nowrap; }
+td.n, th.n { text-align: right; }
+td.n { font: 600 17px/1 var(--display); }
+tr.sel td { background: var(--panel); }
+.row-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; background: none; border: 0; padding: 0 4px 0 0; text-align: left; font-weight: 600; }
+.row-btn .chip { height: 22px; width: 8px; }
+.row-btn:hover span:last-child { text-decoration: underline; }
+
+.trail { list-style: none; padding: 0; display: grid; }
+.trail li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 14px; }
+
+/* About this data */
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--gap); background: var(--line); }
+.facts div { background: var(--navy); padding: 18px 20px; display: grid; gap: 4px; }
+.facts .num { font-size: 34px; font-weight: 700; line-height: 1; }
+.method { color: var(--mist); font-size: 14px; max-width: 75ch; margin-top: 14px; }
+noscript ul { margin-top: 10px; }
+
+@media (max-width: 1040px) {
+  .span-4, .span-8 { grid-column: span 12; }
+  .reader { grid-template-columns: auto minmax(0, 1fr); }
+  .reader .acts { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; }
+}
+@media (max-width: 640px) {
+  .reader { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; gap: 12px; }
+  .reader .share { border-right: 0; padding-right: 0; }
+  .reader .acts { grid-auto-flow: row; }
+  .panel { padding: 18px 16px 20px; }
+  .top .home { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .reader.in > * { animation: none; } .btn, .tabs button { transition: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<span class="brand"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polyline id="mark" points="2,14 7,14 9.5,6 13,19 15.5,10 22,10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline></svg><span id="product">PatchPulse</span></span>
+<span class="meta"><span><b id="game"></b> <span class="mist">Steam <span id="appid"></span></span></span><span class="mist">Reviews <span id="from"></span> to <span id="to"></span></span></span>
+<a class="home" href="https://namuduri.com/patchpraise/check/">Check another game</a>
+</div>
+</header>
+
+<main class="wrap">
+<noscript>
+<section class="panel">
+<h1>Flagged spikes</h1>
+<p class="mist">Turn on JavaScript for the chart and the spike reader. The list works without it.</p>
+<ul><li>Anti-cheat and mods, week of Nov 16: 22.3%, was 48.1%</li><li>Playing together, week of Nov 16: 18.4%, was 12.1%</li></ul>
+</section>
+</noscript>
+
+<section class="reader" id="reader" aria-live="polite"></section>
+
+<div class="board">
+<section class="panel span-4" aria-labelledby="week-head">
+<div class="head"><h2 id="week-head">Every theme that week</h2></div>
+<ol class="score" id="bars"></ol>
+<p class="note" id="bars-note">Big number: share of that week's reviews. White tick: where it sat before.</p>
+</section>
+<section class="panel span-8 chart" aria-labelledby="chart-head">
+<div class="head">
+<h2 id="chart-head">Weekly share of reviews</h2>
+<div class="tabs" role="group" aria-label="Flags to chart" id="groups" hidden></div>
+<div class="tabs" role="group" aria-label="Theme to highlight" id="chips"></div>
+</div>
+<div id="chart"></div>
+<p class="note" id="chart-note">Dashed lines are patches from the game's Steam announcements; gold marks the flagged week and its patch. Double marks are flagged weeks; select one to read it. The latest week may be partial.</p>
+</section>
+
+<section class="panel span-12" aria-labelledby="quotes-head">
+<div class="head"><h2 id="quotes-head">Reviews behind this flag</h2></div>
+<div class="quotes" id="quotes"></div>
+</section>
+
+<section class="panel span-8" aria-labelledby="spikes-head">
+<div class="head">
+<h2 id="spikes-head">Flagged weeks</h2>
+<span class="small mist"><span class="num" id="reviewed">0</span> of <span class="num" id="spike-count"></span> reviewed</span>
+</div>
+<div style="overflow-x: auto"><table id="table"></table></div>
+</section>
+<section class="panel span-4" aria-labelledby="trail-head">
+<div class="head"><h2 id="trail-head">Verdict log</h2></div>
+<p class="small mist" id="trail-empty">No verdicts yet. Confirm a spike or mark it a false alarm, and it's logged here with the time. Verdicts stay in this browser.</p>
+<ol class="trail" id="trail"></ol>
+</section>
+
+<section class="panel span-12" aria-labelledby="data-head">
+<div class="head"><h2 id="data-head">About this data</h2></div>
+<div class="facts" id="facts"></div>
+<p class="method" id="method"></p>
+</section>
+</div>
+</main>
+
+<script type="application/json" id="data">{"kind":"praise","game":"Helldivers 2","appid":553850,"copy":{"product":"PatchPraise","accent":"#5FD38D","empty":"Nothing jumped this window","emptyText":"No praise rose far enough above its 6-week median, and no complaint fell to half of a recent spike, so nothing was flagged. The chart still shows each theme week by week.","fact":["Positive reviews",9396],"sibling":["See what players complained about","https://namuduri.com/patchpulse/"]},"method":"keyword rules","range":["Jul 24, 2026","Nov 21, 2026"],"n_reviews":18903,"n_negative":9507,"n_positive":9396,"week_labels":["Jul 20","Jul 27","Aug 3","Aug 10","Aug 17","Aug 24","Aug 31","Sep 7","Sep 14","Sep 21","Sep 28","Oct 5","Oct 12","Oct 19","Oct 26","Nov 2","Nov 9","Nov 16"],"totals":[123,407,473,1175,1105,930,760,694,553,701,505,621,545,3984,1718,1437,2275,897],"themes":[{"id":"content","label":"New content","short":"Content","group":"loved"},{"id":"runs","label":"Runs better","short":"Runs better","group":"loved"},{"id":"devs","label":"Developers listening","short":"Devs","group":"loved"},{"id":"feel","label":"Balance and feel","short":"Feel","group":"loved"},{"id":"together","label":"Playing together","short":"Together","group":"loved"},{"id":"crash","label":"Crash and launch","short":"Crash","group":"fixed"},{"id":"performance","label":"Performance","short":"Performance","group":"fixed"},{"id":"controls","label":"Controls","short":"Controls","group":"fixed"},{"id":"balance","label":"Balance","short":"Balance","group":"fixed"},{"id":"anticheat","label":"Anti-cheat and mods","short":"Anti-cheat","group":"fixed"}],"groups":[{"id":"loved","label":"What players loved","themes":["content","runs","devs","feel","together"]},{"id":"fixed","label":"What got fixed","themes":["crash","performance","controls","balance","anticheat"]}],"series":{"content":[0,0,0,0.42,0.21,0.25,0.15,0,0,0,0,0,0,0.13,0,0.29,0,0],"runs":[0,0.29,0.28,0.42,0.21,0.62,0.15,0.66,0.63,0.84,0.48,0.38,0.9,0.65,0.2,1.16,0.53,1.02],"devs":[0,0.58,0,0.11,0.32,0.87,0.15,0.17,0,0.17,0.24,0.19,0,0.91,0.8,1.45,0.8,1.53],"feel":[0,0.29,0.83,1.17,0.54,0.62,1.06,0.5,1.27,0.84,0.48,0.19,1.12,0.52,0.6,1.45,1.6,1.02],"together":[6.12,13.33,12.5,9.54,10.92,10.02,10.03,11.4,11.21,13.15,11.43,11.63,11.24,11.2,13.83,12.5,13.1,18.37],"crash":[3.25,1.72,2.11,4,2.99,1.51,1.18,1.44,1.63,2.43,1.39,2.09,1.83,8.63,10.48,7.1,5.32,6.35],"performance":[3.25,2.21,2.11,1.45,1.09,0.65,1.18,1.3,1.27,0.71,0.79,0.64,1.47,4.89,5.01,3.83,4.4,3.79],"controls":[0,0.25,0.85,0.51,0.63,0.43,0.13,0.14,0.18,0,0.4,0.32,0.37,1.91,1.05,1.11,1.58,2.01],"balance":[4.88,3.44,6.77,3.91,2.53,2.26,2.24,3.6,3.07,3,2.97,2.74,4.59,11.37,10.01,12.53,13.19,14.83],"anticheat":[2.44,1.72,2.96,2.04,1,1.72,1.84,1.44,2.53,2,3.17,2.58,4.4,48.12,37.14,27.97,30.29,22.3]},"baselines":{"content":[0,0,0,0,0,0,0.1,0.18,0.18,0.18,0.08,0,0,0,0,0,0,0],"runs":[0,0,0.14,0.28,0.29,0.28,0.29,0.29,0.35,0.52,0.62,0.62,0.55,0.64,0.64,0.56,0.56,0.59],"devs":[0,0,0.29,0,0.06,0.11,0.22,0.24,0.16,0.16,0.17,0.17,0.17,0.17,0.18,0.22,0.52,0.8],"feel":[0,0,0.14,0.29,0.56,0.54,0.58,0.72,0.72,0.84,0.73,0.73,0.67,0.67,0.68,0.56,0.56,0.86],"together":[0,6.12,9.72,12.5,11.02,10.92,10.47,10.48,10.48,10.48,11.07,11.3,11.42,11.42,11.34,11.53,11.53,12.07],"crash":[0,3.25,2.48,2.11,2.68,2.99,2.55,1.92,1.81,1.57,1.57,1.48,1.54,1.73,1.96,2.26,4.6,6.21],"performance":[0,3.25,2.73,2.21,2.16,2.11,1.78,1.32,1.24,1.23,1.14,0.98,0.98,1.03,1.03,1.13,2.65,4.12],"controls":[0,0,0.12,0.25,0.38,0.51,0.47,0.47,0.47,0.3,0.16,0.16,0.16,0.25,0.34,0.38,0.73,1.08],"balance":[0,4.88,4.16,4.88,4.39,3.91,3.68,2.98,3.06,2.8,2.76,2.99,2.99,3.04,3.04,3.8,7.3,10.69],"anticheat":[0,2.44,2.08,2.44,2.24,2.04,1.88,1.78,1.78,1.78,1.78,1.92,2.26,2.55,2.88,3.78,16.18,29.13]},"spikes":[{"id":"fixed-anticheat-17","kind":"fixed","theme":"anticheat","w":17,"share":22.3,"base":48.12,"mentions":200,"what":"Anti-cheat and mods, week of Nov 16","patches":"7.2.3","quotes":["This is a PvE Horde Shooter game, you probably already know that. In this review I'll instead talk about my experience with the game and the community around it, because many reviews of the game are outright wrong.…","After nearly 1,200 hours, I’ve decided to leave my humble review, taking into account the recent controversy and the civil war going on between the \"community\" and the developers. The game isn’t perfect—it has bugs…"]},{"id":"loved-together-17","kind":"loved","theme":"together","w":17,"share":18.37,"base":12.07,"mentions":36,"what":"Playing together, week of Nov 16","patches":"7.2.3","quotes":["Lather. Rinse. Repeat. Lather. Rinse. Repeat. Lather. Rinse. Repeat. Lather. Rinse. Repeat. Lather. Rinse. Repeat. Lather. Rinse. Repeat. Lather. Rinse. Repeat. Lather. Rinse. Repeat. Lather. Rinse. Repeat. Lather.…","It jumps from Negative to Positive again at the drop of a dime. It's fun, often buggy, but fun. A lot of people take this game way too seriously and it shows in the online spaces, but if you have good friends who want…"]}],"y_max":50,"patches":[{"pos":3.2857142857142856,"label":"7.0.0","title":"Devoid of Liberty: 7.0.0\r","date":"2026-08-12"},{"pos":4,"label":"7.0.1","title":"Devoid of Liberty: 7.0.1\r","date":"2026-08-17"},{"pos":5.142857142857143,"label":"7.0.2","title":"Devoid of Liberty: 7.0.2\r","date":"2026-08-25"},{"pos":9.142857142857142,"label":"7.1.0","title":"Devoid of Liberty: 7.1.0\r","date":"2026-09-22"},{"pos":9.428571428571429,"label":"7.1.1","title":"Devoid of Liberty: 7.1.1\r","date":"2026-09-24"},{"pos":13.142857142857142,"label":"7.2.0","title":"Devoid of Liberty: 7.2.0\r","date":"2026-10-20"},{"pos":13.428571428571429,"label":"7.2.1","title":"Devoid of Liberty: 7.2.1\r","date":"2026-10-22"},{"pos":14.428571428571429,"label":"7.2.2","title":"Devoid of Liberty: 7.2.2\r","date":"2026-10-29"},{"pos":16.285714285714285,"label":"7.2.3","title":"Devoid of Liberty: 7.2.3","date":"2026-11-11"}],"metrics":null,"rule":{"window":6,"k":3,"min_count":10,"min_total":50}}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  // A PatchPraise report brings its own wording, accent and theme groups; without them this is PatchPulse.
+  var C = D.copy || {}, P = !!D.groups, GOLD = C.accent || '#FFC233';
+  var KIND = { loved: 'Loved', fixed: 'Fixed' };
+  if (C.accent) document.documentElement.style.setProperty('--gold', C.accent);
+  var KEY = (P ? 'patchpraise' : 'patchpulse') + '-verdicts-' + D.appid;
+  var byId = {}; D.themes.forEach(function (t) { byId[t.id] = t; });
+  var spikes = D.spikes.slice().sort(P ? function (a, b) { return Math.abs(b.share - b.base) - Math.abs(a.share - a.base); }
+                                       : function (a, b) { return b.share - a.share; });
+  var S = { sel: spikes.length ? spikes[0].id : null, focus: spikes.length ? spikes[0].theme : D.themes[0].id, log: [],
+            group: spikes.length && P ? spikes[0].kind : 'loved' };
+  // The themes on show: all of them in PatchPulse, the chosen group's in PatchPraise.
+  function visible() { return P ? D.themes.filter(function (t) { return t.group === S.group; }) : D.themes; }
+  try { S.log = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { S.log = []; }
+  // #flag-<id> in the URL opens that flag, so a single flag can be linked.
+  var linked = D.spikes.filter(function (s) { return '#flag-' + encodeURIComponent(s.id) === location.hash; })[0];
+  if (linked) { S.sel = linked.id; S.focus = linked.theme; if (P) S.group = linked.kind; }
+
+  // Every piece of text goes in through textContent, so review text can never become markup.
+  function el(tag, attrs, kids) {
+    var n = tag.indexOf('svg:') === 0 ? document.createElementNS(SVGNS, tag.slice(4)) : document.createElement(tag);
+    for (var k in (attrs || {})) {
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'on') n.addEventListener('click', attrs[k]);
+      else n.setAttribute(k, attrs[k]);
+    }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function fill(id, kids) { var n = document.getElementById(id); n.replaceChildren.apply(n, kids); }
+  function pct(v) { return v.toFixed(1) + '%'; }
+  function pts(v) { return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(1); }
+  function num(v) { return v.toLocaleString('en-US'); }
+  function color(id) { return 'var(--' + id + ', var(--mist))'; }
+  function chip(id) { return el('span', { class: 'chip', style: '--c:' + color(id), 'aria-hidden': 'true' }); }
+  function verdictOf(id) { var last = null; S.log.forEach(function (e) { if (e.id === id && !last) last = e; }); return last ? last.v : 'open'; }
+  var VLABEL = { open: 'Not reviewed', confirmed: 'Confirmed', rejected: 'False alarm' };
+  function status(v) { return el('span', { class: 'status ' + v, text: VLABEL[v] }); }
+  function spikeById(id) { return D.spikes.filter(function (s) { return s.id === id; })[0]; }
+  function flaggedAt(theme, w) { return D.spikes.filter(function (s) { return s.theme === theme && s.w === w; })[0]; }
+  function pick(s) { return function () { S.sel = s.id; S.focus = s.theme; if (P) S.group = s.kind; render(true); }; }
+  function decide(v) {
+    return function () {
+      var s = spikeById(S.sel), d = new Date();
+      var time = d.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false });
+      S.log.unshift({ id: s.id, v: v, what: byId[s.theme].label + ', week of ' + D.week_labels[s.w], time: time });
+      try { localStorage.setItem(KEY, JSON.stringify(S.log)); } catch (e) { /* private mode: verdicts last until reload */ }
+      render(false);
+    };
+  }
+
+  function renderReader(animate) {
+    var box = document.getElementById('reader'), s = spikeById(S.sel);
+    box.classList.toggle('empty', !s);
+    if (!s) {
+      fill('reader', [el('div', { class: 'lines' }, [
+        el('h1', { text: C.empty || 'No spikes in this window' }),
+        el('p', { text: C.emptyText || 'No theme rose far enough above its ' + D.rule.window + '-week median to flag, so complaints held steady. The chart still shows each theme week by week.' })
+      ])]);
+      return;
+    }
+    var v = verdictOf(s.id), rank = spikes.indexOf(s) + 1;
+    fill('reader', [
+      el('span', { class: 'share', text: pct(s.share) }),
+      el('div', { class: 'lines' }, [
+        el('h1', { id: 'reading-head' }, [chip(s.theme), byId[s.theme].label + ', week of ' + D.week_labels[s.w]]),
+        s.kind === 'loved'
+          ? el('p', {}, ['Share of that week\'s positive reviews (', el('b', { text: num(s.mentions) }), ' mentions), up from ', el('b', { text: pct(s.base) }), ', the ' + D.rule.window + '-week median.'])
+          : el('p', {}, ['Share of all ', el('b', { text: num(D.totals[s.w]) }), ' reviews that week (', el('b', { text: num(s.mentions) }), ' mentions), ' + (s.kind === 'fixed' ? 'down' : 'up') + ' from ', el('b', { text: pct(s.base) }), s.kind === 'fixed' ? ' at its recent spike.' : ', the ' + D.rule.window + '-week median.']),
+        el('p', {}, ['Patches within a week: ', el('b', { text: s.patches || 'none' })]),
+        el('div', { class: 'rank' }, [el('span', { text: (P ? KIND[s.kind] + ', flag ' : 'Flag ') + rank + ' of ' + spikes.length }), status(v)])
+      ]),
+      el('div', { class: 'acts' }, [
+        el('button', { type: 'button', class: 'btn', on: decide('confirmed'), text: P ? 'Confirm it' : 'Confirm spike' }),
+        el('button', { type: 'button', class: 'btn ghost', on: decide('rejected'), text: 'Mark false alarm' })
+      ])
+    ]);
+    if (animate) { box.classList.remove('in'); void box.offsetWidth; box.classList.add('in'); }
+  }
+
+  function renderBars() {
+    var s = spikeById(S.sel), w = s ? s.w : D.totals.length - 1, theme = s ? s.theme : S.focus;
+    var max = Math.max(10, D.y_max);
+    document.getElementById('week-head').textContent = 'Every theme, week of ' + D.week_labels[w];
+    var rows = visible().slice().sort(function (a, b) { return D.series[b.id][w] - D.series[a.id][w]; });
+    fill('bars', rows.map(function (t) {
+      var v = D.series[t.id][w], b = D.baselines[t.id][w], flagged = flaggedAt(t.id, w);
+      return el('li', { class: (t.id === theme ? 'on ' : '') + (flagged ? 'flagged' : ''), style: '--c:' + color(t.id) }, [
+        el('span', { class: 'chip', 'aria-hidden': 'true' }),
+        el('div', {}, [
+          el('span', { class: 'name' }, [t.label, flagged ? el('span', { class: 'tag', text: P ? KIND[flagged.kind] : 'Flag' }) : null]),
+          el('span', { class: 'sub', text: 'was ' + pct(b) })
+        ]),
+        el('div', {}, [el('div', { class: 'v', text: pct(v) }), el('div', { class: 'd', text: pts(v - b) + ' pts' })]),
+        el('div', { class: 'track', 'aria-hidden': 'true' }, [
+          el('i', { style: 'width:' + Math.min(100, v / max * 100).toFixed(1) + '%' }),
+          el('u', { style: 'left:' + Math.min(100, b / max * 100).toFixed(1) + '%' })
+        ])
+      ]);
+    }));
+  }
+
+  function renderGroups() {
+    var box = document.getElementById('groups');
+    box.hidden = !P;
+    if (!P) return;
+    fill('groups', D.groups.map(function (g) {
+      var n = spikes.filter(function (s) { return s.kind === g.id; }).length;
+      return el('button', { type: 'button', style: '--c:var(--gold)', 'aria-pressed': String(g.id === S.group), text: KIND[g.id] + ' (' + n + ')', title: g.label, on: function () {
+        if (S.group === g.id) return;
+        S.group = g.id;
+        var first = spikes.filter(function (s) { return s.kind === g.id; })[0];
+        if (first) { S.sel = first.id; S.focus = first.theme; } else S.focus = g.themes[0];
+        render(!!first);
+      } });
+    }));
+  }
+
+  function renderChips() {
+    fill('chips', visible().map(function (t) {
+      return el('button', { type: 'button', style: '--c:' + color(t.id), 'aria-pressed': String(t.id === S.focus), text: t.short || t.label, on: function () {
+        S.focus = t.id;
+        var first = spikes.filter(function (s) { return s.theme === t.id; })[0];
+        if (first) S.sel = first.id;
+        render(!!first);
+      } });
+    }));
+  }
+
+  function renderChart() {
+    var n = D.totals.length, X0 = 48, X1 = 880, Y0 = 30, Y1 = 380, max = D.y_max;
+    var x = function (i) { return X0 + i * (X1 - X0) / Math.max(1, n - 1); };
+    var y = function (v) { return Y1 - v / max * (Y1 - Y0); };
+    var sel = spikeById(S.sel), step = (X1 - X0) / Math.max(1, n - 1);
+    var svg = el('svg:svg', { viewBox: '0 0 960 420', role: 'img', 'aria-label': 'Weekly share of reviews by theme, ' + D.week_labels[0] + ' to ' + D.week_labels[n - 1] + ', with patch lines. ' + byId[S.focus].label + ' is highlighted.' });
+    if (sel) svg.appendChild(el('svg:rect', { x: x(sel.w) - step / 2, y: Y0, width: step, height: Y1 - Y0, fill: GOLD, 'fill-opacity': '.10' }));
+    [0, max / 2, max].forEach(function (g) {
+      svg.appendChild(el('svg:line', { x1: X0, x2: X1, y1: y(g), y2: y(g), stroke: '#26335C' }));
+      svg.appendChild(el('svg:text', { x: X0 - 10, y: y(g) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#A9B6DA', text: g + '%' }));
+    });
+    var selPatches = sel && sel.patches ? sel.patches.split(/, | and /) : [];
+    // Patch labels never overlap: a selected (gold) patch label replaces a plain one it would collide with.
+    var lastLabel = { x: -99, hot: false, node: null };
+    D.patches.forEach(function (p) {
+      var px = x(p.pos), hot = selPatches.indexOf(p.label) >= 0;
+      if (px < X0 - 1 || px > X1 + 1) return;
+      svg.appendChild(el('svg:line', { x1: px, x2: px, y1: Y0 - 6, y2: Y1, stroke: hot ? GOLD : '#3A4A80', 'stroke-dasharray': '3 4', 'stroke-width': hot ? 1.5 : 1 }, [el('svg:title', { text: p.date + ': ' + p.title })]));
+      var clash = px - lastLabel.x <= 40;
+      if (clash && !(hot && !lastLabel.hot)) return;
+      if (clash) lastLabel.node.remove();
+      var t = el('svg:text', { x: px, y: 16, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': hot ? 700 : 500, fill: hot ? GOLD : '#A9B6DA', text: p.label });
+      svg.appendChild(t);
+      lastLabel = { x: px, hot: hot, node: t };
+    });
+    var line = function (id) { return D.series[id].map(function (v, i) { return x(i).toFixed(1) + ',' + y(v).toFixed(1); }).join(' '); };
+    visible().forEach(function (t) {
+      if (t.id !== S.focus) svg.appendChild(el('svg:polyline', { points: line(t.id), fill: 'none', 'stroke-linejoin': 'round', style: 'stroke:' + color(t.id) + ';stroke-opacity:.3;stroke-width:1.5px' }));
+    });
+    svg.appendChild(el('svg:polyline', { points: line(S.focus), fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round', style: 'stroke:' + color(S.focus) + ';stroke-width:3px' }));
+    var last = D.series[S.focus][n - 1];
+    svg.appendChild(el('svg:text', { x: X1 + 10, y: y(last) + 4, 'font-size': 13, 'font-weight': 700, fill: '#F4F6FB', text: byId[S.focus].short }));
+    spikes.filter(function (s) { return s.theme === S.focus; }).forEach(function (s) {
+      var on = sel && s.id === sel.id, cx = x(s.w), cy = y(s.share), h = on ? 18 : 13, ink = on ? GOLD : '#F4F6FB';
+      svg.appendChild(el('svg:g', { 'aria-hidden': 'true', on: pick(s), style: 'cursor:pointer' }, [
+        el('svg:circle', { cx: cx, cy: cy, r: 14, fill: 'transparent' }),
+        el('svg:line', { x1: cx - 3, x2: cx - 3, y1: cy - h, y2: cy + h, stroke: ink, 'stroke-width': 2.5, 'stroke-linecap': 'round' }),
+        el('svg:line', { x1: cx + 3, x2: cx + 3, y1: cy - h, y2: cy + h, stroke: ink, 'stroke-width': 2.5, 'stroke-linecap': 'round' })
+      ]));
+    });
+    var every = n > 14 ? 2 : 1;
+    D.week_labels.forEach(function (lab, i) {
+      var on = sel && i === sel.w;
+      if ((n - 1 - i) % every && !on) return;
+      svg.appendChild(el('svg:text', { x: x(i), y: 404, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': on ? 700 : 400, fill: on ? GOLD : '#A9B6DA', text: lab }));
+    });
+    fill('chart', [svg]);
+  }
+
+  function renderQuotes() {
+    var s = spikeById(S.sel), q = s ? s.quotes || [] : [];
+    document.getElementById('quotes').style.setProperty('--c', s ? color(s.theme) : 'var(--mist)');
+    fill('quotes', q.length ? q.map(function (t) { return el('blockquote', { text: t }); })
+      : [el('p', { class: 'mist', text: s ? (P ? 'No positive review that week named it.' : 'No quoted reviews were kept for this week.') : 'Select a flagged week to read the reviews behind it.' })]);
+  }
+
+  function renderTable() {
+    var head = el('tr', {}, [el('th', { scope: 'col', text: 'Theme and week' }), el('th', { scope: 'col', class: 'n', text: 'Share' }), el('th', { scope: 'col', class: 'n', text: 'Was' }), el('th', { scope: 'col', class: 'n', text: 'Mentions' }), el('th', { scope: 'col', text: 'Verdict' })]);
+    var rows = spikes.map(function (s) {
+      var label = byId[s.theme].label + ', ' + D.week_labels[s.w];
+      return el('tr', { class: s.id === S.sel ? 'sel' : '' }, [
+        el('td', {}, [el('button', { type: 'button', class: 'row-btn', on: pick(s), 'aria-label': 'Read the ' + label + ' spike', 'aria-current': s.id === S.sel ? 'true' : 'false' }, [chip(s.theme), el('span', { text: label })])]),
+        el('td', { class: 'n', text: pct(s.share) }), el('td', { class: 'n mist', text: pct(s.base) }), el('td', { class: 'n mist', text: num(s.mentions) }),
+        el('td', {}, [status(verdictOf(s.id))])
+      ]);
+    });
+    if (!rows.length) rows = [el('tr', {}, [el('td', { colspan: 5, class: 'mist', text: P ? 'Nothing flagged in this window.' : 'No spikes flagged in this window.' })])];
+    fill('table', [el('thead', {}, [head]), el('tbody', {}, rows)]);
+    document.getElementById('reviewed').textContent = spikes.filter(function (s) { return verdictOf(s.id) !== 'open'; }).length;
+    document.getElementById('spike-count').textContent = spikes.length;
+  }
+
+  function renderTrail() {
+    document.getElementById('trail-empty').hidden = S.log.length > 0;
+    fill('trail', S.log.map(function (e) {
+      return el('li', {}, [
+        el('span', {}, [el('b', { text: 'You ' }), e.v === 'confirmed' ? (P ? 'confirmed a flag' : 'confirmed a spike') : 'marked a false alarm']),
+        el('span', { class: 'mist', text: e.what }),
+        el('span', { class: 'small mist', text: e.time })
+      ]);
+    }));
+  }
+
+  function renderStatic() {
+    document.getElementById('game').textContent = D.game;
+    document.getElementById('appid').textContent = D.appid;
+    document.getElementById('from').textContent = D.range[0];
+    document.getElementById('to').textContent = D.range[1];
+    var second = C.fact || ['Negative reviews', D.n_negative];
+    var facts = [['Reviews analyzed', num(D.n_reviews), 'English, from Steam'], [second[0], num(second[1]), pct(second[1] / D.n_reviews * 100) + ' of the total']];
+    if (D.metrics) facts.push(['Classifier macro F1', D.metrics.model_f1.toFixed(3), 'Keywords alone score ' + D.metrics.keyword_f1.toFixed(3)], ['Labeled reviews', num(D.metrics.n_labeled), 'Used to train and score it']);
+    fill('facts', facts.map(function (f) { return el('div', {}, [el('span', { class: 'small mist', text: f[0] }), el('span', { class: 'num', text: f[1] }), el('span', { class: 'small mist', text: f[2] })]); }));
+    if (C.product) {
+      document.title = C.product + ': ' + D.game;
+      document.getElementById('product').textContent = C.product;
+      document.getElementById('mark').setAttribute('points', '4,13 10,19 20,6');
+      document.getElementById('bars-note').textContent = 'Big number: share of that week\'s reviews; for praise, of its positive reviews. White tick: where it sat before.';
+      document.getElementById('chart-note').textContent = document.getElementById('chart-note').textContent.replace('gold', 'green');
+    }
+    if (C.sibling) {
+      var home = document.querySelector('.top .home'), link = el('a', { class: 'home', href: C.sibling[1], text: C.sibling[0] });
+      document.querySelector('.top .wrap').insertBefore(link, home);
+    }
+    if (P) {
+      document.getElementById('method').textContent = 'Themes tagged by ' + D.method + '. Loved: a praise theme\'s share of that week\'s positive reviews beats the median of the ' + D.rule.window + ' weeks before it by ' + D.rule.k + ' robust deviations, with at least ' + D.rule.min_count + ' mentions and ' + D.rule.min_total + ' positive reviews. Fixed: the first week a complaint theme falls to half or less of a spike flagged in the ' + D.rule.window + ' weeks before. A change near a patch is a lead, not proof the patch caused it.';
+      return;
+    }
+    document.getElementById('method').textContent = 'Themes tagged by ' + D.method + '. A week is flagged when a theme\'s share beats the median of the ' + D.rule.window + ' weeks before it by ' + D.rule.k + ' robust deviations, with at least ' + D.rule.min_count + ' mentions and ' + D.rule.min_total + ' reviews. A spike near a patch is a lead, not proof the patch caused it.';
+  }
+
+  function render(animate) {
+    if (S.sel != null) history.replaceState(null, '', '#flag-' + encodeURIComponent(S.sel));
+    renderReader(animate); renderBars(); renderGroups(); renderChips(); renderChart(); renderQuotes(); renderTable(); renderTrail(); }
+  renderStatic();
+  render(true);
+})();
+</script>
+</body>
+</html>
