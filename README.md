@@ -84,9 +84,9 @@ takes one to four minutes. A progress page shows how far back it has read. Resul
 
 ### Host it free on Hugging Face
 
-1. Create a Space at huggingface.co/new-space named `patchpulse`, SDK **Docker**, template **Blank**.
-2. Create an access token with write permission at huggingface.co/settings/tokens.
-3. Run `./deploy-space.sh <your-hf-username>`. Git asks for your username, and the token as the password.
+1. Install the Hugging Face CLI (`uv tool install huggingface_hub`) and run `hf auth login` once.
+2. Run `./deploy-space.sh <your-hf-username>`. It creates the Space on the first run and syncs the
+   committed files after that.
 
 The Space builds from the `Dockerfile` and serves at `https://<your-hf-username>-patchpulse.hf.space`.
 Free Spaces sleep after 48 hours without visitors and wake on the next visit. Rerun the script to
