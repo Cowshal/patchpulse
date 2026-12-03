@@ -139,3 +139,33 @@ assert patch_label("Marvel Rivals Version 20261015 Patch Notes", d) == "20261015
 assert patch_label("Patch 7.2.0 is live", d) == "7.2.0"
 assert patch_label("Dev Vision Vol. 22 | Marvel Rivals", d) == "Oct 8"
 print("patch label tests passed")
+
+# web/pulse.js (the public site's in-browser analysis) must give the same report as build_report.
+import csv
+import json
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+if shutil.which("node"):
+    from common import DATA, reviews_path
+    cases = [(fake, [("2026-02-23", "Patch 1.2.0")])]
+    if reviews_path(553850).exists():  # the full Helldivers 2 sample, when fetched locally
+        cases.append(([json.loads(line) for line in open(reviews_path(553850))],
+                      [tuple(r) for r in csv.reader(open(DATA / "553850_patches.csv"))][1:]))
+    runner = "const p=require(process.argv[1]),i=JSON.parse(require('fs').readFileSync(0));" \
+             "process.stdout.write(JSON.stringify(p.buildReport(0,'T',i.reviews,i.patches,'')))"
+    for reviews, patches in cases:
+        want = build_report(0, "T", reviews, patches)
+        with tempfile.TemporaryFile("w+") as f:
+            json.dump({"reviews": reviews, "patches": patches}, f)
+            f.seek(0)
+            got = json.loads(subprocess.run(["node", "-e", runner, str(Path("web/pulse.js").resolve())],
+                                            stdin=f, capture_output=True, text=True, check=True).stdout)
+        want = json.loads(json.dumps(want))
+        for key in want:
+            if got[key] != want[key] and isinstance(want[key], dict):
+                diff = {t: [(i, a, b) for i, (a, b) in enumerate(zip(got[key][t], want[key][t])) if a != b] for t in want[key]}
+                raise AssertionError((key, {t: d for t, d in diff.items() if d}))
+            assert got[key] == want[key], (key, str(got[key])[:300], str(want[key])[:300])
+    print(f"web/pulse.js parity tests passed ({len(cases)} cases)")

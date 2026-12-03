@@ -9,7 +9,6 @@ import html
 import json
 import math
 import re
-import textwrap
 from pathlib import Path
 
 import joblib
@@ -54,6 +53,16 @@ def day(d):
 def and_list(items):
     """["a", "b", "c"] -> "a, b and c"."""
     return " and ".join(filter(None, [", ".join(items[:-1]), items[-1]])) if items else ""
+
+
+def shorten(text, width=220):
+    """Collapse whitespace; past `width` characters, cut at the last space and add "…". web/pulse.js matches this."""
+    text = " ".join(text.split())
+    if len(text) <= width:
+        return text
+    cut = text[:width - 1]
+    space = cut.rfind(" ")
+    return (cut[:space] if space > 0 else cut).rstrip() + "…"
 
 
 def patch_label(title, date):
@@ -114,12 +123,12 @@ def build_report(appid, name, reviews, patches, method_note=""):
                 continue
             wk = weeks[i]
             near = patches[(patches["date"] >= wk - pd.Timedelta(days=7)) & (patches["date"] < wk + pd.Timedelta(days=7))]
-            hits = neg[(neg["week"] == wk) & (neg[t] == 1)].sort_values("votes_up", ascending=False).head(2)
+            hits = neg[(neg["week"] == wk) & (neg[t] == 1)].sort_values("votes_up", ascending=False, kind="stable").head(2)
             spikes.append({
                 "id": f"{t}-{i}", "theme": t, "w": i, "share": series[t][i], "base": baselines[t][i],
                 "mentions": int(weekly.loc[wk, t]), "what": f"{LABELS[t][0]}, week of {day(wk)}",
                 "patches": and_list([patch_label(x, d) for x, d in zip(near["title"], near["date"])]),
-                "quotes": [textwrap.shorten(x, 220, placeholder="…") for x in hits["text"]],
+                "quotes": [shorten(x) for x in hits["text"]],
             })
 
     return {

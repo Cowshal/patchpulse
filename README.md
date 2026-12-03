@@ -71,36 +71,41 @@ are not independent findings. A spike near a patch is a lead, not proof the patc
 
 ## Website
 
-Search any Steam game by name, Steam app ID (`553850`) or store link, and get its dashboard.
-Enter opens the top match. Each flag has its own link (`#flag-anticheat-12`), so one spike can be shared.
+**Check any game: [namuduri.com/patchpulse/check/](https://namuduri.com/patchpulse/check/).** Search by
+name, Steam app ID (`553850`) or store link; Enter opens the top match. The page reads up to 20,000
+English reviews from the last 120 days straight from Steam, runs the analysis in your browser and
+shows the dashboard. A big game takes a few minutes; a progress line shows how far back it has read.
+Results stay in your browser for a day, and each flag has its own link (`#flag-anticheat-12`), so one
+spike can be shared. The finished Helldivers 2 example is at
+[namuduri.com/patchpulse/](https://namuduri.com/patchpulse/).
 
-```bash
-.venv/bin/python app.py   # then open http://localhost:5050
-```
+How it runs, for free:
+- Steam's APIs can't be called from another site's page, so a small Cloudflare Worker on
+  namuduri.com relays four read-only Steam requests (reviews, news, app details, store search) and
+  passes back only the fields PatchPulse uses, with no account IDs. It caches Steam's answers at the
+  edge, so repeat checks are fast and don't hit Steam's rate limit. The Worker lives in the site's
+  own repo.
+- `web/pulse.js` is the analysis ported from `pulse.build_report`, line for line. `test_pulse.py`
+  checks that both give the same report, on made-up reviews and on the full Helldivers 2 sample.
+- `web/check.html` is the search and progress page; it fills `dashboard.html` with the report.
+- `web/publish.sh <site folder>` copies the example dashboard, the template, `pulse.js` and the
+  check page into the site.
 
-The first check of a game reads up to 20,000 English reviews from the last 120 days, which
-takes one to four minutes. A progress page shows how far back it has read. Results are kept for a day in
-`data/web/`. Two games are read at a time, so Steam's rate limit isn't hit.
-
-### Host it free on Hugging Face
-
-1. Install the Hugging Face CLI (`uv tool install huggingface_hub`) and run `hf auth login` once.
-2. Run `./deploy-space.sh <your-hf-username>`. It creates the Space on the first run and syncs the
-   committed files after that.
-
-The Space builds from the `Dockerfile` and serves at `https://<your-hf-username>-patchpulse.hf.space`.
-Free Spaces sleep after 48 hours without visitors and wake on the next visit. Rerun the script to
-ship new commits.
-
-The website differs from the scripts below in two ways:
+The public checker differs from the scripts below in two ways:
 - Games without hand labels are tagged with the keyword rules, not the trained model. Those
   scored 0.722 macro F1 on Helldivers 2 labels, against 0.737 for the model.
 - Patch dates are guessed from announcement titles and not checked by hand. Each dashboard
   says so.
 
-It runs on Flask's built-in server, which is fine on your own machine. Hosting it publicly would
-need a production server (for example gunicorn with one worker and several threads, because
-the job list lives in memory).
+### Run the site on your own machine
+
+```bash
+.venv/bin/python app.py   # then open http://localhost:5050
+```
+
+This Flask version does the same thing on your computer, reading Steam from Python. Results are kept
+for a day in `data/web/`, and two games are read at a time so Steam's rate limit isn't hit. It runs
+on Flask's built-in server, which is fine locally but not for public hosting.
 
 ## Run it
 

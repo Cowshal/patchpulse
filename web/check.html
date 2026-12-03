@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatchPulse: check any Steam game</title>
+<meta name="description" content="Pick a Steam game and see which player complaints jumped after each update.">
+<meta name="theme-color" content="#0E1A3A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1A3A'/%3E%3Cpolyline points='4,19 10,19 13,8 18,25 21,14 28,14' fill='none' stroke='%23FFC233' stroke-width='3' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Same tokens as dashboard.html, so search, progress and results read as one product. */
+:root {
+  --navy: #0E1A3A; --panel: #142350; --panel-2: #1B2C63; --line: #26335C; --line-2: #3A4A80;
+  --bone: #F4F6FB; --mist: #A9B6DA; --ink: #0E1A3A; --gold: #FFC233; --bad: #FF8A80;
+  --display: "Saira Condensed", "Arial Narrow", sans-serif; --text: "Figtree", system-ui, sans-serif;
+  --out: cubic-bezier(.23, 1, .32, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; scrollbar-color: var(--line-2) var(--navy); }
+html, body { overflow-x: clip; }
+body { font: 400 16px/1.55 var(--text); background: var(--navy); color: var(--bone); -webkit-font-smoothing: antialiased; caret-color: var(--gold); }
+::selection { background: var(--gold); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; border-radius: 2px; }
+a { color: inherit; text-underline-offset: .2em; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+h1, h2 { font-family: var(--text); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; overflow-wrap: break-word; }
+h1 { font-size: clamp(32px, 4.4vw, 46px); max-width: 22ch; }
+h2 { font-size: 17px; letter-spacing: -.01em; }
+p { text-wrap: pretty; }
+.m { font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.muted { color: var(--mist); } .small { font-size: 14px; } .xs { font-size: 13px; }
+
+.top { border-bottom: 1px solid var(--line); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 32px); }
+.top .wrap { max-width: 1320px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.back { color: var(--mist); font-size: 14px; text-decoration: none; }
+.back:hover { color: var(--bone); text-decoration: underline; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font: 700 22px/1 var(--display); letter-spacing: .02em; text-decoration: none; }
+.brand svg { color: var(--gold); }
+main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px; }
+.stack { display: grid; gap: 14px; }
+.lede { font-size: 17px; color: var(--mist); max-width: 60ch; }
+
+/* Search field */
+.field { display: grid; gap: 8px; }
+.field label { font-size: 14px; font-weight: 600; color: var(--mist); }
+.field input { width: 100%; height: 56px; padding: 0 18px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--panel); color: var(--bone); font: 500 18px var(--text);
+  transition: border-color 160ms var(--out), box-shadow 160ms var(--out); }
+.field input::placeholder { color: #7D89B4; }
+.field input:hover { border-color: var(--mist); }
+.field input:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgb(255 194 51 / .2); }
+
+.list { list-style: none; padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.list:empty { display: none; }
+.list li + li { border-top: 1px solid var(--line); }
+.list a { display: flex; align-items: center; gap: 16px; padding: 12px 16px; text-decoration: none; transition: background-color 160ms var(--out); }
+.list a:hover { background: var(--panel); }
+.list img { width: 120px; height: 45px; object-fit: cover; border-radius: 2px; flex: none; background: var(--panel); outline: 1px solid oklch(1 0 0 / .1); outline-offset: -1px; }
+.list .name { flex: 1; min-width: 0; font-weight: 500; font-size: 16px; overflow-wrap: anywhere; }
+.list .m { font: 400 13px/1.3 var(--text); letter-spacing: 0; color: var(--mist); text-align: right; }
+
+.reading { font: 700 clamp(64px, 11vw, 104px)/.9 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.track { height: 6px; background: var(--panel-2); border-radius: 3px; overflow: hidden; }
+.track > div { height: 100%; width: 0; background: var(--bone); transition: width 400ms var(--out); }
+.error { color: var(--bad); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 6px; background: var(--bone); color: var(--ink); font-weight: 600; text-decoration: none; transition: transform 140ms var(--out); }
+.btn:active { transform: scale(.96); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+@media (max-width: 560px) {
+  .field input { height: 52px; font-size: 17px; }
+  .list img { width: 92px; height: 35px; }
+}
+@media (prefers-reduced-motion: reduce) { .track > div, .list a, .btn, .field input { transition: none; } .btn:active { transform: none; } }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="/patchpulse/"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polyline points="2,14 7,14 9.5,6 13,19 15.5,10 22,10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></polyline></svg>PatchPulse</a>
+<a class="back" href="/">Kaushal Namuduri</a>
+</div></header>
+
+<main class="wrap" id="search-view" hidden>
+<div class="stack">
+<h1>What did players complain about after each update?</h1>
+<p class="lede">Pick any Steam game. PatchPulse reads its reviews from the last 120 days, sorts the complaints into five themes, and flags the weeks where one jumped, next to the patches released then.</p>
+</div>
+<div class="stack">
+<div class="field"><label for="q">Game</label><input type="search" id="q" name="q" placeholder="Game name, Steam ID or store link…" autocomplete="off" spellcheck="false"></div>
+<p class="small muted" id="search-note" aria-live="polite">Press Enter to open the top match.</p>
+<ul class="list" id="results"></ul>
+</div>
+<section class="stack" aria-labelledby="example-head">
+<h2 id="example-head">See a finished example</h2>
+<ul class="list">
+<li><a href="/patchpulse/"><span class="name">Helldivers 2</span><span class="m xs muted">11 spikes after patch 7.2.0, hand-checked</span></a></li>
+</ul>
+</section>
+<section class="stack" id="recent-box" hidden aria-labelledby="recent-head">
+<h2 id="recent-head">Checked in this browser</h2>
+<ul class="list" id="recent"></ul>
+</section>
+</main>
+
+<main class="wrap" id="progress-view" hidden>
+<div class="stack" aria-live="polite">
+<h1 id="p-head">Reading reviews…</h1>
+<p class="lede" id="p-sub">Finding the game on Steam…</p>
+</div>
+<div class="stack" id="p-meter">
+<span class="reading" id="p-count">0</span>
+<span class="muted">reviews read so far</span>
+<div class="track" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" id="p-track"><div id="p-bar"></div></div>
+<span class="small muted">A big game takes one to four minutes. Keep this tab open. The result is saved in this browser for a day.</span>
+</div>
+<div class="stack" id="p-error" hidden>
+<p class="error" id="p-error-text"></p>
+<p class="actions"><a class="btn" id="p-retry" href="">Try again</a> <a href="/patchpulse/check/">Search for another game</a></p>
+</div>
+</main>
+
+<script src="/patchpulse/pulse.js"></script>
+<script>
+(function () {
+  var DAYS = 120, MAX_REVIEWS = 20000, MIN_REVIEWS = 50, FRESH_FOR = 24 * 3600e3, API = '/patchpulse/api/';
+  var KEY = 'patchpulse-report-', INDEX = 'patchpulse-checked';
+
+  // Text goes in through textContent only: game names and reviews come from Steam.
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    for (var k in (attrs || {})) { if (k === 'text') n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]); }
+    (kids || []).forEach(function (c) { if (c) n.appendChild(c); });
+    return n;
+  }
+  function $(id) { return document.getElementById(id); }
+  function num(v) { return v.toLocaleString('en-US'); }
+  function ago(ms) {
+    var h = Math.round((Date.now() - ms) / 3600e3);
+    return h < 1 ? 'less than an hour ago' : h === 1 ? 'an hour ago' : h + ' hours ago';
+  }
+  function store(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* full or private mode */ } }
+  function load(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+  function gameHref(id) { return '/patchpulse/check/?id=' + id; }
+  function gameRow(g, meta) {
+    var img = g.img && g.img.indexOf('https://') === 0 ? el('img', { src: g.img, alt: '', loading: 'lazy', width: 120, height: 45 }) : null;
+    return el('li', {}, [el('a', { href: gameHref(g.id) }, [img, el('span', { class: 'name', text: g.name }), el('span', { class: 'm xs muted', text: meta })])]);
+  }
+  // Same rule as app.steam_id: a bare ID, a store or community link, or a steam:// link.
+  function steamId(text) {
+    var m = /^(\d{1,10})$|(?:store\.steampowered\.com|steamcommunity\.com)\/app\/(\d{1,10})\b|^steam:\/\/\w+\/(\d{1,10})\b/.exec(text.trim());
+    var id = m ? +(m[1] || m[2] || m[3]) : 0;
+    return id || null;
+  }
+  // GET JSON from the relay; retries when Steam is slow or busy, as fetch.get_json does.
+  function get(path, tries) {
+    tries = tries || 4;
+    return fetch(API + path).then(function (r) {
+      return r.json().catch(function () { return { error: 'Unexpected answer from the server.', retry: true }; }).then(function (body) {
+        if (r.ok) return body;
+        var e = new Error(body.error || 'Request failed.'); e.retry = !!body.retry; e.status = r.status; throw e;
+      });
+    }).catch(function (e) {
+      var again = e.retry || e.status === undefined;  // network errors have no status
+      if (!again || tries <= 1) throw e;
+      return new Promise(function (ok) { setTimeout(ok, 2500 * (5 - tries)); }).then(function () { return get(path, tries - 1); });
+    });
+  }
+
+  var id = new URLSearchParams(location.search).get('id');
+  if (id !== null) return game(id);
+
+  // Search view
+  $('search-view').hidden = false;
+  var q = $('q'), note = $('search-note'), results = $('results'), hint = note.textContent, timer, seq = 0, shown = '';
+  if (matchMedia('(pointer: fine)').matches) q.focus();  // no keyboard pop-up on phones
+  q.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(search, 250); });
+  // Enter opens the top match, searching first if the last keystroke hasn't been searched yet.
+  q.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    clearTimeout(timer);
+    var top = results.querySelector('a');
+    if (top && q.value.trim() === shown) location.href = top.href; else search(true);
+  });
+  function search(open) {
+    var term = q.value.trim(), mine = ++seq, appid = steamId(term);
+    if (!appid && term.length < 2) { results.replaceChildren(); note.textContent = term ? '' : hint; shown = ''; return; }
+    note.textContent = 'Searching Steam…';
+    var ask = appid ? get('app?appid=' + appid, 2).then(function (g) { return [{ id: g.id, name: g.name }]; })
+                    : get('search?q=' + encodeURIComponent(term), 2);
+    ask.then(function (items) {
+      if (mine !== seq) return;  // a newer search already answered
+      note.textContent = items.length ? '' : 'No Steam games match “' + term + '”. Try the name as it appears on Steam, or paste its store link.';
+      results.replaceChildren.apply(results, items.map(function (g) { return gameRow(g, 'Steam ' + g.id); }));
+      shown = term;
+      if (open && items.length) location.href = gameHref(items[0].id);
+    }).catch(function (e) {
+      if (mine !== seq) return;
+      results.replaceChildren(); shown = '';
+      note.textContent = e.status ? e.message : 'Search failed. Check your connection and try again.';
+    });
+  }
+  // Arriving from the namuduri.com home page form: show matches, or open the game for an ID or link.
+  var asked = new URLSearchParams(location.search).get('q');
+  if (asked) { q.value = asked.slice(0, 300); search(!!steamId(asked)); }
+  var checked = (load(INDEX) || []).filter(function (g) { return Date.now() - g.at < FRESH_FOR; });
+  if (checked.length) {
+    $('recent-box').hidden = false;
+    $('recent').replaceChildren.apply($('recent'), checked.map(function (g) {
+      return gameRow(g, (g.spikes === 1 ? '1 spike' : g.spikes + ' spikes') + ', ' + ago(g.at));
+    }));
+  }
+
+  // Progress view, then the dashboard
+  function game(raw) {
+    $('progress-view').hidden = false;
+    $('p-retry').href = location.href;
+    if (!/^[1-9]\d{0,9}$/.test(raw)) return fail('That isn’t a Steam app ID. Search for the game by name instead.', 'Couldn’t open that game');
+    var appid = +raw, saved = load(KEY + appid);
+    if (saved && Date.now() - saved.at < FRESH_FOR) return show(saved.data);
+
+    var name;
+    get('app?appid=' + appid).then(function (g) {
+      name = g.name;
+      document.title = 'Checking ' + name + ' | PatchPulse';
+      $('p-head').textContent = 'Reading reviews for ' + name + '…';
+      $('p-sub').textContent = 'Asking Steam for reviews…';
+      return readReviews(appid);
+    }).then(function (reviews) {
+      if (reviews.length < MIN_REVIEWS) {
+        throw Object.assign(new Error(name + ' has ' + reviews.length + ' Steam reviews in the last ' + DAYS + ' days. PatchPulse needs at least ' + MIN_REVIEWS + ' to find a spike.'), { mine: true });
+      }
+      $('p-sub').textContent = 'Matching complaints to patches…';
+      return get('news?appid=' + appid).then(function (news) {
+        var note = '. Patch dates are guessed from announcement titles and were not checked by hand';
+        if (reviews.length >= MAX_REVIEWS) note += '. Only the newest ' + num(MAX_REVIEWS) + ' reviews were read';
+        return PatchPulse.buildReport(appid, name, reviews, PatchPulse.patchesFrom(news, DAYS, Date.now()), note);
+      });
+    }).then(function (data) {
+      store(KEY + appid, { at: Date.now(), data: data });
+      var index = (load(INDEX) || []).filter(function (g) { return g.id !== appid; });
+      index.unshift({ id: appid, name: data.game, spikes: data.spikes.length, at: Date.now() });
+      store(INDEX, index.slice(0, 8));
+      show(data);
+    }).catch(function (e) {
+      // Errors from the relay or from this page explain themselves; anything else is the network.
+      fail(e.status || e.mine ? e.message : 'Steam didn’t answer. Check your connection and try again in a minute.',
+           'Couldn’t check ' + (name || 'that game'));
+    });
+  }
+
+  // Newest first, until reviews are older than DAYS or MAX_REVIEWS are read (as fetch.fetch_reviews).
+  function readReviews(appid) {
+    var cutoff = Date.now() / 1000 - DAYS * 86400, out = [], seen = new Set();
+    function page(cursor) {
+      return get('reviews?appid=' + appid + '&cursor=' + encodeURIComponent(cursor)).then(function (resp) {
+        var before = out.length;
+        for (var i = 0; i < resp.reviews.length; i++) {
+          var r = resp.reviews[i];
+          if (r.ts < cutoff || out.length >= MAX_REVIEWS) return out;
+          if (seen.has(r.id)) continue;
+          seen.add(r.id); out.push(r);
+        }
+        progress(out);
+        // Steam can repeat old pages under new cursors; without this the loop never ends.
+        if (!resp.reviews.length || out.length === before || !resp.cursor || resp.cursor === cursor || out.length >= MAX_REVIEWS) return out;
+        return new Promise(function (ok) { setTimeout(ok, 250); }).then(function () { return page(resp.cursor); });
+      });
+    }
+    return page('*');
+  }
+  function progress(out) {
+    if (!out.length) return;
+    var oldest = out[out.length - 1].ts, done = Math.max((Date.now() / 1000 - oldest) / (DAYS * 86400), out.length / MAX_REVIEWS);
+    var p = Math.min(100, Math.round(done * 100));
+    $('p-count').textContent = num(out.length);
+    $('p-sub').textContent = 'Back to ' + new Date(oldest * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', going back ' + DAYS + ' days.';
+    $('p-bar').style.width = p + '%';
+    $('p-track').setAttribute('aria-valuenow', p);
+  }
+  function fail(message, head) {
+    $('p-head').textContent = head;
+    $('p-sub').textContent = 'The check stopped.';
+    $('p-meter').hidden = true;
+    $('p-error').hidden = false;
+    $('p-error-text').textContent = message;
+  }
+  // Fill the dashboard template the same way pulse.render_page does, then replace this page with it.
+  function show(data) {
+    fetch('/patchpulse/template').then(function (r) { if (!r.ok) throw new Error(); return r.text(); }).then(function (page) {
+      function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+      var rows = data.spikes.map(function (s) { return '<li>' + esc(s.what) + ': ' + s.share.toFixed(1) + '%, was ' + s.base.toFixed(1) + '%</li>'; }).join('')
+        || '<li>No spikes flagged in this window.</li>';
+      var html = page.split('{{HOME}}').join('<a class="home" href="/patchpulse/check/">Check another game</a>')
+        .split('{{TITLE}}').join(esc('PatchPulse: ' + data.game))
+        .split('{{NOSCRIPT_ROWS}}').join(rows)
+        .split('{{DATA_JSON}}').join(JSON.stringify(data).replace(/</g, '\\u003c'));
+      document.open(); document.write(html); document.close();
+    }).catch(function () { fail('The dashboard didn’t load. Check your connection and try again.', 'Couldn’t show ' + data.game); });
+  }
+})();
+</script>
+</body>
+</html>
