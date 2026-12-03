@@ -62,6 +62,31 @@ assert c.get("/game/abc").status_code == 404
 assert b"What did players complain" in c.get("/").data
 print("website tests passed")
 
+# A Steam ID or store link in the search box goes straight to that game.
+import app as web
+assert web.steam_id("553850") == 553850
+assert web.steam_id(" https://store.steampowered.com/app/553850/HELLDIVERS_2/ ") == 553850
+assert web.steam_id("steamcommunity.com/app/440/reviews") == 440
+assert web.steam_id("steam://run/730") == 730
+assert web.steam_id("Helldivers 2") is None and web.steam_id("0") is None and web.steam_id("12345678901") is None
+real_name = web.game_name
+web.game_name = lambda appid: "Team Fortress 2"
+assert c.get("/api/search?q=440").get_json() == [{"id": 440, "name": "Team Fortress 2", "img": None}]
+def no_game(appid):
+    raise LookupError("Steam has no store page for that game.")
+web.game_name = no_game
+r = c.get("/api/search?q=999999")
+assert r.status_code == 404 and "999999" in r.get_json()["error"]
+web.game_name = real_name
+print("steam id lookup tests passed")
+
+# Failed checks of random IDs must not pile up in memory on a public server.
+web.jobs.clear()
+web.jobs.update({i: {"state": "error", "at": 0} for i in range(500)})
+web.prune_jobs()
+assert web.jobs == {}
+print("job pruning tests passed")
+
 # Review paging must end when Steam keeps sending the same reviews under fresh cursors.
 import itertools
 import fetch

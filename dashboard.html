@@ -27,6 +27,7 @@ body { font: 400 15px/1.5 var(--text); background: var(--navy); color: var(--bon
 :focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; border-radius: 2px; }
 a { color: inherit; text-underline-offset: .2em; }
 button { font: inherit; color: inherit; cursor: pointer; }
+button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 h1, h2 { font-family: var(--text); font-weight: 600; letter-spacing: -.01em; line-height: 1.25; text-wrap: balance; }
 h2 { font-size: 17px; }
 p { text-wrap: pretty; }
@@ -67,7 +68,7 @@ main.wrap { display: grid; gap: 28px; padding-block: 28px 64px; }
 .btn.ghost { background: transparent; color: var(--bone); border-color: var(--line-2); }
 .btn:hover { background: #fff; }
 .btn.ghost:hover { background: var(--panel-2); border-color: var(--mist); }
-.btn:active { transform: scale(.97); }
+.btn:active { transform: scale(.96); }
 .status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--mist); white-space: nowrap; }
 .status::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; }
 .status.confirmed { color: var(--bone); }
@@ -98,7 +99,7 @@ main.wrap { display: grid; gap: 28px; padding-block: 28px 64px; }
 
 /* Chart */
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
-.tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line-2); background: transparent; font-size: 13px; font-weight: 600; color: var(--mist);
+.tabs button { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px; border-radius: 6px; border: 1px solid var(--line-2); background: transparent; font-size: 13px; font-weight: 600; color: var(--mist);
   transition: background-color 160ms var(--out), color 160ms var(--out); }
 .tabs button::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--c); opacity: .55; }
 .tabs button:hover { color: var(--bone); }
@@ -220,6 +221,9 @@ noscript ul { margin-top: 10px; }
   var spikes = D.spikes.slice().sort(function (a, b) { return b.share - a.share; });
   var S = { sel: spikes.length ? spikes[0].id : null, focus: spikes.length ? spikes[0].theme : D.themes[0].id, log: [] };
   try { S.log = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { S.log = []; }
+  // #flag-<id> in the URL opens that flag, so a single flag can be linked.
+  var linked = D.spikes.filter(function (s) { return '#flag-' + encodeURIComponent(s.id) === location.hash; })[0];
+  if (linked) { S.sel = linked.id; S.focus = linked.theme; }
 
   // Every piece of text goes in through textContent, so review text can never become markup.
   function el(tag, attrs, kids) {
@@ -408,7 +412,9 @@ noscript ul { margin-top: 10px; }
     document.getElementById('method').textContent = 'Themes tagged by ' + D.method + '. A week is flagged when a theme\'s share beats the median of the ' + D.rule.window + ' weeks before it by ' + D.rule.k + ' robust deviations, with at least ' + D.rule.min_count + ' mentions and ' + D.rule.min_total + ' reviews. A spike near a patch is a lead, not proof the patch caused it.';
   }
 
-  function render(animate) { renderReader(animate); renderBars(); renderChips(); renderChart(); renderQuotes(); renderTable(); renderTrail(); }
+  function render(animate) {
+    if (S.sel != null) history.replaceState(null, '', '#flag-' + encodeURIComponent(S.sel));
+    renderReader(animate); renderBars(); renderChips(); renderChart(); renderQuotes(); renderTable(); renderTrail(); }
   renderStatic();
   render(true);
 })();

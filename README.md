@@ -71,7 +71,8 @@ are not independent findings. A spike near a patch is a lead, not proof the patc
 
 ## Website
 
-Search any Steam game and get its dashboard:
+Search any Steam game by name, Steam app ID (`553850`) or store link, and get its dashboard.
+Enter opens the top match. Each flag has its own link (`#flag-anticheat-12`), so one spike can be shared.
 
 ```bash
 .venv/bin/python app.py   # then open http://localhost:5050
@@ -80,6 +81,16 @@ Search any Steam game and get its dashboard:
 The first check of a game reads up to 20,000 English reviews from the last 120 days, which
 takes one to four minutes. A progress page shows how far back it has read. Results are kept for a day in
 `data/web/`. Two games are read at a time, so Steam's rate limit isn't hit.
+
+### Host it free on Hugging Face
+
+1. Create a Space at huggingface.co/new-space named `patchpulse`, SDK **Docker**, template **Blank**.
+2. Create an access token with write permission at huggingface.co/settings/tokens.
+3. Run `./deploy-space.sh <your-hf-username>`. Git asks for your username, and the token as the password.
+
+The Space builds from the `Dockerfile` and serves at `https://<your-hf-username>-patchpulse.hf.space`.
+Free Spaces sleep after 48 hours without visitors and wake on the next visit. Rerun the script to
+ship new commits.
 
 The website differs from the scripts below in two ways:
 - Games without hand labels are tagged with the keyword rules, not the trained model. Those

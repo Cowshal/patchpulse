@@ -25,6 +25,7 @@ body { font: 400 16px/1.55 var(--text); background: var(--navy); color: var(--bo
 ::selection { background: var(--gold); color: var(--ink); }
 :focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; border-radius: 2px; }
 a { color: inherit; text-underline-offset: .2em; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 h1, h2 { font-family: var(--text); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; text-wrap: balance; overflow-wrap: break-word; }
 h1 { font-size: clamp(32px, 4.4vw, 46px); max-width: 22ch; }
 h2 { font-size: 17px; letter-spacing: -.01em; }
@@ -55,16 +56,16 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
 .list li + li { border-top: 1px solid var(--line); }
 .list a { display: flex; align-items: center; gap: 16px; padding: 12px 16px; text-decoration: none; transition: background-color 160ms var(--out); }
 .list a:hover { background: var(--panel); }
-.list img { width: 120px; height: 45px; object-fit: cover; border-radius: 2px; flex: none; background: var(--panel); }
+.list img { width: 120px; height: 45px; object-fit: cover; border-radius: 2px; flex: none; background: var(--panel); outline: 1px solid oklch(1 0 0 / .1); outline-offset: -1px; }
 .list .name { flex: 1; min-width: 0; font-weight: 500; font-size: 16px; overflow-wrap: anywhere; }
 .list .m { font: 400 13px/1.3 var(--text); letter-spacing: 0; color: var(--mist); text-align: right; }
 
-.reading { font: 700 clamp(64px, 11vw, 104px)/.9 var(--display); letter-spacing: -.01em; }
+.reading { font: 700 clamp(64px, 11vw, 104px)/.9 var(--display); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .track { height: 6px; background: var(--panel-2); border-radius: 3px; overflow: hidden; }
 .track > div { height: 100%; width: 0; background: var(--bone); transition: width 400ms var(--out); }
 .error { color: var(--bad); font-weight: 600; }
 .btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border-radius: 6px; background: var(--bone); color: var(--ink); font-weight: 600; text-decoration: none; transition: transform 140ms var(--out); }
-.btn:active { transform: scale(.97); }
+.btn:active { transform: scale(.96); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 @media (max-width: 560px) {
   .field input { height: 52px; font-size: 17px; }
@@ -84,8 +85,8 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
 <p class="lede">Pick a Steam game. PatchPulse reads its reviews from the last 120 days and flags the weeks where a complaint jumped, next to the patches released then.</p>
 </div>
 <div class="stack">
-<div class="field"><label for="q">Game</label><input type="search" id="q" placeholder="Helldivers 2" autocomplete="off" spellcheck="false"></div>
-<p class="small muted" id="search-note" aria-live="polite"></p>
+<div class="field"><label for="q">Game</label><input type="search" id="q" name="q" placeholder="Game name, Steam ID or store link…" autocomplete="off" spellcheck="false"></div>
+<p class="small muted" id="search-note" aria-live="polite">Press Enter to open the top match.</p>
 <ul class="list" id="results"></ul>
 </div>
 <section class="stack" id="recent-box" hidden aria-labelledby="recent-head">
@@ -96,8 +97,8 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
 
 <main class="wrap" id="progress-view" hidden>
 <div class="stack" aria-live="polite">
-<h1 id="p-head">Reading reviews</h1>
-<p class="lede" id="p-sub">Waiting for a free slot.</p>
+<h1 id="p-head">Reading reviews…</h1>
+<p class="lede" id="p-sub">Waiting for a free slot…</p>
 </div>
 <div class="stack">
 <span class="reading" id="p-count">0</span>
@@ -126,7 +127,7 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
     return h < 1 ? 'less than an hour ago' : h === 1 ? 'an hour ago' : h < 48 ? h + ' hours ago' : Math.round(h / 24) + ' days ago';
   }
   function gameRow(g, meta) {
-    var img = g.img && g.img.indexOf('https://') === 0 ? el('img', { src: g.img, alt: '', loading: 'lazy' }) : null;
+    var img = g.img && g.img.indexOf('https://') === 0 ? el('img', { src: g.img, alt: '', loading: 'lazy', width: 120, height: 45 }) : null;
     return el('li', {}, [el('a', { href: '/game/' + g.id }, [img, el('span', { class: 'name', text: g.name }), el('span', { class: 'm xs muted', text: meta })])]);
   }
 
@@ -136,20 +137,32 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
   document.getElementById('search-view').hidden = false;
   var q = document.getElementById('q'), note = document.getElementById('search-note'), results = document.getElementById('results');
   var timer, seq = 0;
-  q.focus();
+  if (matchMedia('(pointer: fine)').matches) q.focus();  // no keyboard pop-up on phones
+  var hint = note.textContent;
   q.addEventListener('input', function () {
     clearTimeout(timer);
     timer = setTimeout(search, 250);
   });
-  function search() {
+  // Enter opens the top match, searching first if the last keystroke hasn't been searched yet.
+  q.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    e.preventDefault();
+    clearTimeout(timer);
+    var top = results.querySelector('a');
+    if (top && q.value.trim() === shown) location.href = top.href; else search(true);
+  });
+  var shown = '';
+  function search(open) {
     var term = q.value.trim(), mine = ++seq;
-    if (term.length < 2) { results.replaceChildren(); note.textContent = ''; return; }
+    if (term.length < 2 && !/^\d+$/.test(term)) { results.replaceChildren(); note.textContent = term ? '' : hint; shown = ''; return; }
     note.textContent = 'Searching Steam…';
     fetch('/api/search?q=' + encodeURIComponent(term)).then(function (r) { return r.json(); }).then(function (items) {
       if (mine !== seq) return;  // a newer search already answered
-      if (items.error) { note.textContent = items.error; results.replaceChildren(); return; }
-      note.textContent = items.length ? '' : 'No Steam games match "' + term + '".';
+      if (items.error) { note.textContent = items.error; results.replaceChildren(); shown = ''; return; }
+      note.textContent = items.length ? '' : 'No Steam games match “' + term + '”. Try the name as it appears on Steam, or paste its store link.';
       results.replaceChildren.apply(results, items.map(function (g) { return gameRow(g, 'Steam ' + g.id); }));
+      shown = term;
+      if (open && items.length) location.href = '/game/' + items[0].id;
     }).catch(function () { if (mine === seq) note.textContent = 'Search failed. Check your connection and type again.'; });
   }
   fetch('/api/recent').then(function (r) { return r.json(); }).then(function (items) {
@@ -168,7 +181,7 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
         if (s.state === 'done' || s.state === 'missing') { location.replace('/game/' + appid); return; }
         var name = s.name || 'this game';
         document.title = 'Checking ' + name + ' | PatchPulse';
-        document.getElementById('p-head').textContent = 'Reading reviews for ' + name;
+        document.getElementById('p-head').textContent = 'Reading reviews for ' + name + '…';
         document.getElementById('p-count').textContent = num(s.n || 0);
         if (s.state === 'error') {
           document.getElementById('p-head').textContent = 'Couldn’t check ' + name;
@@ -183,7 +196,7 @@ main.wrap { display: grid; gap: 36px; padding-block: clamp(40px, 9vw, 96px) 64px
           done = Math.max((Date.now() / 1000 - s.oldest) / (s.days * 86400), s.n / s.max);
           document.getElementById('p-sub').textContent = 'Back to ' + reached.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + ', going back ' + s.days + ' days.';
         } else if (s.state === 'reading') {
-          document.getElementById('p-sub').textContent = 'Asking Steam for reviews.';
+          document.getElementById('p-sub').textContent = 'Asking Steam for reviews…';
         }
         var p = Math.min(100, Math.round(done * 100));
         document.getElementById('p-bar').style.width = p + '%';

@@ -4,6 +4,7 @@ Run: .venv/bin/python app.py, then open http://localhost:5050
 A game's first check downloads its reviews (a couple of minutes); the result is kept for a day.
 """
 import json
+import re
 import threading
 import time
 from pathlib import Path
@@ -43,6 +44,23 @@ def game_name(appid):
     return d["data"]["name"]
 
 
+STEAM_LINK = re.compile(r"^(\d{1,10})$|(?:store\.steampowered\.com|steamcommunity\.com)/app/(\d{1,10})\b|^steam://\w+/(\d{1,10})\b")
+
+
+def steam_id(text):
+    """The app ID in a bare number, a Steam store or community link, or a steam:// link; else None."""
+    m = STEAM_LINK.search(text.strip())
+    appid = int(next(g for g in m.groups() if g)) if m else 0
+    return appid or None
+
+
+def prune_jobs():
+    """Drop failed checks once they may be retried, so random IDs can't fill memory."""
+    now = time.time()
+    for appid in [a for a, j in jobs.items() if j["state"] == "error" and now - j["at"] > ERROR_FOR]:
+        del jobs[appid]
+
+
 def run(appid):
     job = jobs[appid]
     try:
@@ -73,6 +91,7 @@ def run(appid):
 
 def start(appid, retry):
     with lock:
+        prune_jobs()
         job = jobs.get(appid)
         if job and not (job["state"] == "error" and (retry or time.time() - job["at"] > ERROR_FOR)):
             return
@@ -110,7 +129,16 @@ def status(appid):
 
 @app.get("/api/search")
 def search():
-    q = request.args.get("q", "").strip()[:100]
+    q = request.args.get("q", "").strip()[:300]
+    appid = steam_id(q)
+    if appid:
+        try:
+            return jsonify([{"id": appid, "name": game_name(appid), "img": None}])
+        except LookupError:
+            return jsonify(error=f"No Steam game has the ID {appid}. Check the number or search by name."), 404
+        except Exception:
+            return jsonify(error="Steam didn't answer. Try again."), 502
+    q = q[:100]
     if len(q) < 2:
         return jsonify([])
     try:

@@ -1,0 +1,9 @@
+.git
+.venv
+.venv.nosync
+.claude
+.impeccable
+__pycache__
+data/web
+data/*_reviews.jsonl
+data/*.joblib
