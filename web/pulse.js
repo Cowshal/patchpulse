@@ -26,9 +26,9 @@
   };
   // Praise wording, not bare topics: positive reviews in a bad week often say "the devs ruined it, still fun".
   var PRAISE_KEYWORDS = {
-    content: kw('(new|latest) (warbond|weapon|mission|enem(y|ie)|faction|content|map|mode|update|stratagem)s? (is |are |was |were )?(so |really |very )?(great|amazing|awesome|fun|good|cool|sick|fire|peak)|(great|amazing|awesome|best|love the|loving the) (new )?(update|warbond|content|dlc)s?'),
+    content: kw('(new|latest) (warbond|weapon|mission|enem(y|ie)|faction|content|map|mode|update|stratagem)s? (is |are |was |were )?(so |really |very )?(great|amazing|awesome|fun|good|cool|sick|fire|peak)|(great|amazing|awesome|best|cool|fun) (new )?(update|warbond|content|dlc|weapon|mission|enem(y|ie)|stratagem|addition)s?|(love|loving) (the |all the )?new|(so much|lots of|tons of) (new )?content'),
     runs: kw('runs? (so |really |very )?(great|smooth|well|fine|better)|performance (is |has )?(better|great|improved|good)|no more (crash|lag|stutter)|(crash(es)?|bugs?|lag|stutter(ing)?) (are |is |got |were |was |have been |has been )?(fixed|gone|patched)|fixed the (crash|bug|lag|stutter|performance)|smooth(er)? (now|since)|optimi[sz]ation (is )?(better|great|improved)'),
-    devs: kw('(devs?|developers?|arrowhead|studio) (actually |finally |really )?(listen(s|ed|ing)?|care[sd]?|fixed|delivered|cook(ed|ing))|listen(s|ed|ing)? to (the )?(community|players|feedback|us)|(great|amazing|awesome|best|good|love the|love these) (devs|developers)|great communication'),
+    devs: kw('(devs?|developers?|arrowhead|studio) (actually |finally |really )?(listen(s|ed|ing)?|care[sd]?|fixed|delivered|cook(ed|ing))|(?<!(will|and|to|should|please|must|gotta|could|would|not|never) )listen(s|ed|ing)? to (the )?(community|players|feedback|us)|(great|amazing|awesome|best|good|love the|love these) (devs|developers)|great communication'),
     feel: kw('feels? (so |really |very )?(great|good|amazing|awesome|satisfying|better)|(great|amazing|satisfying|fun|tight) (gameplay|combat|gunplay)|well balanced|(love|loving) the (buffs?|balance|changes)|buffs? (are|were) (great|good|amazing)'),
     together: kw('\\bfriends?\\b|\\bbuddies\\b|\\bsquad\\b|co-? ?op\\b|teammates?|\\brandoms\\b')
   };

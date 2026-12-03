@@ -230,3 +230,11 @@ if shutil.which("node"):
     r = js("p.buildReport(0,'T',d,[['2026-02-23','Patch 1.2.0']],'')", fake)
     assert "<title>PatchPulse: T</title>" in js("p.fillTemplate(d.t,d.r,'')", {"t": tpl, "r": r})
     print("template fill tests passed")
+
+# PatchPraise audit fixes: wishes aren't praise; content praise beyond "new X is great".
+if shutil.which("node"):
+    assert js("p.praiseTags(\"I'm hopeful Arrowhead will fix their game and listen to the community more\")")[2] == 0
+    assert js("p.praiseTags('Developers very committed to keeping this game alive, listen to the community well')")[2] == 1
+    assert js("p.praiseTags('love the new exosuits')")[0] == 1
+    assert js("p.praiseTags('so much content, awesome weapons')")[0] == 1
+    print("PatchPraise audit regression tests passed")

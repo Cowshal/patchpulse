@@ -107,6 +107,45 @@ This Flask version does the same thing on your computer, reading Steam from Pyth
 for a day in `data/web/`, and two games are read at a time so Steam's rate limit isn't hit. It runs
 on Flask's built-in server, which is fine locally but not for public hosting.
 
+## PatchPraise, the little brother
+
+PatchPulse shows which update made players angry. **PatchPraise** shows what went right, so a team knows
+what to repeat: [namuduri.com/patchpraise/](https://namuduri.com/patchpraise/) (example) and
+[namuduri.com/patchpraise/check/](https://namuduri.com/patchpraise/check/) (any game). Both run on the
+same review download, so a game checked in one opens instantly in the other.
+
+It flags two things:
+- **Loved**: a praise theme's share of that week's *positive* reviews beats its 6-week median by 3 robust
+  deviations, with at least 10 mentions. Themes: new content, runs better, developers listening,
+  balance and feel, playing together. Positive reviews are the base, because a flood of negative
+  reviews would otherwise hide all praise.
+- **Fixed**: the first week a PatchPulse complaint theme falls to half or less of a spike flagged in
+  the 6 weeks before, and at least 3 points below it.
+
+**Helldivers 2, Jul 24 to Nov 21, 2026:** anti-cheat and mod complaints fell from 48% of all reviews to
+22% the week of hotfix **7.2.3**, which restored cosmetic mods. They were still far above the 2-4% of
+before 7.2.0. Mentions of playing with friends also rose that week (18% of positive reviews, from 12%).
+It was a hard window for the game, and the page says so: two flags, not a list of wins.
+
+**Keyword audit**: 8 random tagged positive reviews per theme, read by hand.
+
+| Theme | Correct tags |
+|---|---|
+| New content | 6 / 8 (after widening it; it first tagged only 11 reviews) |
+| Runs better | 7 / 8 |
+| Developers listening | 5 / 8 before the fix below |
+| Balance and feel | 7 / 8 |
+| Playing together | 8 / 8 |
+
+The audit found that wishes were read as praise ("hope Arrowhead will fix it and listen to the
+community"). "Listen to" now does not count after will, and, should, please and similar words. This is covered by
+tests. Bare topic words ("devs", "new content") were dropped early, because positive reviews in a bad
+week often say things like "the devs ruined it, still fun".
+
+Limits: praise keywords are short and English only, so quiet games may flag nothing. "Playing
+together" is praise players give every week, so it moves with review volume more than with patches. A
+flag near a patch is a lead, not proof the patch caused it.
+
 ## Run it
 
 ```bash
